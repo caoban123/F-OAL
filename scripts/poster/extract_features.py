@@ -54,6 +54,35 @@ class AllImages(Dataset):
         return self.transform(image), int(sample['fine_label']), index
 
 
+class Corrupted:
+    """Apply a fixed image corruption after resize + ToTensor (raw [0, 1] images, poster E12).
+
+    Used to build the domains of the domain-incremental stream of W6:
+    ``blur`` (Gaussian, sigma 4), ``noise`` (additive Gaussian, std 0.15, seeded by the image
+    content so it is reproducible), ``gray`` (3-channel grayscale), ``lowres`` (down to
+    32x32 and back to 224 with bilinear resizing). Must run before any normalization.
+    """
+
+    def __init__(self, transform, kind: str):
+        self.transform = transform
+        self.kind = kind
+
+    def __call__(self, image):
+        import torchvision.transforms.functional as TF
+        x = self.transform(image)
+        if self.kind == 'blur':
+            return TF.gaussian_blur(x, kernel_size=25, sigma=4.0)
+        if self.kind == 'noise':
+            gen = torch.Generator().manual_seed(int(x.sum().item() * 1000) % (2 ** 31))
+            return (x + 0.15 * torch.randn(x.shape, generator=gen)).clamp(0, 1)
+        if self.kind == 'gray':
+            return TF.rgb_to_grayscale(x, num_output_channels=3)
+        if self.kind == 'lowres':
+            small = TF.resize(x, [32, 32], antialias=True)
+            return TF.resize(small, [224, 224], antialias=True)
+        raise ValueError(f'Unknown corruption {self.kind}')
+
+
 def load_sources(dataset: str):
     """Return (train_source, test_source) for ``cifar100``, ``aircraft`` or ``dtd``."""
     if dataset == 'cifar100':
@@ -138,6 +167,8 @@ def main() -> None:
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--num-workers', type=int, default=4)
     parser.add_argument('--out', default='features')
+    parser.add_argument('--corruption', default='none', choices=['none', 'blur', 'noise', 'gray', 'lowres'],
+                        help='Image corruption for the domain-incremental stream (E12); raw images only')
     args = parser.parse_args()
 
     import timm
@@ -157,12 +188,19 @@ def main() -> None:
     else:
         mean = std = (0.5, 0.5, 0.5)
         transform = cifar100_transforms(size=224, interpolation=args.interpolation, normalize=args.normalize)
+    if args.corruption != 'none':
+        if args.normalize:
+            raise ValueError('--corruption expects raw [0, 1] images')
+        transform = Corrupted(transform, args.corruption)
     train_source, test_source = load_sources(args.dataset)
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     bb_tag = args.backbone.split('.')[-1] if '.' in args.backbone else args.backbone
+    if args.corruption != 'none':
+        bb_tag = f'{bb_tag}_{args.corruption}'
     prep = {'image_size': 224, 'interpolation': args.interpolation, 'normalize': args.normalize,
+            'corruption': args.corruption,
             'mean': list(mean) if args.normalize else None, 'std': list(std) if args.normalize else None}
     for split, source in (('train', train_source), ('test', test_source)):
         t0 = time.monotonic()

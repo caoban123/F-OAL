@@ -85,3 +85,39 @@ def test_closed_form_sweep_matches_rls_stream():
         assert len(res.gcv_gammas) == len(stream.specs)
         val = validation_scores(stream, x.double(), y, dim=dim, seed=2, gammas=(0.5, 5.0), projection_float64=True)
         assert set(val) == {0.5, 5.0} and all(0 <= v <= 1 for v in val.values())
+
+
+def test_balanced_head_equals_foal_on_balanced_data():
+    """AIR-style weights are all 1 on exactly balanced data, so the solution is plain ridge."""
+    from src.foal.poster.heads import BalancedRidgeHead
+    torch.manual_seed(0)
+    x = torch.randn(60, 768)
+    y = torch.arange(6).repeat(10)
+    bal = BalancedRidgeHead(dim=50, seed=1)
+    bal.start_task(6, 0)
+    for s in range(0, 60, 10):
+        bal.fit_batch(x[s:s + 10], y[s:s + 10])
+    bal.end_task()
+    h = bal.transform(x)
+    ridge = torch.linalg.solve(h.T @ h + torch.eye(50, dtype=torch.float64),
+                               h.T @ torch.nn.functional.one_hot(y, 6).double())
+    assert torch.allclose(bal.W, ridge, atol=1e-6)  # float32 projection depends on batch shape
+
+
+def test_forgetting_head_lam_one_is_ridge_and_decays():
+    """lam = 1 gives the joint ridge; lam < 1 down-weights old batches geometrically."""
+    from src.foal.poster.heads import ForgettingRidgeHead
+    torch.manual_seed(0)
+    x = torch.randn(40, 768)
+    y = torch.arange(4).repeat(10)
+    for lam in (1.0, 0.9):
+        head = ForgettingRidgeHead(dim=30, seed=2, lam=lam)
+        head.start_task(4, 0)
+        for s in range(0, 40, 10):
+            head.fit_batch(x[s:s + 10], y[s:s + 10])
+        head.end_task()
+        h = head.transform(x)
+        w = torch.tensor([lam ** (3 - i // 10) for i in range(40)], dtype=torch.float64)
+        ridge = torch.linalg.solve((h * w[:, None]).T @ h + torch.eye(30, dtype=torch.float64),
+                                   (h * w[:, None]).T @ torch.nn.functional.one_hot(y, 4).double())
+        assert torch.allclose(head._W, ridge, atol=1e-6)  # float32 projection depends on batch shape

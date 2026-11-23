@@ -208,3 +208,129 @@ class RanPACHead:
     def scores(self, x: torch.Tensor) -> torch.Tensor:
         """Ridge scores in the random-feature space."""
         return (self.transform(x) @ self.W).cpu()
+
+
+class BalancedRidgeHead:
+    """F-OAL with class-balanced sample weights (AIR-style re-weighting, poster E11).
+
+    Re-implements only the analytic re-weighting idea of AIR (Fang et al., "AIR: Analytic
+    Imbalance Rectifier for Continual Learning", arXiv 2408.10349): every sample of class
+    ``c`` gets weight ``pi_c = N / (K * N_c)`` (``N`` samples and ``K`` classes seen so far),
+    so the total weight is preserved and balanced data gives back plain F-OAL. Per-class
+    Gram matrices ``G_c`` and feature sums are kept (no samples), and the weighted ridge
+    ``W = (sum_c pi_c G_c + gamma I)^-1 [pi_c s_c]_c`` is solved at the end of each task.
+
+    Args:
+        dim: Projection size D (F-OAL: 1000).
+        seed: Seed of the SmoothProjection (same map as F-OAL).
+        gamma: Ridge parameter (F-OAL: 1).
+        feature_dim: Input feature size (768).
+    """
+
+    def __init__(self, dim: int = 1000, seed: int = 42, gamma: float = 1.0, feature_dim: int = 768):
+        from src.foal.projection import SmoothProjection
+        self.projection = SmoothProjection(feature_dim, dim, seed=seed, initialization='official_uniform')
+        self.dim, self.gamma = dim, gamma
+        self.grams: dict[int, torch.Tensor] = {}
+        self.sums: dict[int, torch.Tensor] = {}
+        self.counts: dict[int, int] = {}
+        self.classes = 0
+        self.W: torch.Tensor | None = None
+
+    def transform(self, x: torch.Tensor) -> torch.Tensor:
+        """SmoothProjection in float32 (as F-OAL), returned in float64."""
+        with torch.no_grad():
+            return self.projection(x).double()
+
+    def start_task(self, total_classes: int, task_id: int) -> None:
+        """Register the number of output classes."""
+        self.classes = total_classes
+
+    def fit_batch(self, x: torch.Tensor, y: torch.Tensor) -> None:
+        """Accumulate per-class Gram matrices, feature sums and counts."""
+        h = self.transform(x)
+        for c in y.unique().tolist():
+            hc = h[y == c]
+            if c not in self.grams:
+                self.grams[c] = torch.zeros((self.dim, self.dim), dtype=torch.float64)
+                self.sums[c] = torch.zeros(self.dim, dtype=torch.float64)
+                self.counts[c] = 0
+            self.grams[c] += hc.T @ hc
+            self.sums[c] += hc.sum(0)
+            self.counts[c] += len(hc)
+
+    def weights(self) -> dict[int, float]:
+        """AIR weights ``pi_c = N / (K N_c)`` over the classes seen so far."""
+        n = sum(self.counts.values())
+        k = len(self.counts)
+        return {c: n / (k * nc) for c, nc in self.counts.items()}
+
+    def end_task(self) -> None:
+        """Solve the class-balanced ridge system."""
+        pi = self.weights()
+        A = self.gamma * torch.eye(self.dim, dtype=torch.float64)
+        C = torch.zeros((self.dim, self.classes), dtype=torch.float64)
+        for c, g in self.grams.items():
+            A += pi[c] * g
+            C[:, c] = pi[c] * self.sums[c]
+        self.W = torch.linalg.solve(A, C)
+
+    def scores(self, x: torch.Tensor) -> torch.Tensor:
+        """Linear scores of the balanced ridge classifier."""
+        return self.transform(x) @ self.W
+
+
+class ForgettingRidgeHead:
+    """F-OAL with an exponential forgetting factor (poster E12, direction for W6).
+
+    Classic exponentially weighted least squares (Haykin, "Adaptive Filter Theory", RLS with
+    forgetting factor): after every mini-batch the sufficient statistics decay,
+    ``G <- lam G + H^T H`` and ``C <- lam C + H^T Y``, and the classifier is the ridge
+    solution ``W = (G + gamma I)^-1 C``. Keeping ``gamma`` fixed (instead of letting the
+    initial ``R_0 = I / gamma`` decay as in the textbook recursion) keeps the system well
+    conditioned. ``lam = 1`` is exactly F-OAL. ``W`` is solved lazily before scoring.
+
+    Args:
+        dim: Projection size D (F-OAL: 1000).
+        seed: Seed of the SmoothProjection (same map as F-OAL).
+        lam: Forgetting factor per mini-batch, in (0, 1].
+        gamma: Ridge parameter (F-OAL: 1).
+        feature_dim: Input feature size (768).
+    """
+
+    def __init__(self, dim: int = 1000, seed: int = 42, lam: float = 0.99, gamma: float = 1.0,
+                 feature_dim: int = 768):
+        from src.foal.projection import SmoothProjection
+        self.projection = SmoothProjection(feature_dim, dim, seed=seed, initialization='official_uniform')
+        self.dim, self.lam, self.gamma = dim, lam, gamma
+        self.G = torch.zeros((dim, dim), dtype=torch.float64)
+        self.C = torch.zeros((dim, 0), dtype=torch.float64)
+        self._W: torch.Tensor | None = None
+
+    def transform(self, x: torch.Tensor) -> torch.Tensor:
+        """SmoothProjection in float32 (as F-OAL), returned in float64."""
+        with torch.no_grad():
+            return self.projection(x).double()
+
+    def start_task(self, total_classes: int, task_id: int) -> None:
+        """Add target columns for new classes."""
+        new = total_classes - self.C.shape[1]
+        if new > 0:
+            self.C = torch.cat([self.C, torch.zeros((self.dim, new), dtype=torch.float64)], 1)
+
+    def fit_batch(self, x: torch.Tensor, y: torch.Tensor) -> None:
+        """Decay the statistics, then add the mini-batch."""
+        h = self.transform(x)
+        self.G = self.lam * self.G + h.T @ h
+        self.C = self.lam * self.C + h.T @ torch.nn.functional.one_hot(y, self.C.shape[1]).double()
+        self._W = None
+
+    def end_task(self) -> None:
+        """Solve the ridge system for the current statistics."""
+        self._W = torch.linalg.solve(self.G + self.gamma * torch.eye(self.dim, dtype=torch.float64), self.C)
+
+    def scores(self, x: torch.Tensor) -> torch.Tensor:
+        """Linear scores (solves first if the statistics changed)."""
+        if self._W is None:
+            self.end_task()
+        return self.transform(x) @ self._W
