@@ -63,3 +63,11 @@ data/
 *.pth
 .DS_Store
 ref/
+
+# poster results (small csv/json/png); partial and scratch runs stay local
+!results/poster/
+results/poster/g1_partial/
+results/poster/g1_cifar/
+results/poster/g1_air/
+results/poster/e1_cifar/
+results/poster/**/wandb/

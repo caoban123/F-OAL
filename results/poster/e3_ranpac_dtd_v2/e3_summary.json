@@ -1,0 +1,17 @@
+{
+  "per_head": {
+    "dtd/ranpac": {
+      "a_avg_mean": 86.10533333333333,
+      "a_avg_std": 1.1420486913145709,
+      "a_last_mean": 78.89583333333333,
+      "a_last_std": 0.9485460364860175
+    }
+  },
+  "paired_vs_foal": {},
+  "w1": {
+    "dtd": {
+      "foal_clearly_beats_slda_and_ranpac": false
+    },
+    "rejected": false
+  }
+}

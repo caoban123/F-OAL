@@ -1,0 +1,17 @@
+{
+  "per_head": {
+    "aircraft/ranpac": {
+      "a_avg_mean": 66.18253333333334,
+      "a_avg_std": 3.5110093795564463,
+      "a_last_mean": 56.440266666666666,
+      "a_last_std": 0.1410327030632754
+    }
+  },
+  "paired_vs_foal": {},
+  "w1": {
+    "aircraft": {
+      "foal_clearly_beats_slda_and_ranpac": false
+    },
+    "rejected": false
+  }
+}

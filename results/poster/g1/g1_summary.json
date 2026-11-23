@@ -1,0 +1,128 @@
+{
+  "accepted": true,
+  "tolerance_pp": 0.05,
+  "a0": [
+    {
+      "dataset": "dtd",
+      "seed": 42,
+      "a_avg": 85.0807,
+      "a_last": 76.0625,
+      "ref_a_avg": 85.0838,
+      "ref_a_last": 76.0625,
+      "diff_a_avg": -0.0031,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "dtd",
+      "seed": 123,
+      "a_avg": 86.8799,
+      "a_last": 78.375,
+      "ref_a_avg": 86.8703,
+      "ref_a_last": 78.375,
+      "diff_a_avg": 0.0095,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "dtd",
+      "seed": 2026,
+      "a_avg": 85.6061,
+      "a_last": 77.5,
+      "ref_a_avg": 85.5984,
+      "ref_a_last": 77.5,
+      "diff_a_avg": 0.0076,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "aircraft",
+      "seed": 42,
+      "a_avg": 64.6303,
+      "a_last": 54.5397,
+      "ref_a_avg": 64.6303,
+      "ref_a_last": 54.5397,
+      "diff_a_avg": 0.0,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "aircraft",
+      "seed": 123,
+      "a_avg": 67.6868,
+      "a_last": 54.1349,
+      "ref_a_avg": 67.6868,
+      "ref_a_last": 54.1349,
+      "diff_a_avg": 0.0,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "aircraft",
+      "seed": 2026,
+      "a_avg": 60.3288,
+      "a_last": 54.7088,
+      "ref_a_avg": 60.3288,
+      "ref_a_last": 54.7088,
+      "diff_a_avg": 0.0,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "cifar100",
+      "seed": 42,
+      "a_avg": 90.4081,
+      "a_last": 85.72,
+      "ref_a_avg": 90.4016,
+      "ref_a_last": 85.73,
+      "diff_a_avg": 0.0065,
+      "diff_a_last": -0.01,
+      "match": true
+    },
+    {
+      "dataset": "cifar100",
+      "seed": 123,
+      "a_avg": 90.6775,
+      "a_last": 85.7,
+      "ref_a_avg": 90.6775,
+      "ref_a_last": 85.7,
+      "diff_a_avg": 0.0,
+      "diff_a_last": 0.0,
+      "match": true
+    },
+    {
+      "dataset": "cifar100",
+      "seed": 2026,
+      "a_avg": 90.6865,
+      "a_last": 85.71,
+      "ref_a_avg": 90.6865,
+      "ref_a_last": 85.71,
+      "diff_a_avg": 0.0,
+      "diff_a_last": 0.0,
+      "match": true
+    }
+  ],
+  "c3e": [
+    {
+      "condition": "C3-E lanczos raw",
+      "seed": 42,
+      "a_avg": 85.1619,
+      "a_last": 76.875,
+      "forgetting_past_tasks": 8.1944
+    },
+    {
+      "condition": "C3-E lanczos raw",
+      "seed": 123,
+      "a_avg": 86.6229,
+      "a_last": 78.5625,
+      "forgetting_past_tasks": 7.5694
+    },
+    {
+      "condition": "C3-E lanczos raw",
+      "seed": 2026,
+      "a_avg": 85.8217,
+      "a_last": 77.5625,
+      "forgetting_past_tasks": 8.4722
+    }
+  ]
+}

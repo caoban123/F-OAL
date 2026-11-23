@@ -1,0 +1,24 @@
+[
+  {
+    "dataset": "aircraft",
+    "seed": 42,
+    "gamma": 1.0,
+    "train_samples": 3334,
+    "relative_frobenius_diff": 3.1812402421948315e-11,
+    "max_abs_diff": 8.292028522149941e-12,
+    "test_prediction_agreement": 1.0,
+    "a_last_rls_pct": 54.53972563748193,
+    "accepted": true
+  },
+  {
+    "dataset": "cifar100",
+    "seed": 42,
+    "gamma": 1.0,
+    "train_samples": 50000,
+    "relative_frobenius_diff": 7.402296222451299e-10,
+    "max_abs_diff": 3.063093043098597e-10,
+    "test_prediction_agreement": 1.0,
+    "a_last_rls_pct": 85.72,
+    "accepted": true
+  }
+]
