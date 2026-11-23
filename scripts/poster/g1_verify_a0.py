@@ -63,13 +63,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
     parser.add_argument('--out', default='results/poster/g1')
+    parser.add_argument('--datasets', default='dtd,aircraft,cifar100')
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
     ref = reference_numbers()
     rows, ok = [], True
-    for dataset in ('dtd', 'aircraft', 'cifar100'):
+    for dataset in args.datasets.split(','):
         for seed in SEEDS:
             m = run_a0(args.features, dataset, seed)
             a, l = 100 * m['average_incremental_accuracy'], 100 * m['last_accuracy']
@@ -82,7 +83,7 @@ def main() -> None:
             print(json.dumps(rows[-1]), flush=True)
 
     c3e = []
-    for seed in SEEDS:
+    for seed in (SEEDS if 'dtd' in args.datasets else ()):
         m = run_a0(args.features, 'dtd', seed, interpolation='lanczos')
         c3e.append({'condition': 'C3-E lanczos raw', 'seed': seed,
                      'a_avg': round(100 * m['average_incremental_accuracy'], 4),
@@ -94,10 +95,11 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    with (out / 'c3e_dtd_lanczos.csv').open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=list(c3e[0]))
-        w.writeheader()
-        w.writerows(c3e)
+    if c3e:
+        with (out / 'c3e_dtd_lanczos.csv').open('w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=list(c3e[0]))
+            w.writeheader()
+            w.writerows(c3e)
     (out / 'g1_summary.json').write_text(json.dumps({'accepted': ok, 'tolerance_pp': TOL_PP,
                                                      'a0': rows, 'c3e': c3e}, indent=2), encoding='utf-8')
     print('G1 ACCEPTED' if ok else 'G1 REJECTED: cache does not reproduce the reported A0')

@@ -55,10 +55,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
     parser.add_argument('--out', default='results/poster/e1')
+    parser.add_argument('--datasets', default='aircraft,cifar100')
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = [compare(args.features, d) for d in ('aircraft', 'cifar100')]
+    rows = [compare(args.features, d) for d in args.datasets.split(',')]
     for r in rows:
         print(json.dumps(r))
     (out / 'e1.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')

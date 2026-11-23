@@ -13,7 +13,8 @@ Each head is re-implemented from the description in its paper (no code copied):
   Pre-trained Models for Continual Learning", NeurIPS 2023, Sec. 4): fixed Gaussian
   random projection to M dimensions + ReLU, running Gram matrix ``G`` and ``C = H^T Y``,
   ridge solution ``W = (G + lambda I)^-1 C`` with ``lambda`` chosen at the end of each
-  task on a held-out 20% of that task's training data (never on test data).
+  task by the lowest mean squared error on a held-out 20% of that task's training data
+  (never on test data).
 
 All heads follow the ``Head`` interface of ``stream.py``: one pass, mini-batches of 10,
 no replay of earlier samples (only sufficient statistics are kept).
@@ -159,7 +160,11 @@ class RanPACHead:
         self.task_y.append(y)
 
     def _choose_lambda(self) -> float:
-        """Fit on 80% of the current task, pick the lambda with the best accuracy on the other 20%."""
+        """Fit on 80% of the current task, pick the lambda with the lowest MSE on the other 20%.
+
+        RanPAC selects lambda by the regression loss on held-out data; accuracy would tie
+        for many lambdas on small tasks and favour degenerate, almost unregularized fits.
+        """
         x = torch.cat(self.task_x)
         y = torch.cat(self.task_y)
         rng = np.random.default_rng(self.seed + len(self.chosen_lambdas))
@@ -175,12 +180,13 @@ class RanPACHead:
         evals, evecs = torch.linalg.eigh(kernel)
         proj_y = evecs.T @ y_fit
         cross = h_val @ h_fit.T @ evecs
-        best, best_acc = self.lambdas[0], -1.0
+        y_val = torch.nn.functional.one_hot(y[val], classes).double().to(self.device)
+        best, best_mse = self.lambdas[0], float('inf')
         for lam in self.lambdas:
-            pred = (cross / (evals + lam)) @ proj_y
-            acc = float((pred.argmax(1).cpu() == y[val]).double().mean())
-            if acc > best_acc + 1e-12:
-                best, best_acc = lam, acc
+            pred = (cross / (evals.clamp_min(0) + lam)) @ proj_y
+            mse = float(((pred - y_val) ** 2).mean())
+            if mse < best_mse:
+                best, best_mse = lam, mse
         return float(best)
 
     def end_task(self) -> None:
