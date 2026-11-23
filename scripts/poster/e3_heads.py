@@ -84,6 +84,10 @@ def main() -> None:
     parser.add_argument('--heads', default='foal,ncm,slda,ranpac')
     parser.add_argument('--datasets', default='dtd,aircraft,cifar100')
     parser.add_argument('--device', default='cpu')
+    parser.add_argument('--backbone-tag', default='augreg2_in21k_ft_in1k',
+                        help='Cached backbone (E4 reuses this script with other backbones)')
+    parser.add_argument('--interpolation', default=None, help='Cached resize (default: A0 of each dataset)')
+    parser.add_argument('--normalize', action='store_true', help='Cached features were normalized')
     parser.add_argument('--ranpac-m', type=int, default=10000, help='RanPAC projection size (paper: 10,000)')
     parser.add_argument('--no-wandb', action='store_true')
     args = parser.parse_args()
@@ -97,8 +101,8 @@ def main() -> None:
     done = {(r['dataset'], r['head'], r['seed']) for r in rows}
 
     for dataset in args.datasets.split(','):
-        train = load_split(args.features, dataset, 'train')
-        test = load_split(args.features, dataset, 'test')
+        train = load_split(args.features, dataset, 'train', args.interpolation, args.backbone_tag, args.normalize)
+        test = load_split(args.features, dataset, 'test', args.interpolation, args.backbone_tag, args.normalize)
         run = make_runner(train, test, fusion=True)
         for seed in SEEDS:
             stream = build_stream(dataset, seed, train.labels.numpy(), test.labels.numpy())
@@ -108,7 +112,7 @@ def main() -> None:
                 t0 = time.monotonic()
                 head = make_head(name, seed, args.device, args.ranpac_m)
                 m = run(head, stream)
-                row = {'dataset': dataset, 'head': name, 'seed': seed,
+                row = {'dataset': dataset, 'backbone': args.backbone_tag, 'head': name, 'seed': seed,
                        'a_avg': round(100 * m['average_incremental_accuracy'], 4),
                        'a_last': round(100 * m['last_accuracy'], 4),
                        'forgetting': round(100 * m['forgetting_past_tasks'], 4),
@@ -117,8 +121,11 @@ def main() -> None:
                 rows.append(row)
                 print(json.dumps(row), flush=True)
                 if not args.no_wandb:
-                    log_run(f'e3_{name}_{dataset}_seed{seed}', 'E3',
-                            {'dataset': dataset, 'head': name, 'seed': seed, 'features': 'ff_augreg2_in21k_ft_in1k'},
+                    exp = 'E3' if args.backbone_tag == 'augreg2_in21k_ft_in1k' else 'E4'
+                    log_run(f'{exp.lower()}_{name}_{dataset}_{args.backbone_tag}_seed{seed}', exp,
+                            {'dataset': dataset, 'head': name, 'seed': seed, 'backbone': args.backbone_tag,
+                             'features': 'ff', 'interpolation': args.interpolation or 'a0',
+                             'normalize': args.normalize},
                             {'a_avg_pct': row['a_avg'], 'a_last_pct': row['a_last'],
                              'forgetting_pct': row['forgetting']}, m['task_matrix'], (dataset, name))
                 with csv_path.open('w', newline='', encoding='utf-8') as f:

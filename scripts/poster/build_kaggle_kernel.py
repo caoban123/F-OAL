@@ -32,6 +32,12 @@ os.chdir(work)
 os.makedirs("/kaggle/working/out", exist_ok=True)
 if not os.path.exists("out"):
     os.symlink("/kaggle/working/out", "out")
+os.makedirs("features", exist_ok=True)
+for base, _dirs, files in os.walk("/kaggle/input"):
+    for name in files:
+        if name.endswith(".pt") and not os.path.exists(os.path.join("features", name)):
+            os.symlink(os.path.join(base, name), os.path.join("features", name))
+print("features:", sorted(os.listdir("features")), flush=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "timm>=1.0", "datasets>=2.20"], check=False)
 for cmd in COMMANDS:
     print("=" * 20, cmd, flush=True)
@@ -62,6 +68,8 @@ def main() -> None:
     parser.add_argument('--out-dir', required=True)
     parser.add_argument('--cmd', action='append', required=True, help='Shell command (repeatable)')
     parser.add_argument('--no-gpu', action='store_true')
+    parser.add_argument('--kernel-source', action='append', default=[],
+                        help='owner/slug of a kernel whose output is mounted under /kaggle/input')
     args = parser.parse_args()
 
     out = Path(args.out_dir)
@@ -73,7 +81,7 @@ def main() -> None:
         'id': args.kernel_id, 'title': slug, 'code_file': 'run.py', 'language': 'python',
         'kernel_type': 'script', 'is_private': True, 'enable_gpu': not args.no_gpu,
         'enable_internet': True, 'dataset_sources': [], 'competition_sources': [],
-        'kernel_sources': [],
+        'kernel_sources': args.kernel_source,
     }
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     print(f'wrote {out / "run.py"}')
