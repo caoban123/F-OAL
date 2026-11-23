@@ -71,3 +71,17 @@ def test_ranpac_solution_is_ridge_on_all_seen_data():
     w = torch.linalg.solve(h.T @ h + lam * torch.eye(64, dtype=torch.float64), h.T @ target)
     assert torch.allclose(head.W, w, atol=1e-8)
     assert len(head.chosen_lambdas) == 3 and out['last_accuracy'] > 0.9
+
+
+def test_closed_form_sweep_matches_rls_stream():
+    """E5 grid: the eigendecomposition path reproduces the RLS stream (primal and dual forms)."""
+    from src.foal.poster.ridge_grid import sweep, validation_scores
+    stream, x, y, xt = toy_stream()
+    for dim in (20, 200):  # 20 < samples seen (primal), 200 > samples (dual)
+        head = FOALHead(feature_dim=16, projection=True, dim=dim, seed=2, gamma=0.5, projection_float64=True)
+        ref = run_stream(head, stream, x, y, xt)['task_matrix']
+        res = sweep(stream, x.double(), y, xt.double(), dim=dim, seed=2, gammas=(0.5,), projection_float64=True)
+        assert np.allclose(np.asarray(res.matrices[0.5][-1]), np.asarray(ref[-1]), atol=1e-12)
+        assert len(res.gcv_gammas) == len(stream.specs)
+        val = validation_scores(stream, x.double(), y, dim=dim, seed=2, gammas=(0.5, 5.0), projection_float64=True)
+        assert set(val) == {0.5, 5.0} and all(0 <= v <= 1 for v in val.values())
