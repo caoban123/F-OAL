@@ -131,6 +131,9 @@ def main() -> None:
     parser.add_argument('--interpolation', default='bilinear', choices=['bilinear', 'bicubic', 'lanczos'])
     parser.add_argument('--backbone', default='vit_base_patch16_224.augreg2_in21k_ft_in1k')
     parser.add_argument('--normalize', action='store_true', help='Normalize with mean=std=0.5 (default: raw)')
+    parser.add_argument('--timm-norm', action='store_true',
+                        help="Normalize with the backbone's own pretrained mean/std (E4 backbones)")
+    parser.add_argument('--model-kwargs', default='{}', help='JSON kwargs for timm.create_model, e.g. {"img_size": 224}')
     parser.add_argument('--keep-blocks', action='store_true', help='Also save the 12 raw CLS tokens (float16)')
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--num-workers', type=int, default=4)
@@ -138,18 +141,29 @@ def main() -> None:
     args = parser.parse_args()
 
     import timm
+    import timm.data
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     torch.manual_seed(0)
-    network = timm.create_model(args.backbone, pretrained=True, num_classes=0).to(device).eval()
+    network = timm.create_model(args.backbone, pretrained=True, num_classes=0,
+                                **json.loads(args.model_kwargs)).to(device).eval()
     for p in network.parameters():
         p.requires_grad_(False)
-    transform = cifar100_transforms(size=224, interpolation=args.interpolation, normalize=args.normalize)
+    if args.timm_norm:
+        cfg = timm.data.resolve_model_data_config(network)
+        mean, std = tuple(cfg['mean']), tuple(cfg['std'])
+        transform = cifar100_transforms(size=224, mean=mean, std=std, interpolation=args.interpolation,
+                                        normalize=True)
+        args.normalize = True
+    else:
+        mean = std = (0.5, 0.5, 0.5)
+        transform = cifar100_transforms(size=224, interpolation=args.interpolation, normalize=args.normalize)
     train_source, test_source = load_sources(args.dataset)
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     bb_tag = args.backbone.split('.')[-1] if '.' in args.backbone else args.backbone
-    prep = {'image_size': 224, 'interpolation': args.interpolation, 'normalize': args.normalize}
+    prep = {'image_size': 224, 'interpolation': args.interpolation, 'normalize': args.normalize,
+            'mean': list(mean) if args.normalize else None, 'std': list(std) if args.normalize else None}
     for split, source in (('train', train_source), ('test', test_source)):
         t0 = time.monotonic()
         print(f'{args.dataset}/{split}: {len(source)} images on {device}', flush=True)
