@@ -181,13 +181,15 @@ class RanPACHead:
         proj_y = evecs.T @ y_fit
         cross = h_val @ h_fit.T @ evecs
         y_val = torch.nn.functional.one_hot(y[val], classes).double().to(self.device)
-        best, best_mse = self.lambdas[0], float('inf')
+        mses = []
         for lam in self.lambdas:
             pred = (cross / (evals.clamp_min(0) + lam)) @ proj_y
-            mse = float(((pred - y_val) ** 2).mean())
-            if mse < best_mse:
-                best, best_mse = lam, mse
-        return float(best)
+            mses.append(float(((pred - y_val) ** 2).mean()))
+        # When the task has fewer samples than M, tiny lambdas give the same held-out MSE up to
+        # float noise but leave G + lambda I near-singular (G has rank < M). Among lambdas within
+        # a relative 1e-6 of the best MSE, take the largest (the most stable solve).
+        best_mse = min(mses)
+        return float(max(lam for lam, mse in zip(self.lambdas, mses) if mse <= best_mse * (1 + 1e-6)))
 
     def end_task(self) -> None:
         """Add the task to ``G``/``C``, choose lambda on held-out task data, solve the ridge system."""
