@@ -1,0 +1,172 @@
+"""Extract frozen ViT features for every train/test image once (poster experiments, P1).
+
+For each image the script stores:
+  * ``ff``:   LayerNorm(mean of the 12 block CLS tokens)   -> feature used by F-OAL with FF
+  * ``last``: LayerNorm(CLS token of the last block)       -> feature used by F-OAL without FF
+  * ``blocks`` (optional, float16): the 12 raw CLS tokens, for feature-fusion variants (E6)
+
+These are exactly the encoder outputs of ``src.foal.backbone.FrozenViT`` with
+``feature_fusion=True`` / ``False``; caching them per sample index lets every later
+experiment (class orders, seeds, heads, gamma/D grids) run on CPU without the ViT.
+
+Data are loaded programmatically from Hugging Face through the repository loaders
+(``load_cifar100``, ``load_dtd``, ``load_fgvc_aircraft``). Preprocessing follows the
+A0 configs: resize to 224 with the chosen interpolation, no normalization ("raw").
+
+Usage:
+    python scripts/poster/extract_features.py --dataset aircraft --interpolation lanczos \
+        --backbone vit_base_patch16_224.augreg2_in21k_ft_in1k --out features/
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader, Dataset
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.foal.datasets import cifar100_transforms, load_cifar100  # noqa: E402
+from src.foal.dtd_datasets import load_dtd  # noqa: E402
+from src.foal.dataset_adapters.fgvc_aircraft import load_fgvc_aircraft  # noqa: E402
+
+
+class AllImages(Dataset):
+    """Every sample of one split, returned as (transformed image, original label, index)."""
+
+    def __init__(self, source, transform):
+        self.source = source
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.source)
+
+    def __getitem__(self, index: int):
+        sample = self.source[index]
+        image = sample['img'].convert('RGB')
+        return self.transform(image), int(sample['fine_label']), index
+
+
+def load_sources(dataset: str):
+    """Return (train_source, test_source) for ``cifar100``, ``aircraft`` or ``dtd``."""
+    if dataset == 'cifar100':
+        return load_cifar100()
+    if dataset == 'aircraft':
+        return load_fgvc_aircraft()
+    if dataset == 'dtd':
+        return load_dtd()
+    raise ValueError(f'Unknown dataset {dataset}')
+
+
+@torch.no_grad()
+def extract_split(network, source, transform, batch_size: int, num_workers: int,
+                  device: str, keep_blocks: bool) -> dict[str, torch.Tensor]:
+    """Run the frozen ViT over one split and collect ff/last (and optionally block) features.
+
+    Args:
+        network: timm ViT in eval mode (``num_classes=0``).
+        source: Indexable dataset yielding ``{'img', 'fine_label'}``.
+        transform: Image transform (resize + ToTensor [+ normalize]).
+        batch_size: Images per forward pass.
+        num_workers: DataLoader workers.
+        device: Torch device string.
+        keep_blocks: Also return the 12 raw CLS tokens as float16.
+
+    Returns:
+        Dict with ``ff``, ``last`` (float32, [N, 768]), ``labels`` (int64, [N]) and
+        optionally ``blocks`` (float16, [N, 12, 768]); rows follow the split's index order.
+    """
+    loader = DataLoader(AllImages(source, transform), batch_size=batch_size, shuffle=False,
+                        num_workers=num_workers, pin_memory=device.startswith('cuda'))
+    ff_chunks, last_chunks, block_chunks, label_chunks, index_chunks = [], [], [], [], []
+    collected: list[torch.Tensor] = []
+
+    def save_block(_module, _inputs, output):
+        collected.append(output if isinstance(output, torch.Tensor) else output[0])
+
+    hooks = [block.register_forward_hook(save_block) for block in network.blocks]
+    try:
+        for step, (images, labels, indices) in enumerate(loader):
+            collected.clear()
+            network.forward_features(images.to(device, non_blocking=True))
+            cls = torch.stack([b[:, 0, :] for b in collected])  # [12, B, 768]
+            ff = network.norm(cls.mean(dim=0))
+            last = network.norm(cls[-1])
+            ff_chunks.append(ff.float().cpu())
+            last_chunks.append(last.float().cpu())
+            if keep_blocks:
+                block_chunks.append(cls.permute(1, 0, 2).half().cpu())
+            label_chunks.append(labels)
+            index_chunks.append(indices)
+            if step % 50 == 0:
+                print(f'  batch {step}/{len(loader)}', flush=True)
+    finally:
+        for hook in hooks:
+            hook.remove()
+    order = torch.cat(index_chunks)
+    if not torch.equal(order, torch.arange(len(order))):
+        raise RuntimeError('Loader returned samples out of index order')
+    out = {'ff': torch.cat(ff_chunks), 'last': torch.cat(last_chunks), 'labels': torch.cat(label_chunks)}
+    if keep_blocks:
+        out['blocks'] = torch.cat(block_chunks)
+    return out
+
+
+def sha(t: torch.Tensor) -> str:
+    """SHA-256 of a tensor's raw bytes (provenance of cached features)."""
+    return hashlib.sha256(t.contiguous().numpy().tobytes()).hexdigest()
+
+
+def main() -> None:
+    """Parse CLI arguments, extract both splits and save one ``.pt`` file per split."""
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--dataset', required=True, choices=['cifar100', 'aircraft', 'dtd'])
+    parser.add_argument('--interpolation', default='bilinear', choices=['bilinear', 'bicubic', 'lanczos'])
+    parser.add_argument('--backbone', default='vit_base_patch16_224.augreg2_in21k_ft_in1k')
+    parser.add_argument('--normalize', action='store_true', help='Normalize with mean=std=0.5 (default: raw)')
+    parser.add_argument('--keep-blocks', action='store_true', help='Also save the 12 raw CLS tokens (float16)')
+    parser.add_argument('--batch-size', type=int, default=64)
+    parser.add_argument('--num-workers', type=int, default=4)
+    parser.add_argument('--out', default='features')
+    args = parser.parse_args()
+
+    import timm
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    torch.manual_seed(0)
+    network = timm.create_model(args.backbone, pretrained=True, num_classes=0).to(device).eval()
+    for p in network.parameters():
+        p.requires_grad_(False)
+    transform = cifar100_transforms(size=224, interpolation=args.interpolation, normalize=args.normalize)
+    train_source, test_source = load_sources(args.dataset)
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    bb_tag = args.backbone.split('.')[-1] if '.' in args.backbone else args.backbone
+    prep = {'image_size': 224, 'interpolation': args.interpolation, 'normalize': args.normalize}
+    for split, source in (('train', train_source), ('test', test_source)):
+        t0 = time.monotonic()
+        print(f'{args.dataset}/{split}: {len(source)} images on {device}', flush=True)
+        feats = extract_split(network, source, transform, args.batch_size, args.num_workers,
+                              device, args.keep_blocks)
+        meta = {
+            'dataset': args.dataset, 'split': split, 'backbone': args.backbone,
+            'preprocessing': prep, 'num_samples': len(source), 'device': device,
+            'torch': torch.__version__, 'timm': timm.__version__,
+            'seconds': round(time.monotonic() - t0, 2),
+            'sha256_ff': sha(feats['ff']), 'sha256_last': sha(feats['last']),
+            'sha256_labels': sha(feats['labels']),
+        }
+        name = f'{args.dataset}_{args.interpolation}_{"norm" if args.normalize else "raw"}_{bb_tag}_{split}.pt'
+        torch.save({**feats, 'meta': meta}, out_dir / name)
+        print(json.dumps(meta), flush=True)
+
+
+if __name__ == '__main__':
+    main()
