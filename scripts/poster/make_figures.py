@@ -140,6 +140,90 @@ def e5_figures(rows: list[dict], summary: dict, out: Path, md: list[str]) -> Non
     md.append('')
 
 
+def e10_figure(rows: list[dict], out: Path, md: list[str]) -> None:
+    """A_avg vs gamma, float32 vs float64, official RLS update (W4)."""
+    rows = [r for r in rows if r['batch_size'] == '10']
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.2), sharey=True)
+    md += ['## E10: float32 vs float64 RLS (official update; A_avg %)', '',
+           '| Dataset | D | gamma | float64 | float32 | float32, symmetrized R |', '|---' * 6 + '|']
+    for ax, d in zip(axes, ('cifar100', 'aircraft')):
+        for dim, ls in (('1000', '-'), ('5000', ':')):
+            for dt, color in (('float64', 'tab:blue'), ('float32', 'tab:red')):
+                pts = defaultdict(list)
+                for r in rows:
+                    if r['dataset'] == d and r['dim'] == dim and r['dtype'] == dt and r['form'] == 'official':
+                        pts[float(r['gamma'])].append(float(r['a_avg']))
+                if pts:
+                    g = sorted(pts)
+                    ax.plot(g, [statistics.mean(pts[x]) for x in g], ls, marker='o', color=color,
+                            label=f'{dt}, D={dim}')
+        ax.set_xscale('log')
+        ax.set_xlabel('gamma')
+        ax.set_title(NAMES[d])
+        ax.legend(fontsize=7)
+    axes[0].set_ylabel('A_avg (%)')
+    fig.tight_layout()
+    fig.savefig(out / 'e10_precision.png', dpi=200)
+    cell = defaultdict(list)
+    for r in rows:
+        cell[(r['dataset'], r['dim'], float(r['gamma']), r['dtype'], r['form'])].append(float(r['a_avg']))
+    for d, dim, g in sorted({(k[0], k[1], k[2]) for k in cell}, key=lambda k: (k[0], int(k[1]), -k[2])):
+        def f(dt: str, form: str) -> str:
+            vals = cell[(d, dim, g, dt, form)]
+            return f'{statistics.mean(vals):.2f}' if vals else '–'
+        md.append(f'| {NAMES[d]} | {dim} | {g:g} | {f("float64", "official")} | {f("float32", "official")} | '
+                  f'{f("float32", "symmetric")} |')
+    md.append('')
+
+
+def e11_figure(summary: dict, out: Path, md: list[str]) -> None:
+    """A_avg and rare-class accuracy vs imbalance ratio (intra-task long tail, W5)."""
+    heads = ('foal', 'foal_air', 'slda', 'ncm', 'ranpac')
+    labels = {**HEAD_NAMES, 'foal_air': 'F-OAL + AIR weights'}
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.2))
+    md += ['## E11: long-tailed streams (intra-task; A_avg % / rare-third accuracy %)', '']
+    for ax, d in zip(axes, ('cifar100', 'aircraft')):
+        if d not in summary:
+            continue
+        table = summary[d]['intra']
+        md += [f'**{NAMES[d]}**', '', '| Head | ' + ' | '.join(f'rho={r}' for r in (1, 10, 50, 100)) + ' |',
+               '|---' * 5 + '|']
+        for h in heads:
+            rhos = [r for r in (1, 10, 50, 100) if f'{h}/rho{r}' in table]
+            ax.plot(rhos, [table[f'{h}/rho{r}']['few'] for r in rhos], marker='o', label=labels[h])
+            md.append(f'| {labels[h]} | ' + ' | '.join(
+                f"{table[f'{h}/rho{r}']['a_avg']:.2f} / {table[f'{h}/rho{r}']['few']:.1f}"
+                if f'{h}/rho{r}' in table else '–' for r in (1, 10, 50, 100)) + ' |')
+        md.append('')
+        ax.set_xscale('log')
+        ax.set_xlabel('imbalance ratio rho')
+        ax.set_title(NAMES[d])
+    axes[0].set_ylabel('accuracy on rare classes (%)')
+    axes[0].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(out / 'e11_imbalance.png', dpi=200)
+
+
+def e12_figure(summary: dict, out: Path, md: list[str]) -> None:
+    """Final accuracy on the last domain vs on all domains per head (W6)."""
+    per = summary['per_head']
+    md += ['## E12: drifting DTD domains clean→blur→noise→gray→lowres (%, mean of 3 seeds)', '',
+           '| Head | Current domain (mean over stages) | Last domain, end | All domains, end | '
+           'Seen domains (mean over stages) |', '|---' * 5 + '|']
+    for h, m in per.items():
+        md.append(f"| {h} | {m['current_domain_mean']:.2f} | {m['final_last_domain']:.2f} | "
+                  f"{m['final_all_domains']:.2f} | {m['seen_domains_avg']:.2f} |")
+    md.append('')
+    fig, ax = plt.subplots(figsize=(5, 3.4))
+    for h, m in per.items():
+        ax.scatter(m['final_all_domains'], m['final_last_domain'])
+        ax.annotate(h, (m['final_all_domains'], m['final_last_domain']), fontsize=7)
+    ax.set_xlabel('accuracy on all domains at the end (%)')
+    ax.set_ylabel('accuracy on the last domain (%)')
+    fig.tight_layout()
+    fig.savefig(out / 'e12_drift.png', dpi=200)
+
+
 def main() -> None:
     """Build every available figure and ``tables.md`` under the results directory."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -162,6 +246,13 @@ def main() -> None:
         summary_path = root / 'e5' / 'e5_summary.json'
         summary = json.loads(summary_path.read_text(encoding='utf-8')) if summary_path.exists() else {}
         e5_figures(e5, summary, out, md)
+    e10 = read(root / 'e10' / 'e10_runs.csv')
+    if e10:
+        e10_figure(e10, out, md)
+    for name, fn in (('e11', e11_figure), ('e12', e12_figure)):
+        path = root / name / f'{name}_summary.json'
+        if path.exists():
+            fn(json.loads(path.read_text(encoding='utf-8')), out, md)
     (out / 'tables.md').write_text('\n'.join(md), encoding='utf-8')
     sys.stdout.reconfigure(encoding='utf-8')
     print('\n'.join(md))
