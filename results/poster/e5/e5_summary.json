@@ -1,0 +1,195 @@
+{
+  "aircraft": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "test_pick": {
+          "gamma": "10.0",
+          "dim": 10000,
+          "a_avg": 65.8602
+        },
+        "val_pick": {
+          "gamma": "1.0",
+          "dim": 5000,
+          "a_avg": 64.5635,
+          "val_acc": 91.0448,
+          "ties": 1
+        },
+        "default": 64.6303,
+        "gcv_d1000": 63.8405,
+        "optimism": 1.2967000000000013,
+        "test_pick_minus_default": 1.2299000000000007
+      },
+      {
+        "seed": 123,
+        "test_pick": {
+          "gamma": "1.0",
+          "dim": 2000,
+          "a_avg": 69.3918
+        },
+        "val_pick": {
+          "gamma": "0.1",
+          "dim": 10000,
+          "a_avg": 64.6777,
+          "val_acc": 95.5224,
+          "ties": 3
+        },
+        "default": 67.6868,
+        "gcv_d1000": 66.7678,
+        "optimism": 4.714100000000002,
+        "test_pick_minus_default": 1.7049999999999983
+      },
+      {
+        "seed": 2026,
+        "test_pick": {
+          "gamma": "10.0",
+          "dim": 10000,
+          "a_avg": 62.2078
+        },
+        "val_pick": {
+          "gamma": "0.01",
+          "dim": 2000,
+          "a_avg": 54.8626,
+          "val_acc": 65.1515,
+          "ties": 4
+        },
+        "default": 60.3288,
+        "gcv_d1000": 59.0491,
+        "optimism": 7.345199999999998,
+        "test_pick_minus_default": 1.8789999999999978
+      }
+    ],
+    "optimism_mean": 4.452000000000001,
+    "optimism_std": 3.0327562331977806,
+    "a_avg_std_over_seeds_default": 3.69651318812743
+  },
+  "cifar100": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "test_pick": {
+          "gamma": "0.1",
+          "dim": 10000,
+          "a_avg": 92.2101
+        },
+        "val_pick": {
+          "gamma": "100.0",
+          "dim": 10000,
+          "a_avg": 90.2713,
+          "val_acc": 96.8,
+          "ties": 1
+        },
+        "default": 90.4081,
+        "gcv_d1000": 90.5748,
+        "optimism": 1.9388000000000005,
+        "test_pick_minus_default": 1.8019999999999925
+      },
+      {
+        "seed": 123,
+        "test_pick": {
+          "gamma": "0.1",
+          "dim": 10000,
+          "a_avg": 92.0033
+        },
+        "val_pick": {
+          "gamma": "0.1",
+          "dim": 10000,
+          "a_avg": 92.0033,
+          "val_acc": 97.3,
+          "ties": 1
+        },
+        "default": 90.6775,
+        "gcv_d1000": 90.7738,
+        "optimism": 0.0,
+        "test_pick_minus_default": 1.325800000000001
+      },
+      {
+        "seed": 2026,
+        "test_pick": {
+          "gamma": "0.1",
+          "dim": 10000,
+          "a_avg": 91.9923
+        },
+        "val_pick": {
+          "gamma": "1.0",
+          "dim": 10000,
+          "a_avg": 91.7609,
+          "val_acc": 97.2,
+          "ties": 1
+        },
+        "default": 90.6865,
+        "gcv_d1000": 90.8465,
+        "optimism": 0.2313999999999936,
+        "test_pick_minus_default": 1.305800000000005
+      }
+    ],
+    "optimism_mean": 0.723399999999998,
+    "optimism_std": 1.058907153625852,
+    "a_avg_std_over_seeds_default": 0.1582002528442931
+  },
+  "dtd": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "test_pick": {
+          "gamma": "100.0",
+          "dim": 10000,
+          "a_avg": 85.2156
+        },
+        "val_pick": {
+          "gamma": "1.0",
+          "dim": 1000,
+          "a_avg": 85.0807,
+          "val_acc": 96.875,
+          "ties": 27
+        },
+        "default": 85.0807,
+        "gcv_d1000": 85.0989,
+        "optimism": 0.1349000000000018,
+        "test_pick_minus_default": 0.1349000000000018
+      },
+      {
+        "seed": 123,
+        "test_pick": {
+          "gamma": "10.0",
+          "dim": 5000,
+          "a_avg": 87.442
+        },
+        "val_pick": {
+          "gamma": "1.0",
+          "dim": 5000,
+          "a_avg": 85.6955,
+          "val_acc": 100.0,
+          "ties": 11
+        },
+        "default": 86.8799,
+        "gcv_d1000": 86.9547,
+        "optimism": 1.7464999999999975,
+        "test_pick_minus_default": 0.5620999999999867
+      },
+      {
+        "seed": 2026,
+        "test_pick": {
+          "gamma": "10.0",
+          "dim": 2000,
+          "a_avg": 86.7475
+        },
+        "val_pick": {
+          "gamma": "100.0",
+          "dim": 1000,
+          "a_avg": 81.5604,
+          "val_acc": 100.0,
+          "ties": 5
+        },
+        "default": 85.6061,
+        "gcv_d1000": 84.8292,
+        "optimism": 5.187100000000001,
+        "test_pick_minus_default": 1.1414000000000044
+      }
+    ],
+    "optimism_mean": 2.3561666666666667,
+    "optimism_std": 2.5806881433705495,
+    "a_avg_std_over_seeds_default": 0.9251785629452002
+  },
+  "w2_rejected": false
+}

@@ -1,0 +1,51 @@
+{
+  "per_head": {
+    "foal": {
+      "current_domain_mean": 68.84583333333333,
+      "final_last_domain": 59.729166666666664,
+      "final_all_domains": 68.75833333333333,
+      "seen_domains_avg": 70.86416666666666
+    },
+    "foal_lam0.999": {
+      "current_domain_mean": 68.90833333333333,
+      "final_last_domain": 59.625,
+      "final_all_domains": 68.65833333333333,
+      "seen_domains_avg": 70.83793333333334
+    },
+    "foal_lam0.995": {
+      "current_domain_mean": 68.93333333333334,
+      "final_last_domain": 60.333333333333336,
+      "final_all_domains": 67.925,
+      "seen_domains_avg": 70.1687
+    },
+    "foal_lam0.99": {
+      "current_domain_mean": 68.4625,
+      "final_last_domain": 59.708333333333336,
+      "final_all_domains": 65.44583333333334,
+      "seen_domains_avg": 68.63706666666667
+    },
+    "foal_lam0.98": {
+      "current_domain_mean": 66.45416666666667,
+      "final_last_domain": 56.604166666666664,
+      "final_all_domains": 59.775,
+      "seen_domains_avg": 64.71093333333333
+    },
+    "ncm": {
+      "current_domain_mean": 56.833333333333336,
+      "final_last_domain": 46.25,
+      "final_all_domains": 55.36666666666667,
+      "seen_domains_avg": 58.8424
+    },
+    "slda": {
+      "current_domain_mean": 66.82083333333333,
+      "final_last_domain": 56.6875,
+      "final_all_domains": 67.10416666666666,
+      "seen_domains_avg": 69.0427
+    }
+  },
+  "w6": {
+    "last_domain_gain": -0.020833333333328596,
+    "all_domains_loss": 3.312499999999986,
+    "stands": false
+  }
+}

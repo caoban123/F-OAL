@@ -1,0 +1,57 @@
+{
+  "per_head": {
+    "foal": {
+      "stage1_all": 74.04166666666667,
+      "stage2_all": 56.333333333333336,
+      "stage2_relabelled": 32.916666666666664,
+      "stage2_unchanged": 79.75,
+      "stage2_predicts_old_label": 36.0
+    },
+    "foal_lam0.999": {
+      "stage1_all": 74.08333333333333,
+      "stage2_all": 57.895833333333336,
+      "stage2_relabelled": 36.041666666666664,
+      "stage2_unchanged": 79.75,
+      "stage2_predicts_old_label": 32.708333333333336
+    },
+    "foal_lam0.995": {
+      "stage1_all": 74.10416666666667,
+      "stage2_all": 64.10416666666667,
+      "stage2_relabelled": 48.541666666666664,
+      "stage2_unchanged": 79.66666666666667,
+      "stage2_predicts_old_label": 20.041666666666668
+    },
+    "foal_lam0.99": {
+      "stage1_all": 74.33333333333333,
+      "stage2_all": 70.04166666666667,
+      "stage2_relabelled": 61.0,
+      "stage2_unchanged": 79.08333333333333,
+      "stage2_predicts_old_label": 7.958333333333333
+    },
+    "foal_lam0.98": {
+      "stage1_all": 73.97916666666667,
+      "stage2_all": 73.04166666666667,
+      "stage2_relabelled": 69.41666666666667,
+      "stage2_unchanged": 76.66666666666667,
+      "stage2_predicts_old_label": 1.25
+    },
+    "ncm": {
+      "stage1_all": 66.39583333333333,
+      "stage2_all": 48.083333333333336,
+      "stage2_relabelled": 27.333333333333332,
+      "stage2_unchanged": 68.83333333333333,
+      "stage2_predicts_old_label": 29.875
+    },
+    "slda": {
+      "stage1_all": 39.958333333333336,
+      "stage2_all": 53.083333333333336,
+      "stage2_relabelled": 34.416666666666664,
+      "stage2_unchanged": 71.75,
+      "stage2_predicts_old_label": 35.875
+    }
+  },
+  "w6_real_drift": {
+    "gain_lam099_vs_foal": 13.708333333333336,
+    "stands": true
+  }
+}
