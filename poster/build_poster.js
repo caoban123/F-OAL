@@ -103,7 +103,7 @@ s.addText([
   ...para('Paper ngầm cho rằng:', 'cách học analytic (RLS) là lý do F-OAL vượt các phương pháp khác.'),
   ...para('Lý thuyết:', 'vì RLS = ridge trên toàn bộ dữ liệu (S1), F-OAL không vượt được một bộ phân loại tuyến tính học offline trên cùng feature. Trần do backbone quyết định.'),
   ...para('Cách thử (E3, E4):', 'giữ feature, đổi bộ phân loại (RanPAC [2], SLDA [3], NCM [4]); giữ F-OAL, đổi backbone (augreg_in1k, augreg2 của paper, DINOv2 [6]).'),
-  ...para('Kết quả:', 'RanPAC ≥ F-OAL trên cả 3 dataset (Aircraft +2,0, hơn ở cả 3 seed). Đổi backbone làm A_avg đổi 8–30 điểm; đổi bộ phân loại chỉ ≤ 2 điểm.', true),
+  ...para('Kết quả:', 'RanPAC ≥ F-OAL trên cả 3 dataset (Aircraft +2,0, hơn ở cả 3 seed). Từ cấu hình paper, nâng backbone lên DINOv2 thêm 1,4–15,6 điểm; thay bộ phân loại tốt nhất chỉ thêm ≤ 2. Backbone yếu hơn (in1k) mất 6,7–14,2.', true),
 ], { x: M + 0.35, y: r2 + 1.05, w: 5.3, h: 3.8, fontFace: BODY, fontSize: 16, valign: 'top', margin: 0,
   paraSpaceAfter: 8, isTextBox: true });
 s.addChart(pres.charts.BAR, [
@@ -113,14 +113,16 @@ s.addChart(pres.charts.BAR, [
   { name: 'NCM', labels: ['CIFAR-100', 'DTD', 'Aircraft'], values: [83.43, 78.05, 37.36] },
 ], { x: M + 5.85, y: r2 + 0.95, w: 4.55, h: 3.9, barDir: 'col', barGrouping: 'clustered', barGapWidthPct: 60,
   chartColors: [COL.foal, COL.ranpac, COL.slda, COL.ncm], valAxisMinVal: 0, valAxisMaxVal: 100,
+  showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0', dataLabelFontFace: BODY,
+  dataLabelFontSize: 11, dataLabelColor: INK,
   ...chartBase('Cùng feature, đổi bộ phân loại (A_avg %)'), objectName: 'Chart heads' });
 s.addChart(pres.charts.BAR, [
-  { name: 'Đổi backbone (in1k → DINOv2)', labels: ['CIFAR-100', 'DTD', 'Aircraft'], values: [12.85, 8.08, 29.73] },
-  { name: 'Đổi bộ phân loại (F-OAL → RanPAC)', labels: ['CIFAR-100', 'DTD', 'Aircraft'], values: [1.15, 0.25, 1.96] },
+  { name: 'Nâng backbone (augreg2 → DINOv2)', labels: ['CIFAR-100', 'DTD', 'Aircraft'], values: [2.66, 1.40, 15.56] },
+  { name: 'Thay bộ phân loại (F-OAL → RanPAC)', labels: ['CIFAR-100', 'DTD', 'Aircraft'], values: [1.15, 0.25, 1.96] },
 ], { x: M + 10.55, y: r2 + 0.95, w: 4.45, h: 3.9, barDir: 'col', barGrouping: 'clustered', barGapWidthPct: 60,
-  chartColors: ['33415C', 'B4BAC2'], valAxisMinVal: 0, valAxisMaxVal: 35, showValue: true,
+  chartColors: ['33415C', 'B4BAC2'], valAxisMinVal: 0, valAxisMaxVal: 18, showValue: true,
   dataLabelPosition: 'outEnd', dataLabelFormatCode: '0.0', dataLabelFontFace: BODY, dataLabelFontSize: 13,
-  dataLabelColor: INK, ...chartBase('A_avg đổi bao nhiêu điểm'), objectName: 'Chart backbone vs head' });
+  dataLabelColor: INK, ...chartBase('Từ cấu hình paper: A_avg tăng bao nhiêu'), objectName: 'Chart backbone vs head' });
 card(M + 0.35, r2 + 5.0, CW - 0.7, 0.8, 'FFFFFF', 'Direction 1');
 s.addText([
   { text: 'Hướng phát triển 1 · Đầu tư vào feature thay vì bộ phân loại: ', options: { bold: true, color: INK } },
@@ -139,10 +141,10 @@ s.addText([
   ...para('Kết quả (ρ = 100):', 'A_avg 90,6 → 72,4; 1/3 lớp hiếm 86,7% → 26,1%. NCM chỉ mất 12 điểm ở lớp hiếm; RanPAC (cũng là ridge) tụt giống F-OAL.', true),
 ], { x: M + 0.35, y: r3 + 1.05, w: 5.3, h: 3.35, fontFace: BODY, fontSize: 16, valign: 'top', margin: 0,
   paraSpaceAfter: 8, isTextBox: true });
-const rhos = ['ρ = 1', '10', '50', '100'];
+const rhos = ['ρ=1', 'ρ=10', 'ρ=50', 'ρ=100'];
 const lineOpts = (title, min) => ({ lineSize: 3, lineDataSymbol: 'circle', lineDataSymbolSize: 9,
   chartColors: [COL.foal, COL.air, COL.slda, COL.ncm], valAxisMinVal: min, valAxisMaxVal: 100,
-  ...chartBase(title) });
+  ...chartBase(title) });  // rho axis is categorical (not to scale)
 s.addChart(pres.charts.LINE, [
   { name: 'F-OAL', labels: rhos, values: [86.67, 63.49, 37.36, 26.07] },
   { name: 'F-OAL + trọng số lớp', labels: rhos, values: [86.67, 85.30, 80.89, 76.22] },
@@ -160,18 +162,18 @@ s.addChart(pres.charts.LINE, [
 card(M + 0.35, r3 + 4.55, CW - 0.7, 0.8, 'FFFFFF', 'Direction 2');
 s.addText([
   { text: 'Hướng phát triển 2 · Đánh trọng số theo lớp, π_c = N / (K·N_c) như AIR [5], vẫn dạng đóng, không lưu ảnh: ', options: { bold: true, color: INK } },
-  { text: 'ở ρ = 100, A_avg 72,4 → 86,9, lớp hiếm 26,1 → 76,2. Aircraft chỉ lấy lại 10 điểm vì nhiều lớp còn 1 ảnh.', options: { color: INK } },
+  { text: 'ở ρ = 100, A_avg 72,4 → 86,9, lớp hiếm 26,1 → 76,2. Aircraft chỉ lên 26,1 → 34,6 (lớp hiếm 0,2 → 10,5) vì 33/100 lớp còn đúng 1 ảnh.', options: { color: INK } },
 ], { x: M + 0.6, y: r3 + 4.55, w: CW - 1.2, h: 0.8, fontFace: BODY, fontSize: 17, valign: 'middle', margin: 0,
   isTextBox: true });
 
 // ---------- Row 4: other limits ----------
-const r4 = 20.05, r4h = 1.75;
+const r4 = 20.05, r4h = 1.9;
 card(M, r4, CW, r4h, TINT_NEUTRAL, 'Other limits card');
 s.addText('Giới hạn khác đã kiểm (chi tiết trong README)', { x: M + 0.35, y: r4 + 0.15, w: CW - 0.7, h: 0.5,
   fontFace: HEAD, fontSize: 22, bold: true, color: INK, margin: 0, isTextBox: true });
 const others = [
   ['γ, D chọn trên test.', 'Chọn trên test cao hơn chọn trên validation 4,5 điểm (Aircraft), 2,4 (DTD), lớn hơn độ lệch giữa các seed. GCV chọn γ không nhìn test, ngang mặc định.'],
-  ['float32.', 'Ở γ ≤ 0,01, RLS dạng code gốc mất xác định dương: CIFAR 90,5 → 8,1. Đối xứng hoá R sau mỗi bước là đủ cứu (60,07 so với 60,06 ở Aircraft).'],
+  ['float32.', 'Cấu hình paper (γ = 1, float64) không sao. Hạ xuống float32 với γ nhỏ thì R mất xác định dương: CIFAR γ = 0,001 còn 8,1% (float64: 90,5%). Đối xứng hoá R sau mỗi bước là đủ cứu.'],
   ['Nhãn đổi giữa luồng.', 'F-OAL không bỏ được nhãn cũ: 56,3%; RLS có hệ số quên λ = 0,99 đạt 70,0% (DTD, 20/40 lớp đổi nhãn).'],
 ];
 const ow = (CW - 0.7 - 0.6) / 3;
@@ -182,9 +184,9 @@ others.forEach(([b, t], i) => {
 
 // ---------- Footer ----------
 s.addText([
-  { text: 'Cách đo: A_avg = độ chính xác trung bình sau mỗi task; mọi số là trung bình 3 seed (42, 123, 2026), ViT-B/16 augreg2_in21k_ft_in1k như paper; feature cache khớp số tái lập cũ 9/9 run (lệch ≤ 0,01 điểm). W&B (tag poster, nhóm poster_E1–E12): forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction', options: { breakLine: true } },
+  { text: 'Cách đo: A_avg = độ chính xác trung bình sau mỗi task; mọi số là trung bình 3 seed (42, 123, 2026), ViT-B/16 augreg2_in21k_ft_in1k như paper; feature cache khớp số tái lập cũ 9/9 run (lệch ≤ 0,01 điểm). W&B (tag poster, nhóm poster_E1, E3, E4, E5, E10, E11, E12): forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction', options: { breakLine: true } },
   { text: '[1] Zhuang et al., F-OAL, NeurIPS 2024 · [2] McDonnell et al., RanPAC, NeurIPS 2023 · [3] Hayes & Kanan, Deep SLDA, CVPRW 2020 · [4] Zhou et al., SimpleCIL, IJCV 2024 · [5] Fang et al., AIR, arXiv 2408.10349 · [6] Oquab et al., DINOv2, TMLR 2024' },
-], { x: M, y: 21.95, w: CW, h: 0.85, fontFace: BODY, fontSize: 12, color: MUTED, valign: 'top', margin: 0,
+], { x: M, y: 22.1, w: CW, h: 0.85, fontFace: BODY, fontSize: 12, color: MUTED, valign: 'top', margin: 0,
   paraSpaceAfter: 4, isTextBox: true });
 
 pres.writeFile({ fileName: process.argv[2] || 'poster_foal_nhom12.pptx' }).then((f) => console.log('wrote', f));
