@@ -1,9 +1,52 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
+## 0. Poster gộp (v2)
+
+Poster A2 dọc, 1 slide: [`F-OAL_Poster_A2_v2.pptx`](F-OAL_Poster_A2_v2.pptx) (ảnh xem nhanh: [`F-OAL_Poster_A2_v2_preview.png`](F-OAL_Poster_A2_v2_preview.png)). Gộp poster lab2 ([`F-OAL_Critical_Analysis_Poster_A2.pptx`](F-OAL_Critical_Analysis_Poster_A2.pptx), [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](../docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) với các thí nghiệm P0–P8 bên dưới; file lab2 giữ nguyên.
+
+Dựng lại (cần `python-pptx`, `matplotlib`, `Pillow`; preview PNG xuất qua PowerPoint trên Windows):
+
+```bash
+python scripts/build_poster_assets_v2.py   # hình và công thức -> poster/assets_v2/
+python scripts/build_poster_a2_v2.py       # poster/F-OAL_Poster_A2_v2.pptx + preview
+```
+
+Luận điểm: F-OAL không quên, nhưng nghiêng về lớp đông (trục I) và không bỏ được nhãn cũ (trục II).
+
+| Phần | Nội dung | Nguồn |
+|---|---|---|
+| 02 Điểm mạnh | S1 RLS = ridge; S2 bộ nhớ và thời gian; S3 FF + chiếu phi tuyến | P1, P2, Table 4 (lab2) |
+| 03 Trục I | Lệch lớp: công thức, FD1, bác bỏ H1 | lab2 E1 (`results/lab2_empirical/e1_longtail/`), kiểm chéo P4 |
+| 04 Trục II | Nhãn đổi giữa luồng, hệ số quên λ (FD2) | P8, đối chứng P5 |
+| Bảng 1 | γ/D chọn trên test, Θ(D²) và double descent, chiếu N(0, 1), backbone, float32 | P6, lab2 E3, C1, P3, P7 |
+
+So với poster lab2: trục II cũ (Θ(D²), double descent, γ_auto) chuyển xuống Bảng 1 vì chỉ vỡ khi γ = 10⁻³ (paper dùng γ = 1) và lưới E3 chỉ có seed 42 (`results/lab2_empirical/e3_scaling_gamma/cifar100/e3_grid_runs.csv`); ở D = 1000 (chế độ ít mẫu V = 1.600), γ_auto ngang γ = 1 (87,74 so với 87,71). Trục I giữ nguyên số của lab2, thêm: công thức ‖w_c‖ chỉ gần tỉ lệ N_c khi lớp ít ảnh; β = 0,65, τ = 0,55 là hằng số trong `scripts/run_lab2_longtail.py` (không chọn trên validation); FD1 chưa chạy Aircraft.
+
+### Số trên poster v2 → run W&B
+
+| Số | Run | Ghi chú |
+|---|---|---|
+| S1: W lệch 7,4·10⁻¹⁰ | `nsindbbk` (P1_rls_equals_ridge) | `cifar100/relative_frobenius_diff` |
+| S1: quên 5,2% vs ER 16,7% | `3v53tmq5`, `xlcme1c3` | run tái lập CIFAR-100 |
+| S2: 28 s cả luồng CIFAR-100 | `s3cbnbat` (P2_head_swap_cifar100) | `foal/seconds_mean` = 27,6 |
+| S3: +10,6 DTD, +6,5 Aircraft | `2qksp3kv` | ablation Table 4 |
+| Trục I: 87,5 → 26,6, r = +0,89 | `g34o8awx` | lab2 E1 vanilla, ρ = 100 |
+| Trục I: FD1 69,3; chỉ chuẩn hoá 55,1 | `fqahbyt4`, `kafjjzio` | lab2 E1 |
+| Trục I: kiểm chéo Ā 72,4, lớp hiếm 26,1 | `fim2gobp` (P4_class_imbalance_cifar100) | `foal/rho100/{a_avg,few}` |
+| Trục I: Aircraft 26,1 → 34,6 | `gsskpowl` (P4_class_imbalance_aircraft) | `foal/rho100/a_avg`, `foal_air/rho100/a_avg` |
+| Trục II: 56,3 vs 70,0; đổi nhãn 33 vs 61; đoán nhãn cũ 36% | `huy3g0s0` (P8_label_swap_dtd) | `foal/*`, `foal_lam0.99/*` |
+| Trục II: 68,8 vs 65,4 (mất 3,3) | `zk1h1abj` (P5_domain_drift_dtd) | `*/final_all_domains` |
+| Bảng 1: lạc quan 4,5 / 2,4; GCV | `j2oi0qze`, `kvkijtum` (P6) | `optimism/mean`, `gcv_D1000/a_avg_mean` |
+| Bảng 1: α = 2,11; 72,6% ở D = 2000, γ = 10⁻³ | `nbr04hu5`, `kyj36qk9` | lab2 E3, seed 42 |
+| Bảng 1: DINOv2 64,2 → 79,8; in1k −6,7…−14,2 | `tywxbku2` (P3) và 2 run P3 còn lại | `gain/*`, `loss/*` |
+| Bảng 1: float32 8,1 vs 90,5 | `gmd10cim`, `quyy8ena` (P7) | `D1000/gamma0.001/*` |
+
+## Poster riêng v1 (layout B, để tham khảo)
+
 Poster A2 dọc, 1 slide: [`poster_foal_nhom12.pptx`](poster_foal_nhom12.pptx) (ảnh xem nhanh: [`poster_foal_nhom12.png`](poster_foal_nhom12.png)).
 Dựng lại bằng `node poster/build_poster_b.js out.pptx` (cần `pptxgenjs@3.12.0` và `qrcode@1.5.3`; số trên poster ghi tay trong script, lấy từ `results/poster/`).
 
-Luận điểm: F-OAL không quên và rất nhẹ, nhưng điểm số đến từ backbone và gãy khi dữ liệu lệch lớp.
+Luận điểm v1: F-OAL không quên và rất nhẹ, nhưng điểm số đến từ backbone và gãy khi dữ liệu lệch lớp.
 
 Mọi số là trung bình 3 seed (42, 123, 2026) trên ViT-B/16 `augreg2_in21k_ft_in1k` như paper, cùng luồng class-incremental và thứ tự lớp với phần reproduce. Baseline (NCM, SLDA, RanPAC, trọng số lớp kiểu AIR, RLS có hệ số quên) tự cài từ công thức trong paper của họ: [`src/foal/poster/heads.py`](../src/foal/poster/heads.py), có test trong [`tests/test_poster_heads.py`](../tests/test_poster_heads.py).
 
