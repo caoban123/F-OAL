@@ -1,4 +1,4 @@
-"""E5 + E9 (limitation W2): gamma x D grid, test-picked vs validation-picked, and GCV.
+"""P6 (limitation L1): gamma x D grid, test-picked vs validation-picked, and GCV.
 
 For each dataset, seed and projection size D, F-OAL is solved in closed form for every
 gamma (see ``src/foal/poster/ridge_grid.py``). Two selection rules are compared:
@@ -7,12 +7,12 @@ gamma (see ``src/foal/poster/ridge_grid.py``). Two selection rules are compared:
 (B) online-legal: the (gamma, D) with the best accuracy on 20% of task 1's training data,
     fitted on the other 80% (ties broken toward the paper default gamma=1, D=1000).
 
-Optimism = A_avg(A) - A_avg(B). W2 is rejected if the optimism is below one standard
-deviation (over seeds) on both FGVC-Aircraft and DTD. E9 adds a run whose gamma is picked
+Optimism = A_avg(A) - A_avg(B). L1 is rejected if the optimism is below one standard
+deviation (over seeds) on both FGVC-Aircraft and DTD. P6 adds a run whose gamma is picked
 per task by GCV from streaming statistics only.
 
 Usage:
-    python scripts/poster/e5_gamma_dim.py --features features --out results/poster/e5 --device cuda
+    python scripts/poster/p6_gamma_dim_selection.py --features features --out results/poster/p6_gamma_dim_selection --device cuda
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ FIELDS = ['dataset', 'seed', 'dim', 'gamma', 'a_avg', 'a_last', 'forgetting', 'v
 
 
 def analyse(rows: list[dict]) -> dict:
-    """Selection (A) vs (B), optimism per seed, GCV vs default, and the W2 verdict."""
+    """Selection (A) vs (B), optimism per seed, GCV vs default, and the L1 verdict."""
     out: dict = {}
     grid = [r for r in rows if r['gamma'] != 'gcv']
     for d in sorted({r['dataset'] for r in rows}):
@@ -79,10 +79,10 @@ def analyse(rows: list[dict]) -> dict:
 
 
 def main() -> None:
-    """Run the grid for every dataset/seed/D, then write ``e5_grid.csv`` and ``e5_summary.json``."""
+    """Run the grid for every dataset/seed/D, then write ``grid.csv`` and ``summary.json``."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e5')
+    parser.add_argument('--out', default='results/poster/p6_gamma_dim_selection')
     parser.add_argument('--datasets', default='dtd,aircraft,cifar100')
     parser.add_argument('--dims', default=','.join(str(d) for d in DIMS))
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
@@ -90,7 +90,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    csv_path = out / 'e5_grid.csv'
+    csv_path = out / 'grid.csv'
     rows: list[dict] = []
     if csv_path.exists():
         for r in csv.DictReader(csv_path.open(encoding='utf-8')):
@@ -127,7 +127,7 @@ def main() -> None:
                 rows.extend(new)
                 print(f'{dataset} seed {seed} D {dim}: {time.monotonic() - t0:.0f}s', flush=True)
                 if not args.no_wandb:
-                    log_run(f'e5_{dataset}_seed{seed}_D{dim}', 'E5',
+                    log_run(f'p6_{dataset}_seed{seed}_D{dim}', 'P6_gamma_dim_selection',
                             {'dataset': dataset, 'seed': seed, 'dim': dim, 'gammas': list(GAMMAS)},
                             {f'a_avg_pct/gamma_{r["gamma"]}': r['a_avg'] for r in new}
                             | {f'val_acc_pct/gamma_{r["gamma"]}': r['val_acc'] for r in new if r['val_acc'] is not None},
@@ -137,7 +137,7 @@ def main() -> None:
                     w.writeheader()
                     w.writerows(rows)
     summary = analyse(rows)
-    (out / 'e5_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps({d: {k: v for k, v in s.items() if k != 'per_seed'} if isinstance(s, dict) else s
                       for d, s in summary.items()}, indent=2))
 

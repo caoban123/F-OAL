@@ -1,11 +1,11 @@
-"""Poster figures and markdown tables from the E3/E4/E5 result files.
+"""Poster figures and markdown tables from the P2/P3/P6 result files.
 
-Reads ``results/poster/e3/e3_runs.csv`` (+ ``results/poster/e4/*/e3_runs.csv``) and
-``results/poster/e5/e5_grid.csv`` and writes:
+Reads ``results/poster/p2_head_swap/runs.csv`` (+ ``results/poster/p3_backbone_swap/*/runs.csv``) and
+``results/poster/p6_gamma_dim_selection/grid.csv`` and writes:
 
-* ``e3_heads.png``: A_avg (mean +- std over 3 seeds) of each head per dataset;
-* ``e4_backbone_vs_head.png``: spread across backbones vs spread across heads;
-* ``e5_heatmap_<dataset>.png``: mean A_avg over gamma x D, test-picked and val-picked cells;
+* ``p2_head_swap.png``: A_avg (mean +- std over 3 seeds) of each head per dataset;
+* ``p3_backbone_vs_head.png``: spread across backbones vs spread across heads;
+* ``p6_heatmap_<dataset>.png``: mean A_avg over gamma x D, test-picked and val-picked cells;
 * ``tables.md``: the same numbers as markdown tables.
 
 Usage:
@@ -43,7 +43,7 @@ def mean_std(values: list[float]) -> tuple[float, float]:
     return statistics.mean(values), statistics.stdev(values) if len(values) > 1 else 0.0
 
 
-def e3_figure(rows: list[dict], out: Path, md: list[str]) -> None:
+def p2_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     """Grouped bars: head x dataset, plus a markdown table with paired gaps to F-OAL."""
     by = defaultdict(list)
     for r in rows:
@@ -60,8 +60,8 @@ def e3_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     ax.legend(ncol=4, fontsize=8)
     ax.set_title('Same frozen ViT features, different classifier (3 seeds)')
     fig.tight_layout()
-    fig.savefig(out / 'e3_heads.png', dpi=200)
-    md += ['## E3: classifier swap on the same features (A_avg %, mean ± std, 3 seeds)', '',
+    fig.savefig(out / 'p2_head_swap.png', dpi=200)
+    md += ['## P2: classifier swap on the same features (A_avg %, mean ± std, 3 seeds)', '',
            '| Dataset | ' + ' | '.join(HEAD_NAMES[h] for h in HEADS) + ' |', '|---' * 5 + '|']
     for d in DATASETS:
         cells = []
@@ -71,7 +71,7 @@ def e3_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     md.append('')
 
 
-def e4_figure(rows: list[dict], out: Path, md: list[str]) -> None:
+def p3_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     """Range of mean A_avg across backbones (per head) vs across heads (per backbone)."""
     by = defaultdict(list)
     for r in rows:
@@ -79,7 +79,7 @@ def e4_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     backbones = sorted({r.get('backbone') or 'augreg2_in21k_ft_in1k' for r in rows})
     if len(backbones) < 2:
         return
-    md += ['## E4: backbone x head (A_avg %, mean of 3 seeds)', '']
+    md += ['## P3: backbone x head (A_avg %, mean of 3 seeds)', '']
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True)
     for ax, d in zip(axes, DATASETS):
         for h in HEADS:
@@ -96,15 +96,15 @@ def e4_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     axes[0].set_ylabel('A_avg (%)')
     axes[0].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(out / 'e4_backbone_vs_head.png', dpi=200)
+    fig.savefig(out / 'p3_backbone_vs_head.png', dpi=200)
 
 
-def e5_figures(rows: list[dict], summary: dict, out: Path, md: list[str]) -> None:
+def p6_figures(rows: list[dict], summary: dict, out: Path, md: list[str]) -> None:
     """Heatmap of mean A_avg over gamma x D per dataset; table of the selection rules."""
     grid = [r for r in rows if r['gamma'] != 'gcv']
     gammas = sorted({float(r['gamma']) for r in grid})
     dims = sorted({int(r['dim']) for r in grid})
-    md += ['## E5/E9: picking gamma and D (A_avg %, 3 seeds)', '',
+    md += ['## P6: picking gamma and D (A_avg %, 3 seeds)', '',
            '| Dataset | Default γ=1, D=1000 | Picked on test (paper) | Picked on train-val (online) | '
            'Optimism | GCV γ, D=1000 |', '|---' * 6 + '|']
     for d in DATASETS:
@@ -128,7 +128,7 @@ def e5_figures(rows: list[dict], summary: dict, out: Path, md: list[str]) -> Non
         fig.colorbar(im, ax=ax, label='A_avg (%)')
         ax.set_title(f'{NAMES[d]}: mean A_avg over gamma x D')
         fig.tight_layout()
-        fig.savefig(out / f'e5_heatmap_{d}.png', dpi=200)
+        fig.savefig(out / f'p6_heatmap_{d}.png', dpi=200)
         s = summary.get(d)
         if s:
             ps = s['per_seed']
@@ -140,11 +140,11 @@ def e5_figures(rows: list[dict], summary: dict, out: Path, md: list[str]) -> Non
     md.append('')
 
 
-def e10_figure(rows: list[dict], out: Path, md: list[str]) -> None:
-    """A_avg vs gamma, float32 vs float64, official RLS update (W4)."""
+def p7_figure(rows: list[dict], out: Path, md: list[str]) -> None:
+    """A_avg vs gamma, float32 vs float64, official RLS update (L2)."""
     rows = [r for r in rows if r['batch_size'] == '10']
     fig, axes = plt.subplots(1, 2, figsize=(8, 3.2), sharey=True)
-    md += ['## E10: float32 vs float64 RLS (official update; A_avg %)', '',
+    md += ['## P7: float32 vs float64 RLS (official update; A_avg %)', '',
            '| Dataset | D | gamma | float64 | float32 | float32, symmetrized R |', '|---' * 6 + '|']
     for ax, d in zip(axes, ('cifar100', 'aircraft')):
         for dim, ls in (('1000', '-'), ('5000', ':')):
@@ -163,7 +163,7 @@ def e10_figure(rows: list[dict], out: Path, md: list[str]) -> None:
         ax.legend(fontsize=7)
     axes[0].set_ylabel('A_avg (%)')
     fig.tight_layout()
-    fig.savefig(out / 'e10_precision.png', dpi=200)
+    fig.savefig(out / 'p7_float32_precision.png', dpi=200)
     cell = defaultdict(list)
     for r in rows:
         cell[(r['dataset'], r['dim'], float(r['gamma']), r['dtype'], r['form'])].append(float(r['a_avg']))
@@ -176,12 +176,12 @@ def e10_figure(rows: list[dict], out: Path, md: list[str]) -> None:
     md.append('')
 
 
-def e11_figure(summary: dict, out: Path, md: list[str]) -> None:
-    """A_avg and rare-class accuracy vs imbalance ratio (intra-task long tail, W5)."""
+def p4_figure(summary: dict, out: Path, md: list[str]) -> None:
+    """A_avg and rare-class accuracy vs imbalance ratio (intra-task long tail, W2)."""
     heads = ('foal', 'foal_air', 'slda', 'ncm', 'ranpac')
     labels = {**HEAD_NAMES, 'foal_air': 'F-OAL + AIR weights'}
     fig, axes = plt.subplots(1, 2, figsize=(8, 3.2))
-    md += ['## E11: long-tailed streams (intra-task; A_avg % / rare-third accuracy %)', '']
+    md += ['## P4: long-tailed streams (intra-task; A_avg % / rare-third accuracy %)', '']
     for ax, d in zip(axes, ('cifar100', 'aircraft')):
         if d not in summary:
             continue
@@ -201,13 +201,13 @@ def e11_figure(summary: dict, out: Path, md: list[str]) -> None:
     axes[0].set_ylabel('accuracy on rare classes (%)')
     axes[0].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(out / 'e11_imbalance.png', dpi=200)
+    fig.savefig(out / 'p4_class_imbalance.png', dpi=200)
 
 
-def e12_figure(summary: dict, out: Path, md: list[str]) -> None:
-    """Final accuracy on the last domain vs on all domains per head (W6)."""
+def p5_figure(summary: dict, out: Path, md: list[str]) -> None:
+    """Final accuracy on the last domain vs on all domains per head (L3)."""
     per = summary['per_head']
-    md += ['## E12: drifting DTD domains clean→blur→noise→gray→lowres (%, mean of 3 seeds)', '',
+    md += ['## P5: drifting DTD domains clean→blur→noise→gray→lowres (%, mean of 3 seeds)', '',
            '| Head | Current domain (mean over stages) | Last domain, end | All domains, end | '
            'Seen domains (mean over stages) |', '|---' * 5 + '|']
     for h, m in per.items():
@@ -221,7 +221,7 @@ def e12_figure(summary: dict, out: Path, md: list[str]) -> None:
     ax.set_xlabel('accuracy on all domains at the end (%)')
     ax.set_ylabel('accuracy on the last domain (%)')
     fig.tight_layout()
-    fig.savefig(out / 'e12_drift.png', dpi=200)
+    fig.savefig(out / 'p5_domain_drift.png', dpi=200)
 
 
 def main() -> None:
@@ -233,24 +233,24 @@ def main() -> None:
     out = root / 'figures'
     out.mkdir(parents=True, exist_ok=True)
     md: list[str] = ['# Poster result tables', '']
-    e3 = read(root / 'e3' / 'e3_runs.csv')
-    if e3:
-        e3_figure(e3, out, md)
-    e4 = list(e3)
-    for p in sorted((root / 'e4').glob('*/e3_runs.csv')):
-        e4 += read(p)
-    if e4:
-        e4_figure(e4, out, md)
-    e5 = read(root / 'e5' / 'e5_grid.csv')
-    if e5:
-        summary_path = root / 'e5' / 'e5_summary.json'
+    p2 = read(root / 'p2_head_swap' / 'runs.csv')
+    if p2:
+        p2_figure(p2, out, md)
+    p3 = list(p2)
+    for p in sorted((root / 'p3_backbone_swap').glob('*/runs.csv')):
+        p3 += read(p)
+    if p3:
+        p3_figure(p3, out, md)
+    p6 = read(root / 'p6_gamma_dim_selection' / 'grid.csv')
+    if p6:
+        summary_path = root / 'p6_gamma_dim_selection' / 'summary.json'
         summary = json.loads(summary_path.read_text(encoding='utf-8')) if summary_path.exists() else {}
-        e5_figures(e5, summary, out, md)
-    e10 = read(root / 'e10' / 'e10_runs.csv')
-    if e10:
-        e10_figure(e10, out, md)
-    for name, fn in (('e11', e11_figure), ('e12', e12_figure)):
-        path = root / name / f'{name}_summary.json'
+        p6_figures(p6, summary, out, md)
+    p7 = read(root / 'p7_float32_precision' / 'runs.csv')
+    if p7:
+        p7_figure(p7, out, md)
+    for name, fn in (('p4_class_imbalance', p4_figure), ('p5_domain_drift', p5_figure)):
+        path = root / name / 'summary.json'
         if path.exists():
             fn(json.loads(path.read_text(encoding='utf-8')), out, md)
     (out / 'tables.md').write_text('\n'.join(md), encoding='utf-8')

@@ -1,4 +1,4 @@
-"""E1 (strength S1): one-pass block RLS equals one-shot ridge regression on all data seen.
+"""P1 (strength S1): one-pass block RLS equals one-shot ridge regression on all data seen.
 
 After the full class-incremental stream, the RLS weights ``W_RLS`` are compared with the
 closed-form ridge solution ``W = (Z^T Z + gamma I)^-1 Z^T Y`` computed at once on every
@@ -6,7 +6,7 @@ training sample of the stream (float64). Acceptance: relative Frobenius differen
 <= 1e-8 and identical test predictions.
 
 Usage:
-    python scripts/poster/e1_rls_vs_ridge.py --features features --out results/poster/e1
+    python scripts/poster/p1_rls_equals_ridge.py --features features --out results/poster/p1_rls_equals_ridge
 """
 from __future__ import annotations
 
@@ -51,10 +51,10 @@ def compare(feature_dir: str, dataset: str, seed: int = 42, gamma: float = 1.0) 
 
 
 def main() -> None:
-    """Run E1 on CIFAR-100 and FGVC-Aircraft and write ``e1.json``."""
+    """Run P1 on CIFAR-100 and FGVC-Aircraft and write ``results.json``."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e1')
+    parser.add_argument('--out', default='results/poster/p1_rls_equals_ridge')
     parser.add_argument('--datasets', default='aircraft,cifar100')
     args = parser.parse_args()
     out = Path(args.out)
@@ -62,7 +62,7 @@ def main() -> None:
     rows = [compare(args.features, d) for d in args.datasets.split(',')]
     for r in rows:
         print(json.dumps(r))
-    (out / 'e1.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
+    (out / 'results.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
     sys.exit(0 if all(r['accepted'] for r in rows) else 1)
 
 

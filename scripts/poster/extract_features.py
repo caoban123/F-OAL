@@ -3,7 +3,7 @@
 For each image the script stores:
   * ``ff``:   LayerNorm(mean of the 12 block CLS tokens)   -> feature used by F-OAL with FF
   * ``last``: LayerNorm(CLS token of the last block)       -> feature used by F-OAL without FF
-  * ``blocks`` (optional, float16): the 12 raw CLS tokens, for feature-fusion variants (E6)
+  * ``blocks`` (optional, float16): the 12 raw CLS tokens, for feature-fusion variants
 
 These are exactly the encoder outputs of ``src.foal.backbone.FrozenViT`` with
 ``feature_fusion=True`` / ``False``; caching them per sample index lets every later
@@ -55,9 +55,9 @@ class AllImages(Dataset):
 
 
 class Corrupted:
-    """Apply a fixed image corruption after resize + ToTensor (raw [0, 1] images, poster E12).
+    """Apply a fixed image corruption after resize + ToTensor (raw [0, 1] images, poster P5).
 
-    Used to build the domains of the domain-incremental stream of W6:
+    Used to build the domains of the domain-incremental stream of L3:
     ``blur`` (Gaussian, sigma 4), ``noise`` (additive Gaussian, std 0.15, seeded by the image
     content so it is reproducible), ``gray`` (3-channel grayscale), ``lowres`` (down to
     32x32 and back to 224 with bilinear resizing). Must run before any normalization.
@@ -161,14 +161,14 @@ def main() -> None:
     parser.add_argument('--backbone', default='vit_base_patch16_224.augreg2_in21k_ft_in1k')
     parser.add_argument('--normalize', action='store_true', help='Normalize with mean=std=0.5 (default: raw)')
     parser.add_argument('--timm-norm', action='store_true',
-                        help="Normalize with the backbone's own pretrained mean/std (E4 backbones)")
+                        help="Normalize with the backbone's own pretrained mean/std (P3 backbones)")
     parser.add_argument('--model-kwargs', default='{}', help='JSON kwargs for timm.create_model, e.g. {"img_size": 224}')
     parser.add_argument('--keep-blocks', action='store_true', help='Also save the 12 raw CLS tokens (float16)')
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--num-workers', type=int, default=4)
     parser.add_argument('--out', default='features')
     parser.add_argument('--corruption', default='none', choices=['none', 'blur', 'noise', 'gray', 'lowres'],
-                        help='Image corruption for the domain-incremental stream (E12); raw images only')
+                        help='Image corruption for the domain-incremental stream (P5); raw images only')
     args = parser.parse_args()
 
     import timm

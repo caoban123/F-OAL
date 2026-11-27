@@ -1,4 +1,4 @@
-"""Unit tests for the poster experiments: stream replay and replacement heads (E1, E3)."""
+"""Unit tests for the poster experiments: stream replay and replacement heads (P1, P2)."""
 from __future__ import annotations
 
 import numpy as np
@@ -74,7 +74,7 @@ def test_ranpac_solution_is_ridge_on_all_seen_data():
 
 
 def test_closed_form_sweep_matches_rls_stream():
-    """E5 grid: the eigendecomposition path reproduces the RLS stream (primal and dual forms)."""
+    """P6 grid: the eigendecomposition path reproduces the RLS stream (primal and dual forms)."""
     from src.foal.poster.ridge_grid import sweep, validation_scores
     stream, x, y, xt = toy_stream()
     for dim in (20, 200):  # 20 < samples seen (primal), 200 > samples (dual)

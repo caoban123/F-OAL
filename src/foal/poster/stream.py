@@ -178,7 +178,7 @@ class FOALHead:
         """Apply the frozen SmoothProjection (identity without SP).
 
         By default in float32 like ``FOALModel``; ``projection_float64`` makes the map
-        independent of the batch shape (used by E1 to compare RLS and ridge on identical rows).
+        independent of the batch shape (used by P1 to compare RLS and ridge on identical rows).
         """
         with torch.no_grad():
             if self.projection is None:

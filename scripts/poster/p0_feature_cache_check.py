@@ -1,4 +1,4 @@
-"""G1 acceptance: recompute A0 (full F-OAL) from cached features and compare to the reproduction.
+"""P0 acceptance: recompute A0 (full F-OAL) from cached features and compare to the reproduction.
 
 The cache is accepted only if every (dataset, seed) A0 run recomputed on CPU from the
 cached features matches the numbers already reported by the team (README / W&B):
@@ -11,7 +11,7 @@ Tolerance: 0.05 percentage points on A_avg and A_last (GPU vs CPU float noise).
 It also runs C3-E (DTD, LANCZOS raw resize) next to the reported C3-D (bilinear raw).
 
 Usage:
-    python scripts/poster/g1_verify_a0.py --features features --out results/poster/g1
+    python scripts/poster/p0_feature_cache_check.py --features features --out results/poster/p0_feature_cache_check
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def main() -> None:
     """Recompute A0 for 3 datasets x 3 seeds, compare, run C3-E, write csv/json."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/g1')
+    parser.add_argument('--out', default='results/poster/p0_feature_cache_check')
     parser.add_argument('--datasets', default='dtd,aircraft,cifar100')
     args = parser.parse_args()
     out = Path(args.out)
@@ -91,7 +91,7 @@ def main() -> None:
                      'forgetting_past_tasks': round(100 * m['forgetting_past_tasks'], 4)})
         print(json.dumps(c3e[-1]), flush=True)
 
-    with (out / 'g1_a0_check.csv').open('w', newline='', encoding='utf-8') as f:
+    with (out / 'a0_check.csv').open('w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -100,9 +100,9 @@ def main() -> None:
             w = csv.DictWriter(f, fieldnames=list(c3e[0]))
             w.writeheader()
             w.writerows(c3e)
-    (out / 'g1_summary.json').write_text(json.dumps({'accepted': ok, 'tolerance_pp': TOL_PP,
+    (out / 'summary.json').write_text(json.dumps({'accepted': ok, 'tolerance_pp': TOL_PP,
                                                      'a0': rows, 'c3e': c3e}, indent=2), encoding='utf-8')
-    print('G1 ACCEPTED' if ok else 'G1 REJECTED: cache does not reproduce the reported A0')
+    print('P0 ACCEPTED' if ok else 'P0 REJECTED: cache does not reproduce the reported A0')
     sys.exit(0 if ok else 1)
 
 

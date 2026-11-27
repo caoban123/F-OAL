@@ -1,4 +1,4 @@
-"""Replacement classifiers on the same frozen ViT features (poster experiment E3).
+"""Replacement classifiers on the same frozen ViT features (poster experiment P2).
 
 Each head is re-implemented from the description in its paper (no code copied):
 
@@ -211,7 +211,7 @@ class RanPACHead:
 
 
 class BalancedRidgeHead:
-    """F-OAL with class-balanced sample weights (AIR-style re-weighting, poster E11).
+    """F-OAL with class-balanced sample weights (AIR-style re-weighting, poster P4).
 
     Re-implements only the analytic re-weighting idea of AIR (Fang et al., "AIR: Analytic
     Imbalance Rectifier for Continual Learning", arXiv 2408.10349): every sample of class
@@ -281,7 +281,7 @@ class BalancedRidgeHead:
 
 
 class ForgettingRidgeHead:
-    """F-OAL with an exponential forgetting factor (poster E12, direction for W6).
+    """F-OAL with an exponential forgetting factor (poster P5, direction for L3).
 
     Classic exponentially weighted least squares (Haykin, "Adaptive Filter Theory", RLS with
     forgetting factor): after every mini-batch the sufficient statistics decay,

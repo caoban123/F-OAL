@@ -1,9 +1,9 @@
-"""E12b (W6, real drift): the label of half the classes changes in the middle of the stream.
+"""P8 (L3, real drift): the label of half the classes changes in the middle of the stream.
 
-E12 drifts only the image domain, and there old data still helps (same labels). The
-argument behind W6 is about *real* drift, a change of P(y | x): F-OAL equals ridge on all
+P5 drifts only the image domain, and there old data still helps (same labels). The
+argument behind L3 is about *real* drift, a change of P(y | x): F-OAL equals ridge on all
 data seen with equal weights, so it cannot drop an outdated labelling. This stress test,
-added after E12 rejected the domain-drift version, makes that drift explicit on clean DTD
+added after P5 rejected the domain-drift version, makes that drift explicit on clean DTD
 features:
 
 * stage 1: the first 20 training images of each of the 40 classes, original labels;
@@ -14,11 +14,11 @@ After each stage every head is tested on the full test set under the labelling o
 stage. Reported: final accuracy under the new labelling (all classes, relabelled classes,
 unchanged classes) and stage-1 accuracy.
 
-W6 (real drift) stands if, at the end, F-OAL with a forgetting factor ``lam = 0.99`` beats
+L3 (real drift) stands if, at the end, F-OAL with a forgetting factor ``lam = 0.99`` beats
 F-OAL by >= 2 points under the new labelling (mean over 3 seeds); fixed before running.
 
 Usage:
-    python scripts/poster/e12b_label_swap.py --features features --out results/poster/e12b
+    python scripts/poster/p8_label_swap.py --features features --out results/poster/p8_label_swap
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.poster.e3_heads import make_head  # noqa: E402
+from scripts.poster.p2_head_swap import make_head  # noqa: E402
 from src.foal.poster.heads import ForgettingRidgeHead  # noqa: E402
 from src.foal.poster.stream import build_stream, load_split  # noqa: E402
 from src.foal.poster.tracking import log_run  # noqa: E402
@@ -61,7 +61,7 @@ def main() -> None:
     """Run every head and seed on the two-stage relabelled DTD stream."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e12b')
+    parser.add_argument('--out', default='results/poster/p8_label_swap')
     parser.add_argument('--lams', default='0.999,0.995,0.99,0.98')
     parser.add_argument('--no-wandb', action='store_true')
     args = parser.parse_args()
@@ -115,10 +115,10 @@ def main() -> None:
             rows.append(row)
             print(json.dumps(row), flush=True)
             if not args.no_wandb:
-                log_run(f'e12b_{name}_dtd_label_swap_seed{seed}', 'E12',
+                log_run(f'p8_{name}_dtd_label_swap_seed{seed}', 'P8_label_swap',
                         {'dataset': 'dtd', 'head': name, 'seed': seed, 'drift': 'label_swap_half'},
                         res, None, ('dtd', name, 'label_swap'))
-    with (out / 'e12b_runs.csv').open('w', newline='', encoding='utf-8') as f:
+    with (out / 'runs.csv').open('w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -126,7 +126,7 @@ def main() -> None:
     per = {h: {k: statistics.mean(r[k] for r in rows if r['head'] == h) for k in keys} for h in heads}
     gain = per[f'foal_lam{MAIN_LAM:g}']['stage2_all'] - per['foal']['stage2_all']
     summary = {'per_head': per, 'w6_real_drift': {'gain_lam099_vs_foal': gain, 'stands': bool(gain >= 2)}}
-    (out / 'e12b_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps(summary, indent=1))
 
 

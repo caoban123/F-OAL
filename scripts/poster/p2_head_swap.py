@@ -1,4 +1,4 @@
-"""E3 (limitation W1): swap F-OAL's classifier for other heads on the same frozen features.
+"""P2 (limitation W1): swap F-OAL's classifier for other heads on the same frozen features.
 
 Heads: F-OAL (A0: FF + SmoothProjection D=1000 + RLS, gamma=1), NCM (SimpleCIL), SLDA
 (Hayes & Kanan 2020) and RanPAC phase 2 (random ReLU features M=10,000 + ridge, lambda
@@ -8,7 +8,7 @@ W1 is rejected if F-OAL beats both SLDA and RanPAC on >= 2 of 3 datasets, each t
 more than 2 standard deviations of the paired (same seed) difference.
 
 Usage:
-    python scripts/poster/e3_heads.py --features features --out results/poster/e3 \
+    python scripts/poster/p2_head_swap.py --features features --out results/poster/p2_head_swap \
         --heads foal,ncm,slda,ranpac --device cuda
 """
 from __future__ import annotations
@@ -80,12 +80,12 @@ def main() -> None:
     """Run every head on every dataset and seed, write csv/json and offline W&B runs."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e3')
+    parser.add_argument('--out', default='results/poster/p2_head_swap')
     parser.add_argument('--heads', default='foal,ncm,slda,ranpac')
     parser.add_argument('--datasets', default='dtd,aircraft,cifar100')
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--backbone-tag', default='augreg2_in21k_ft_in1k',
-                        help='Cached backbone (E4 reuses this script with other backbones)')
+                        help='Cached backbone (P3 reuses this script with other backbones)')
     parser.add_argument('--interpolation', default=None, help='Cached resize (default: A0 of each dataset)')
     parser.add_argument('--normalize', action='store_true', help='Cached features were normalized')
     parser.add_argument('--ranpac-m', type=int, default=10000, help='RanPAC projection size (paper: 10,000)')
@@ -93,7 +93,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    csv_path = out / 'e3_runs.csv'
+    csv_path = out / 'runs.csv'
     rows: list[dict] = []
     if csv_path.exists():  # resume: keep finished runs
         rows = [{**r, 'seed': int(r['seed']), 'a_avg': float(r['a_avg']), 'a_last': float(r['a_last']),
@@ -121,8 +121,8 @@ def main() -> None:
                 rows.append(row)
                 print(json.dumps(row), flush=True)
                 if not args.no_wandb:
-                    exp = 'E3' if args.backbone_tag == 'augreg2_in21k_ft_in1k' else 'E4'
-                    log_run(f'{exp.lower()}_{name}_{dataset}_{args.backbone_tag}_seed{seed}', exp,
+                    exp = 'P2_head_swap' if args.backbone_tag == 'augreg2_in21k_ft_in1k' else 'P3_backbone_swap'
+                    log_run(f'{exp[:2].lower()}_{name}_{dataset}_{args.backbone_tag}_seed{seed}', exp,
                             {'dataset': dataset, 'head': name, 'seed': seed, 'backbone': args.backbone_tag,
                              'features': 'ff', 'interpolation': args.interpolation or 'a0',
                              'normalize': args.normalize},
@@ -133,7 +133,7 @@ def main() -> None:
                     w.writeheader()
                     w.writerows(rows)
     summary = aggregate(rows)
-    (out / 'e3_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps(summary['w1']))
 
 

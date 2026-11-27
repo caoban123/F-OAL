@@ -1,4 +1,4 @@
-"""E12 (W6): F-OAL cannot forget, so it cannot follow drifting data.
+"""P5 (L3): F-OAL cannot forget, so it cannot follow drifting data.
 
 F-OAL equals ridge regression on *all* data seen, every sample with the same weight; the
 paper only studies class-incremental streams (new classes, fixed domain). Here the 40 DTD
@@ -19,11 +19,11 @@ Reported per run: accuracy on the current domain after each stage (mean), final 
 on the last domain, final mean over all domains, and the mean over stages of the mean
 over seen domains.
 
-W6 stands if, on the last domain at the end, ``lam = 0.99`` beats F-OAL by >= 2 points while
+L3 stands if, on the last domain at the end, ``lam = 0.99`` beats F-OAL by >= 2 points while
 its final mean over all domains is at most 1 point lower (means over 3 seeds).
 
 Usage:
-    python scripts/poster/e12_drift.py --features features --out results/poster/e12
+    python scripts/poster/p5_domain_drift.py --features features --out results/poster/p5_domain_drift
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.poster.e3_heads import make_head  # noqa: E402
+from scripts.poster.p2_head_swap import make_head  # noqa: E402
 from src.foal.poster.heads import ForgettingRidgeHead  # noqa: E402
 from src.foal.poster.stream import DEFAULT_BACKBONE_TAG, build_stream, load_split  # noqa: E402
 from src.foal.poster.tracking import log_run  # noqa: E402
@@ -87,7 +87,7 @@ def metrics(matrix: list[list[float]]) -> dict:
 
 
 def analyse(rows: list[dict]) -> dict:
-    """Mean over seeds per head and the W6 verdict."""
+    """Mean over seeds per head and the L3 verdict."""
     by: dict = {}
     for r in rows:
         by.setdefault(r['head'], []).append(r)
@@ -107,13 +107,13 @@ def main() -> None:
     """Run every head and seed on the drifting DTD stream; write csv/json (resumable)."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e12')
+    parser.add_argument('--out', default='results/poster/p5_domain_drift')
     parser.add_argument('--lams', default='0.999,0.995,0.99,0.98')
     parser.add_argument('--no-wandb', action='store_true')
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    csv_path = out / 'e12_runs.csv'
+    csv_path = out / 'runs.csv'
     rows = list(csv.DictReader(csv_path.open(encoding='utf-8'))) if csv_path.exists() else []
     done = {(r['head'], int(r['seed'])) for r in rows}
 
@@ -146,7 +146,7 @@ def main() -> None:
             rows.append(row)
             print(json.dumps(row), flush=True)
             if not args.no_wandb:
-                log_run(f'e12_{name}_dtd_drift_seed{seed}', 'E12',
+                log_run(f'p5_{name}_dtd_drift_seed{seed}', 'P5_domain_drift',
                         {'dataset': 'dtd', 'head': name, 'seed': seed, 'domains': list(DOMAINS)},
                         {k: row[k] for k in ('current_domain_mean', 'final_last_domain', 'final_all_domains',
                                               'seen_domains_avg')}, matrix, ('dtd', name))
@@ -155,7 +155,7 @@ def main() -> None:
                 w.writeheader()
                 w.writerows(rows)
     summary = analyse(rows)
-    (out / 'e12_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps(summary, indent=1))
 
 

@@ -1,4 +1,4 @@
-"""E5b (limitation W2): eigenvalue spectrum of Z^T Z after the sigmoid projection.
+"""P6b (limitation L1): eigenvalue spectrum of Z^T Z after the sigmoid projection.
 
 Sigmoid features are not centered (values around 0.5, no bias term), so Z^T Z has one
 eigenvalue far above the rest along the mean direction. The script reports the spectrum
@@ -6,7 +6,7 @@ with and without removing the feature mean, the effective degrees of freedom
 ``df(gamma) = sum s_i / (s_i + gamma)`` for the gamma grid, and saves a log-scale plot.
 
 Usage:
-    python scripts/poster/e5b_spectrum.py --features features --dataset aircraft --out results/poster/e5b
+    python scripts/poster/p6b_spectrum.py --features features --dataset aircraft --out results/poster/p6_gamma_dim_selection/spectrum
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument('--dataset', default='aircraft')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--dim', type=int, default=1000)
-    parser.add_argument('--out', default='results/poster/e5b')
+    parser.add_argument('--out', default='results/poster/p6_gamma_dim_selection/spectrum')
     parser.add_argument('--no-wandb', action='store_true')
     args = parser.parse_args()
     out = Path(args.out)
@@ -64,7 +64,7 @@ def main() -> None:
         'df': df,
     }
     np.savez(out / f'spectrum_{args.dataset}_seed{args.seed}_D{args.dim}.npz', raw=raw, centered=centered)
-    (out / f'e5b_{args.dataset}.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    (out / f'{args.dataset}.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     try:
         import matplotlib
         matplotlib.use('Agg')
@@ -80,12 +80,12 @@ def main() -> None:
         ax.set_title(f'{args.dataset}: spectrum of Z^T Z (n={len(ids)}, D={args.dim})')
         ax.legend()
         fig.tight_layout()
-        fig.savefig(out / f'e5b_spectrum_{args.dataset}.png', dpi=150)
+        fig.savefig(out / f'spectrum_{args.dataset}.png', dpi=150)
     except ImportError:
         pass
     print(json.dumps({k: v for k, v in report.items() if k != 'df'}, indent=2))
     if not args.no_wandb:
-        log_run(f'e5b_{args.dataset}_seed{args.seed}_D{args.dim}', 'E5b',
+        log_run(f'p6b_{args.dataset}_seed{args.seed}_D{args.dim}', 'P6_gamma_dim_selection',
                 {'dataset': args.dataset, 'seed': args.seed, 'dim': args.dim},
                 {k: v for k, v in report.items() if isinstance(v, (int, float))}, None, (args.dataset,))
 

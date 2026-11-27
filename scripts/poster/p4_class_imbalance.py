@@ -1,4 +1,4 @@
-"""E11 (W5): class-imbalanced streams. Every RLS sample weighs the same, so frequent
+"""P4 (W2): class-imbalanced streams. Every RLS sample weighs the same, so frequent
 classes dominate the ridge solution; F-OAL was only evaluated on balanced streams.
 
 The class-incremental stream of the reproduction is kept (same class order, tasks and
@@ -16,7 +16,7 @@ accuracy is stored, so accuracy on the frequent / middle / rare third of the cla
 can be compared with the balanced stream (rho = 1) on the same class grouping.
 
 Usage:
-    python scripts/poster/e11_imbalance.py --features features --out results/poster/e11 \
+    python scripts/poster/p4_class_imbalance.py --features features --out results/poster/p4_class_imbalance \
         --datasets aircraft,cifar100 --rhos 1,10,50,100
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.poster.e3_heads import make_head  # noqa: E402
+from scripts.poster.p2_head_swap import make_head  # noqa: E402
 from src.foal.poster.heads import BalancedRidgeHead  # noqa: E402
 from src.foal.poster.stream import Stream, build_stream, load_split, make_runner  # noqa: E402
 from src.foal.poster.tracking import log_run  # noqa: E402
@@ -91,9 +91,9 @@ def group_accuracy(per_class: dict, rank: dict[int, float]) -> dict[str, float]:
 
 
 def analyse(rows: list[dict], train_labels: dict, features: str) -> dict:
-    """Group accuracies per profile, drops vs rho = 1, and the W5 verdict.
+    """Group accuracies per profile, drops vs rho = 1, and the W2 verdict.
 
-    W5 stands if at rho = 100 (intra profile) the rare-class accuracy of F-OAL drops (vs the
+    W2 stands if at rho = 100 (intra profile) the rare-class accuracy of F-OAL drops (vs the
     balanced stream) by at least 5 points more than NCM's, and AIR-style re-weighting wins
     back at least half of F-OAL's drop. Means over seeds, per dataset.
     """
@@ -131,7 +131,7 @@ def main() -> None:
     """Run every (dataset, seed, profile, rho, head) and write csv/json (resumable)."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e11')
+    parser.add_argument('--out', default='results/poster/p4_class_imbalance')
     parser.add_argument('--datasets', default='aircraft,cifar100')
     parser.add_argument('--rhos', default='1,10,50,100')
     parser.add_argument('--heads', default='foal,foal_air,ncm,slda,ranpac')
@@ -141,7 +141,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    csv_path = out / 'e11_runs.csv'
+    csv_path = out / 'runs.csv'
     rows = list(csv.DictReader(csv_path.open(encoding='utf-8'))) if csv_path.exists() else []
     done = {(r['dataset'], int(r['seed']), r['profile'], float(r['rho']), r['head']) for r in rows}
     ranpac_rhos = {float(x) for x in args.ranpac_rhos.split(',')}
@@ -180,7 +180,7 @@ def main() -> None:
                         rows.append(row)
                         print(json.dumps({k: v for k, v in row.items() if k != 'per_class'}), flush=True)
                         if not args.no_wandb:
-                            log_run(f'e11_{name}_{dataset}_{profile}_rho{rho:g}_seed{seed}', 'E11',
+                            log_run(f'p4_{name}_{dataset}_{profile}_rho{rho:g}_seed{seed}', 'P4_class_imbalance',
                                     {k: row[k] for k in ('dataset', 'seed', 'profile', 'rho', 'head', 'n_train')},
                                     {'a_avg_pct': row['a_avg'], 'a_last_pct': row['a_last'],
                                      'forgetting_pct': row['forgetting']}, m['task_matrix'], (dataset, name))
@@ -189,7 +189,7 @@ def main() -> None:
                             w.writeheader()
                             w.writerows(rows)
     summary = analyse(rows, train_labels, args.features)
-    (out / 'e11_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps({d: s['w5'] for d, s in summary.items()}))
 
 

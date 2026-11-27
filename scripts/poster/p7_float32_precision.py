@@ -1,4 +1,4 @@
-"""E10 (W4): does "RLS = joint ridge" survive float32 arithmetic?
+"""P7 (L2): does "RLS = joint ridge" survive float32 arithmetic?
 
 F-OAL's weight-invariance (recursive solution == ridge on all data seen) is exact in
 exact arithmetic. The official code (``agents/FOAL.py`` @ 73e4ac1) keeps ``R`` and ``W``
@@ -15,7 +15,7 @@ Projected rows are computed once in float64 so both precisions see the same inpu
 the float32 run casts them before the update (as a float32 GPU run would).
 
 Usage:
-    python scripts/poster/e10_precision.py --features features --out results/poster/e10 \
+    python scripts/poster/p7_float32_precision.py --features features --out results/poster/p7_float32_precision \
         --datasets aircraft --dims 1000,5000
 """
 from __future__ import annotations
@@ -127,10 +127,10 @@ class PrecisionRLSHead:
 
 
 def main() -> None:
-    """Run the float32/float64 grid and append rows to ``e10_runs.csv`` (resumable)."""
+    """Run the float32/float64 grid and append rows to ``runs.csv`` (resumable)."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--features', default='features')
-    parser.add_argument('--out', default='results/poster/e10')
+    parser.add_argument('--out', default='results/poster/p7_float32_precision')
     parser.add_argument('--datasets', default='aircraft')
     parser.add_argument('--seeds', default='42,123,2026')
     parser.add_argument('--dims', default='1000')
@@ -142,7 +142,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    csv_path = out / 'e10_runs.csv'
+    csv_path = out / 'runs.csv'
     rows = list(csv.DictReader(csv_path.open(encoding='utf-8'))) if csv_path.exists() else []
     key = lambda r: (r['dataset'], str(r['seed']), str(r['dim']), str(float(r['gamma'])), r['dtype'],  # noqa: E731
                      r['form'], str(r['batch_size']))
@@ -175,8 +175,8 @@ def main() -> None:
                             rows.append(row)
                             print(json.dumps(row), flush=True)
                             if not args.no_wandb:
-                                log_run(f'e10_{dataset}_D{dim}_g{gamma:g}_{dt}_{form}_b{args.batch_size}_seed{seed}',
-                                        'E10', {k: row[k] for k in ('dataset', 'seed', 'dim', 'gamma', 'dtype', 'form',
+                                log_run(f'p7_{dataset}_D{dim}_g{gamma:g}_{dt}_{form}_b{args.batch_size}_seed{seed}',
+                                        'P7_float32_precision', {k: row[k] for k in ('dataset', 'seed', 'dim', 'gamma', 'dtype', 'form',
                                                                      'batch_size')},
                                         {'a_avg_pct': row['a_avg'], 'a_last_pct': row['a_last'],
                                          'w_rel_err_final': row['w_rel_err_final'],

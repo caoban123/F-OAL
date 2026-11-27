@@ -2,7 +2,7 @@
 
 Runs are written in offline mode under ``wandb/`` (git-ignored) and published later with
 ``wandb sync wandb/offline-run-*``, so nothing reaches the shared project until the team
-decides to. Every run carries the tag ``poster`` plus the experiment id (E1, E3, ...),
+decides to. Every run carries the tag ``poster`` plus the experiment id (P1, P2, ...),
 so the poster lab is separated from the reproduction lab at a glance.
 """
 from __future__ import annotations
@@ -20,8 +20,8 @@ def log_run(name: str, experiment: str, config: dict[str, Any], summary: dict[st
     """Write one offline W&B run and return its local directory (None if wandb is missing).
 
     Args:
-        name: Run name, e.g. ``e3_ncm_aircraft_seed42``.
-        experiment: Experiment id used as group and tag (``E1``, ``E3``, ``E5``...).
+        name: Run name, e.g. ``p2_ncm_aircraft_augreg2_in21k_ft_in1k_seed42``.
+        experiment: Experiment id used as group and tag (``P1_rls_equals_ridge``, ``P2_head_swap``...).
         config: Hyperparameters and provenance of the run.
         summary: Final metrics (percentages).
         task_matrix: Optional accuracy matrix; logged as one step per task.

@@ -1,6 +1,6 @@
-"""Gamma x D sweeps of F-OAL computed in closed form (poster experiments E5, E5b, E9).
+"""Gamma x D sweeps of F-OAL computed in closed form (poster experiments P6, P6b).
 
-Because one-pass RLS equals ridge regression on all data seen (E1), the classifier after
+Because one-pass RLS equals ridge regression on all data seen (P1), the classifier after
 task ``t`` is ``W_t(gamma) = (Z_t^T Z_t + gamma I)^-1 Z_t^T Y_t`` with ``Z = sigmoid(h P)``.
 One eigendecomposition per task gives ``W_t`` for every gamma at once, so a full
 gamma x D grid costs a few eigendecompositions instead of thousands of RLS passes.
@@ -8,7 +8,7 @@ gamma x D grid costs a few eigendecompositions instead of thousands of RLS passe
 When the task prefix has fewer samples than ``D`` the dual form is used
 (``Z^T (Z Z^T + gamma I)^-1 Y``); both forms give the same ridge solution.
 
-GCV (E9) picks gamma from quantities a stream can keep (``n``, ``sum ||Y||^2``,
+GCV (P6) picks gamma from quantities a stream can keep (``n``, ``sum ||Y||^2``,
 ``G = Z^T Z``, ``B = Z^T Y``):
 ``GCV(gamma) = n * RSS(gamma) / (n - df(gamma))^2`` with ``df = sum s_i / (s_i + gamma)``
 (Golub, Heath & Wahba, 1979).
@@ -91,7 +91,7 @@ def sweep(stream: Stream, train_h: torch.Tensor, train_labels: torch.Tensor, tes
         seed: Projection seed (same as the stream seed, like the A0 runs).
         gammas: Grid of ridge parameters.
         device: Torch device for the linear algebra.
-        with_gcv: Also run the GCV-selected gamma per task (E9).
+        with_gcv: Also run the GCV-selected gamma per task (P6).
         projection_float64: Project in float64 (tests); default float32 like FOALModel.
 
     Returns:
