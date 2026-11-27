@@ -1,0 +1,88 @@
+# Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
+
+Poster A2 dọc, 1 slide: [`poster_foal_nhom12.pptx`](poster_foal_nhom12.pptx) (ảnh xem nhanh: [`poster_foal_nhom12.png`](poster_foal_nhom12.png)).
+Dựng lại bằng `node poster/build_poster_b.js out.pptx` (cần `pptxgenjs@3.12.0` và `qrcode@1.5.3`; số trên poster ghi tay trong script, lấy từ `results/poster/`).
+
+Luận điểm: F-OAL không quên và rất nhẹ, nhưng điểm số đến từ backbone và gãy khi dữ liệu lệch lớp.
+
+Mọi số là trung bình 3 seed (42, 123, 2026) trên ViT-B/16 `augreg2_in21k_ft_in1k` như paper, cùng luồng class-incremental và thứ tự lớp với phần reproduce. Baseline (NCM, SLDA, RanPAC, trọng số lớp kiểu AIR, RLS có hệ số quên) tự cài từ công thức trong paper của họ: [`src/foal/poster/heads.py`](../src/foal/poster/heads.py), có test trong [`tests/test_poster_heads.py`](../tests/test_poster_heads.py).
+
+## 1. Thí nghiệm P0–P8
+
+| Mã | Câu hỏi | Script | Kết quả | Trên poster |
+|---|---|---|---|---|
+| P0 | Feature cache có ra đúng A0 đã báo cáo? | `scripts/poster/p0_feature_cache_check.py` | `results/poster/p0_feature_cache_check/` | chân trang |
+| P1 | RLS từng batch có bằng ridge học một lần? | `p1_rls_equals_ridge.py` | `p1_rls_equals_ridge/` | điểm mạnh S1 |
+| P2 | Cùng feature, đổi bộ phân loại | `p2_head_swap.py` | `p2_head_swap/` | điểm yếu 1, S2 |
+| P3 | Giữ F-OAL, đổi backbone | `p2_head_swap.py --backbone-tag ...` | `p3_backbone_swap/` | điểm yếu 1, hướng 1 |
+| P4 | Luồng lệch lớp (ρ = 1…100) | `p4_class_imbalance.py` | `p4_class_imbalance/` | điểm yếu 2, hướng 2 |
+| P5 | Ảnh đổi miền, nhãn giữ nguyên | `p5_domain_drift.py` | `p5_domain_drift/` | điểm mạnh S3 |
+| P6 | γ, D chọn trên test vs validation; GCV; phổ trị riêng | `p6_gamma_dim_selection.py`, `p6b_spectrum.py` | `p6_gamma_dim_selection/` | giới hạn L1 |
+| P7 | RLS ở float32 vs float64 | `p7_float32_precision.py` | `p7_float32_precision/` | giới hạn L2 |
+| P8 | Nhãn đổi giữa luồng | `p8_label_swap.py` | `p8_label_swap/` | giới hạn L3 |
+
+Hình và bảng markdown: `python scripts/poster/make_figures.py --results results/poster` → `results/poster/figures/`.
+
+Tên cũ trong log và note nhóm: G1 → P0, E1 → P1, E3 → P2, E4 → P3, E11 → P4, E12 → P5, E5/E9/E5b → P6, E10 → P7, E12b → P8. Điểm yếu cũ W1 → W1, W5 → W2; giới hạn cũ W2 → L1, W4 → L2, W6 → L3. Khoá trong các file `summary.json` cũ (`w1`, `w5`, `w2_rejected`, `w6`, `w6_real_drift`) giữ nguyên để không đổi dữ liệu.
+
+## 2. W&B
+
+Project `hcmus-foal-reproduction`, tag `poster`. Mỗi thí nghiệm × dataset có **một run tóm tắt** (tag `summary`, nhóm `poster_P*`), tạo bằng `scripts/poster/log_summary_runs.py` từ file kết quả: summary chứa đúng số in trên poster, bảng `per_seed` chứa từng seed, file kết quả gắn làm artifact. 17 run:
+
+`P0_feature_cache_check`, `P1_rls_equals_ridge`, `P2_head_swap_{cifar100,dtd,aircraft}`, `P3_backbone_swap_{cifar100,dtd,aircraft}`, `P4_class_imbalance_{cifar100,aircraft}`, `P5_domain_drift_dtd`, `P6_gamma_dim_selection_{cifar100,dtd,aircraft}`, `P7_float32_precision_{cifar100,aircraft}`, `P8_label_swap_dtd`.
+
+444 run chi tiết (mỗi seed × cấu hình, do các script P* ghi lúc chạy) được giữ offline; đồng bộ khi cần đối chiếu từng seed.
+
+## 3. Số trên poster → run
+
+| Số trên poster | Run | Khoá trong summary |
+|---|---|---|
+| S1: W lệch 7,4·10⁻¹⁰, dự đoán trùng 100% | `P1_rls_equals_ridge` | `cifar100/relative_frobenius_diff`, `cifar100/test_prediction_agreement` |
+| S2: 28 s cho cả luồng CIFAR-100 | `P2_head_swap_cifar100` | `foal/seconds_mean` (27,6 s, CPU); 8 MB = 1000² số float64 |
+| S3: 68,8% vs 65,5% | `P5_domain_drift_dtd` | `foal/final_all_domains`, `foal_lam0.99/final_all_domains` |
+| W1, biểu đồ chính: +2,7 / +1,4 / +15,6 và +1,2 / +0,3 / +2,0 | `P3_backbone_swap_*` | `gain/backbone_augreg2_to_dinov2`, `gain/head_foal_to_ranpac` |
+| W1, biểu đồ 4 bộ phân loại | `P2_head_swap_*` | `{foal,ranpac,slda,ncm}/a_avg_mean` |
+| W1: Aircraft +2,0, cả 3 seed | `P2_head_swap_aircraft` | `ranpac_minus_foal/mean`, `ranpac_minus_foal/seeds_positive` |
+| W1: in1k mất 6,7–14,2 | `P3_backbone_swap_*` | `loss/backbone_augreg2_to_in1k` |
+| Hướng 1: Aircraft 64,2 → 79,8, CIFAR +2,7 | `P3_backbone_swap_*` | `DINOv2/foal/a_avg_mean`, `augreg2 (paper)/foal/a_avg_mean` |
+| W2, 2 biểu đồ (lớp hiếm, A_avg theo ρ) | `P4_class_imbalance_cifar100` | `{foal,foal_air,slda,ncm}/rho{1,10,50,100}/{few,a_avg}` |
+| W2: NCM mất 12 điểm; RanPAC 75,0 | `P4_class_imbalance_cifar100` | `verdict/few_drop_ncm`, `ranpac/rho100/a_avg` |
+| Hướng 2: 72,4 → 86,9; lớp hiếm 26,1 → 76,2 | `P4_class_imbalance_cifar100` | `foal/rho100/*`, `foal_air/rho100/*` |
+| Hướng 2: Aircraft 26,1 → 34,6 | `P4_class_imbalance_aircraft` | `foal/rho100/a_avg`, `foal_air/rho100/a_avg` |
+| L1: lạc quan 4,5 (Aircraft), 2,4 (DTD); GCV | `P6_gamma_dim_selection_*` | `optimism/mean`, `default/std_over_seeds`, `gcv_D1000/a_avg_mean` |
+| L2: CIFAR γ = 0,001 float32 8,1% vs float64 90,5% | `P7_float32_precision_cifar100` | `D1000/gamma0.001/{float32,float64}/official/b10/a_avg_mean` |
+| L3: 56,3% vs 70,0% | `P8_label_swap_dtd` | `foal/stage2_all`, `foal_lam0.99/stage2_all` |
+| Chân trang: cache khớp 9/9 run, lệch ≤ 0,01 | `P0_feature_cache_check` | `runs_matching`, `max_abs_diff_*` |
+
+"33/100 lớp Aircraft còn đúng 1 ảnh ở ρ = 100" đếm từ luồng của P4 (`imbalanced_stream` trong `p4_class_imbalance.py`), giống nhau ở cả 3 seed; không có run riêng.
+
+## 4. Luật bác bỏ (đặt trước khi chạy) và kết quả
+
+**W1. Điểm số đến từ backbone, không đến từ bộ phân loại (P2, P3).**
+Lý thuyết: RLS cho đúng ridge trên toàn bộ dữ liệu đã thấy (P1), nên với feature đóng băng, F-OAL không vượt được bộ phân loại tuyến tính học offline trên cùng feature.
+Bác bỏ nếu F-OAL hơn cả SLDA lẫn RanPAC trên ≥ 2/3 dataset, mỗi lần hơn > 2 std của hiệu ghép cặp cùng seed.
+Kết quả: **không bị bác bỏ.** RanPAC ≥ F-OAL trên cả 3 dataset (Aircraft +1,64 / +1,96 / +2,30 theo seed).
+
+**W2. Dữ liệu lệch lớp (P4).**
+Lý thuyết: ridge cộng sai số bình phương của mọi ảnh như nhau, nên lớp có N_c ảnh kéo W theo tỉ lệ N_c.
+Luật: (a) ở ρ = 100, độ chính xác 1/3 lớp hiếm của F-OAL tụt hơn NCM ≥ 5 điểm; (b) trọng số lớp kiểu AIR lấy lại ≥ nửa phần tụt.
+Kết quả: (a) **đứng** trên cả 2 dataset (F-OAL tụt 60,6 / 52,8 điểm, NCM 12,3 / 26,4 ở CIFAR / Aircraft); (b) đạt ở CIFAR, không đạt ở Aircraft.
+Nói rõ: luật ban đầu gộp (a) và (b) làm một; việc tách thành 2 vế làm **sau** lượt chạy thử Aircraft seed 42, khi đã thấy (a) đạt còn (b) không. Ngưỡng không đổi; luật gộp cũ vẫn nằm trong `p4_class_imbalance/summary.json` (khoá `stands`).
+
+**L1. γ và D được chọn bằng tập test (P6).**
+Bác bỏ nếu (chọn trên test − chọn trên validation) < 1 std giữa các seed ở cả Aircraft lẫn DTD.
+Kết quả: **không bị bác bỏ**: 4,45 > 3,70 (Aircraft), 2,36 > 0,93 (DTD). GCV chọn γ không nhìn test cho kết quả ngang mặc định (63,2 / 85,6 so với 64,2 / 85,9). P6b: feature chưa trừ trung bình nên một trị riêng chiếm 99,2% vết của ZᵀZ (Aircraft, D = 1000), df(γ = 1) ≈ 388.
+
+**L2. RLS ở float32 (P7).**
+Luật: đứng nếu ở cấu hình paper (γ = 1, D = 1000) float32 lệch A_avg > 0,5 điểm hoặc sai số W > 1e-2.
+Kết quả: **không đứng ở cấu hình paper** (lệch 0,00 điểm; code gốc dùng float64). Chỉ vỡ khi hạ γ ≤ 0,01: γ = 0,001 cho 8,1% (CIFAR) và 9,4% (Aircraft) ở float32, so với 90,5% và 55,5% ở float64. Đối xứng hoá R sau mỗi bước là đủ cứu (Aircraft γ = 0,01: 60,07 so với 60,06). Riêng batch = 1 trên CIFAR, sai số W cuối ở float32 là 8,1e-2, vượt ngưỡng 1e-2 dù γ = 1.
+
+**L3. Không quên nên không bỏ được nhãn cũ (P5, P8).**
+P5 (đặt trước): đứng nếu RLS có hệ số quên λ = 0,99 hơn F-OAL ≥ 2 điểm ở miền cuối mà trung bình các miền không tụt quá 1 điểm. Kết quả: **bị bác bỏ** (hơn −0,02 điểm). Ảnh đổi miền mà nhãn giữ nguyên thì dữ liệu cũ vẫn có ích, nên kết quả này lên poster thành điểm mạnh S3.
+P8 (thêm **sau** khi P5 bác bỏ, ghi rõ là kiểm tra sau): 20/40 lớp DTD đổi nhãn giữa luồng; đứng nếu λ = 0,99 hơn F-OAL ≥ 2 điểm. Kết quả: **đứng**, 70,0% so với 56,3% (+13,7); F-OAL vẫn đoán nhãn cũ cho 36% ảnh của lớp đã đổi nhãn.
+
+## 5. Ghi chú
+
+- RanPAC chọn λ trên 20% train của task. Bản đầu để λ = 1e-8 thắng do nhiễu số khi task có ít ảnh hơn M, làm DTD sụp (76,8); đã sửa thành "bằng nhau thì chọn λ lớn" (commit `199bf64`) và chạy lại. Các run lỗi không dùng.
+- Mỗi số trên poster là trung bình 3 seed; std nằm trong các run tóm tắt và `results/poster/figures/tables.md`.
+- Tài liệu: [1] Zhuang et al., F-OAL, NeurIPS 2024 · [2] McDonnell et al., RanPAC, NeurIPS 2023 · [3] Hayes & Kanan, Deep SLDA, CVPRW 2020 · [4] Zhou et al., SimpleCIL, IJCV 2024 · [5] Fang et al., AIR, arXiv 2408.10349 · [6] Oquab et al., DINOv2, TMLR 2024.

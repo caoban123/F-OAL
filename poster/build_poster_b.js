@@ -76,9 +76,9 @@ async function main() {
   text('Ba điểm mạnh, đã kiểm lại', { x: sx + 0.35, y: ra + 0.25, w: COLW - 0.7, h: 0.55, fontFace: HEAD, fontSize: 26,
     bold: true });
   const strengths = [
-    ['7,4·10⁻¹⁰', 'Học từng batch cho đúng kết quả học một lần trên toàn bộ dữ liệu: W lệch tương đối 7,4·10⁻¹⁰, dự đoán test trùng 100% (CIFAR-100, E1)'],
-    ['8 MB · 27 s', 'Chỉ giữ R 1000×1000 và W, không lưu ảnh, không backward. Phần phân loại chạy hết luồng CIFAR-100 (5.000 batch) trong 27 s trên CPU (E3)'],
-    ['68,8%', 'Ảnh đổi miền (mờ, nhiễu, xám, giảm phân giải), nhãn giữ nguyên: F-OAL giữ 68,8% trên mọi miền, thêm hệ số quên còn 65,5% (DTD, E12)'],
+    ['7,4·10⁻¹⁰', 'Học từng batch cho đúng kết quả học một lần trên toàn bộ dữ liệu: W lệch tương đối 7,4·10⁻¹⁰, dự đoán test trùng 100% (CIFAR-100, P1)'],
+    ['8 MB · 28 s', 'Chỉ giữ R 1000×1000 và W, không lưu ảnh, không backward. Phần phân loại chạy hết luồng CIFAR-100 (5.000 batch) trong 28 s trên CPU (P2)'],
+    ['68,8%', 'Ảnh đổi miền (mờ, nhiễu, xám, giảm phân giải), nhãn giữ nguyên: F-OAL giữ 68,8% trên mọi miền, thêm hệ số quên còn 65,5% (DTD, P5)'],
   ];
   const tw = (COLW - 0.7 - 0.4) / 3;
   strengths.forEach(([num, cap], i) => {
@@ -137,7 +137,7 @@ async function main() {
       dataLabelFontSize: 10, dataLabelColor: INK,
       ...smallText('Cùng feature, đổi bộ phân loại: RanPAC ≥ F-OAL (A_avg %)'), objectName: 'Chart heads' }),
     why: 'RLS = ridge trên toàn bộ dữ liệu (điểm mạnh S1), nên F-OAL không vượt được một bộ phân loại tuyến tính học offline trên cùng feature: trần do backbone quyết định. Thực tế RanPAC [2] cao hơn F-OAL ở cả 3 dataset và cả 3 seed (Aircraft +2,0). Ngược lại, backbone yếu hơn (augreg_in1k) làm F-OAL mất 6,7–14,2 điểm.',
-    how: 'E3 giữ feature, đổi bộ phân loại (RanPAC [2], SLDA [3], NCM [4]); E4 giữ F-OAL, đổi backbone (augreg_in1k, augreg2, DINOv2 [6]). 3 dataset × 3 seed.',
+    how: 'P2 giữ feature, đổi bộ phân loại (RanPAC [2], SLDA [3], NCM [4]); P3 giữ F-OAL, đổi backbone (augreg_in1k, augreg2, DINOv2 [6]). 3 dataset × 3 seed.',
     fix: 'đầu tư vào feature. DINOv2 [6] đưa Aircraft 64,2 → 79,8 (+15,6), CIFAR +2,7; head kiểu RanPAC (chiếu ReLU M = 10.000, λ chọn trên train) thêm +1,2 CIFAR, +2,0 Aircraft.',
   });
 
@@ -163,7 +163,7 @@ async function main() {
       chartColors: [COL.foal, COL.air, COL.slda, COL.ncm], valAxisMinVal: 60, valAxisMaxVal: 100,
       ...smallText('A_avg cả 100 lớp (%): 90,6 → 72,4; có trọng số 86,9'), objectName: 'Chart A_avg imbalance' }),
     why: 'Ridge tối thiểu tổng sai số bình phương trên mọi ảnh, nên lớp có N_c ảnh góp vào W tỉ lệ với N_c: lớp hiếm bị kéo về phía lớp đông. Ở ρ = 100, 1/3 lớp hiếm rơi 86,7% → 26,1%. NCM (mỗi lớp một tâm, không học chung) chỉ mất 12 điểm ở lớp hiếm; RanPAC (cũng là ridge) tụt giống F-OAL: A_avg 75,0 ở ρ = 100.',
-    how: 'E11 giữ luồng CIFAR-100 gốc, bớt ảnh mỗi lớp theo hàm mũ đến khi lớp đông gấp ρ lần lớp hiếm; test vẫn cân bằng. Trục ρ không theo tỉ lệ.',
+    how: 'P4 giữ luồng CIFAR-100 gốc, bớt ảnh mỗi lớp theo hàm mũ đến khi lớp đông gấp ρ lần lớp hiếm; test vẫn cân bằng. Trục ρ không theo tỉ lệ.',
     fix: 'đánh trọng số π_c = N/(K·N_c) như AIR [5], vẫn dạng đóng, không lưu ảnh: ρ = 100 A_avg 72,4 → 86,9. Aircraft chỉ lên 26,1 → 34,6 vì 33/100 lớp còn đúng 1 ảnh.',
   });
 
@@ -173,9 +173,9 @@ async function main() {
   text('Giới hạn khác đã kiểm (chi tiết trong README)', { x: M + 0.35, y: rc + 0.18, w: CW - 0.7, h: 0.5,
     fontFace: HEAD, fontSize: 22, bold: true });
   const others = [
-    ['γ, D chọn trên test.', 'Chọn trên test cao hơn chọn trên validation 4,5 điểm (Aircraft), 2,4 (DTD), lớn hơn độ lệch giữa các seed. GCV chọn γ không nhìn test, ngang mặc định.'],
-    ['float32.', 'Cấu hình paper (γ = 1, float64) không sao. Hạ xuống float32 với γ nhỏ thì R mất xác định dương: CIFAR γ = 0,001 còn 8,1% (float64: 90,5%). Đối xứng hoá R là đủ cứu.'],
-    ['Nhãn đổi giữa luồng.', 'F-OAL không bỏ được nhãn cũ: 56,3%; RLS có hệ số quên λ = 0,99 đạt 70,0% (DTD, 20/40 lớp đổi nhãn).'],
+    ['γ, D chọn trên test (P6).', 'Chọn trên test cao hơn chọn trên validation 4,5 điểm (Aircraft), 2,4 (DTD), lớn hơn độ lệch giữa các seed. GCV chọn γ không nhìn test, ngang mặc định.'],
+    ['float32 (P7).', 'Cấu hình paper (γ = 1, float64) không sao. Hạ xuống float32 với γ nhỏ thì R mất xác định dương: CIFAR γ = 0,001 còn 8,1% (float64: 90,5%). Đối xứng hoá R là đủ cứu.'],
+    ['Nhãn đổi giữa luồng (P8).', 'F-OAL không bỏ được nhãn cũ: 56,3%; RLS có hệ số quên λ = 0,99 đạt 70,0% (DTD, 20/40 lớp đổi nhãn).'],
   ];
   const ow = (CW - 0.7 - 0.6) / 3;
   others.forEach(([b, t], i) => text([{ text: b + ' ', options: { bold: true } }, { text: t }],
@@ -183,7 +183,7 @@ async function main() {
 
   // ---------- Footer ----------
   text([
-    { text: 'Cách đo: A_avg = độ chính xác trung bình sau mỗi task; mọi số là trung bình 3 seed (42, 123, 2026), ViT-B/16 augreg2_in21k_ft_in1k như paper; feature cache khớp số tái lập cũ 9/9 run (lệch ≤ 0,01 điểm). W&B (tag poster, nhóm poster_E1, E3, E4, E5, E10, E11, E12): forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction', options: { breakLine: true } },
+    { text: 'Cách đo: A_avg = độ chính xác trung bình sau mỗi task; mọi số là trung bình 3 seed (42, 123, 2026), ViT-B/16 augreg2_in21k_ft_in1k như paper; feature cache khớp số tái lập cũ 9/9 run (lệch ≤ 0,01 điểm). W&B project hcmus-foal-reproduction: mỗi thí nghiệm P0–P8 có run tóm tắt (tag poster, nhóm poster_P*), bảng nối từng số trên poster với run nằm trong README; P0 = kiểm feature cache.', options: { breakLine: true } },
     { text: '[1] Zhuang et al., F-OAL, NeurIPS 2024 · [2] McDonnell et al., RanPAC, NeurIPS 2023 · [3] Hayes & Kanan, Deep SLDA, CVPRW 2020 · [4] Zhou et al., SimpleCIL, IJCV 2024 · [5] Fang et al., AIR, arXiv 2408.10349 · [6] Oquab et al., DINOv2, TMLR 2024' },
   ], { x: M, y: rc + rch + 0.12, w: CW, h: 0.85, fontSize: 12, color: MUTED, paraSpaceAfter: 4 });
 
