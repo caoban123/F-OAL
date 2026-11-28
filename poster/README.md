@@ -11,7 +11,9 @@ python scripts/build_poster_assets_v2.py   # hình và công thức -> poster/as
 python scripts/build_poster_a2_v2.py       # poster/F-OAL_Poster_A2_v2.pptx + preview
 ```
 
-Luận điểm: F-OAL không quên, nhưng nghiêng về lớp đông (trục I) và không bỏ được nhãn cũ (trục II).
+Luận điểm: F-OAL ít quên, nhưng nghiêng về lớp nhiều ảnh (trục I) và chậm theo nhãn mới (trục II).
+
+Cách viết: mỗi khẳng định chỉ nói đúng phạm vi đã đo. Công thức ‖ŵ_c‖ ≈ … ghi rõ là mô hình đơn giản (tâm lớp trực giao, nhiễu đều), phương trình (ΦᵀΦ+γI)ŵ_c = N_c μ̂_c mới là cái luôn đúng. H1 của trục I không ghi "đặt trước khi chạy" vì commit cùng lúc với kết quả; trục II ghi rõ thứ tự P5 (bác bỏ) rồi mới đến P8. 80 batch trong 0,99^80 là cả giai đoạn 2 của P8 (800 ảnh, batch 10).
 
 | Phần | Nội dung | Nguồn |
 |---|---|---|
@@ -26,11 +28,11 @@ So với poster lab2: trục II cũ (Θ(D²), double descent, γ_auto) chuyển 
 
 | Số | Run | Ghi chú |
 |---|---|---|
-| S1: W lệch 7,4·10⁻¹⁰ | `nsindbbk` (P1_rls_equals_ridge) | `cifar100/relative_frobenius_diff` |
+| S1: W lệch 7,4·10⁻¹⁰, dự đoán trùng 100% | `nsindbbk` (P1_rls_equals_ridge) | `cifar100/relative_frobenius_diff`, `test_prediction_agreement` |
 | S1: quên 5,2% vs ER 16,7% | `3v53tmq5`, `xlcme1c3` | run tái lập CIFAR-100 |
 | S2: 28 s cả luồng CIFAR-100 | `s3cbnbat` (P2_head_swap_cifar100) | `foal/seconds_mean` = 27,6 |
 | S3: +10,6 DTD, +6,5 Aircraft | `2qksp3kv` | ablation Table 4 |
-| Trục I: 87,5 → 26,6, r = +0,89 | `g34o8awx` | lab2 E1 vanilla, ρ = 100 |
+| Trục I: 87,5 → 26,6, r = +0,89; tụt 49,6 (ρ = 50), 60,8 (ρ = 100); E1 Ā 72,8 | `g34o8awx` | lab2 E1 vanilla, `e1_longtail_summary.json` |
 | Trục I: FD1 69,3; chỉ chuẩn hoá 55,1 | `fqahbyt4`, `kafjjzio` | lab2 E1 |
 | Trục I: kiểm chéo Ā 72,4, lớp hiếm 26,1 | `fim2gobp` (P4_class_imbalance_cifar100) | `foal/rho100/{a_avg,few}` |
 | Trục I: Aircraft 26,1 → 34,6 | `gsskpowl` (P4_class_imbalance_aircraft) | `foal/rho100/a_avg`, `foal_air/rho100/a_avg` |

@@ -98,11 +98,11 @@ def pipeline_schematic(w_mm: float, h_mm: float) -> Path:
     arrow(7.33, 7.67)
     box(7.7, 2.35, 2.25, 1.4, "RLS (ridge online)", "cập nhật W mỗi batch\nγ = 1, không lưu ảnh", "#FEF3C7", AMBER)
 
-    box(0.05, 0.1, 3.0, 1.55, "Giới hạn khác (Bảng 1)", "γ, D chọn trên test · Θ(D²)\nchiếu N(0,1) bão hoà sigmoid",
+    box(0.05, 0.1, 3.0, 1.55, "Giới hạn khác (Bảng 1)", "γ, D chọn theo điểm test\nbộ nhớ R tăng theo D²",
         "#F8FAFC", MUTED, tc=SLATE, lw=1.4, fs=12.5, sfs=11)
-    box(3.3, 0.1, 3.2, 1.55, "Trục I: lệch lớp", "mọi ảnh nặng như nhau\n→ W nghiêng về lớp đông",
+    box(3.3, 0.1, 3.2, 1.55, "Trục I: lệch lớp", "mọi ảnh nặng như nhau\n→ W nghiêng về lớp nhiều ảnh",
         WARM_BG, VERMILION, tc=VERMILION, fs=13)
-    box(6.75, 0.1, 3.2, 1.55, "Trục II: nhãn đổi", "mọi batch nặng như nhau (λ = 1)\n→ không bỏ được nhãn cũ",
+    box(6.75, 0.1, 3.2, 1.55, "Trục II: nhãn đổi", "mọi batch nặng như nhau (λ = 1)\n→ chậm theo nhãn mới",
         WARM_BG, VERMILION, tc=VERMILION, fs=13)
     ax.plot([6.2, 1.55], [2.33, 1.67], ls="--", lw=1.3, color=MUTED)
     ax.plot([8.5, 4.9], [2.33, 1.67], ls="--", lw=1.6, color=VERMILION)
@@ -110,19 +110,43 @@ def pipeline_schematic(w_mm: float, h_mm: float) -> Path:
     return save(fig, "pipeline.png")
 
 
-def plate(w_mm: float, h_mm: float, name: str, top: tuple[str, str], bottom: tuple[str, str]) -> Path:
-    """Two stacked formula boxes: the critique (warm) above the remedy (teal)."""
+PLATE_ROW_MM = {"head": 7.0, "formula": 9.5, "tall": 14.0, "note": 6.0}
+
+
+def plate_height(boxes) -> float:
+    """Height in mm needed by ``plate`` for these boxes."""
+    return sum(3.0 + sum(PLATE_ROW_MM[kind] for kind, _ in rows) for _, rows in boxes) + 1.5 * (len(boxes) - 1)
+
+
+def plate(w_mm: float, name: str, boxes) -> tuple[Path, float]:
+    """Stacked formula boxes; each box is (style, [(kind, text), ...]), kind in head/formula/note.
+
+    ``style`` is ``"critique"`` (warm) or ``"remedy"`` (teal). Returns the path and the height in mm.
+    """
+    h_mm = plate_height(boxes)
     fig = plt.figure(figsize=(w_mm * MM, h_mm * MM))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    ax.set_xlim(0, w_mm)
+    ax.set_ylim(0, h_mm)
     ax.axis("off")
-    for (y0, fc, ec, (head, formula)) in [(0.515, WARM_BG, VERMILION, top), (0.015, TEAL_BG, TEAL, bottom)]:
-        ax.add_patch(FancyBboxPatch((0.008, y0), 0.984, 0.47, boxstyle="round,pad=0.005,rounding_size=0.03",
-                                    facecolor=fc, edgecolor=ec, lw=1.5))
-        ax.text(0.03, y0 + 0.37, head, fontsize=12.5, fontweight="bold", color=ec, va="center")
-        ax.text(0.5, y0 + 0.15, formula, fontsize=14.5, ha="center", va="center", color=NAVY)
-    return save(fig, name)
+    top = h_mm
+    for style, rows in boxes:
+        fc, ec = (WARM_BG, VERMILION) if style == "critique" else (TEAL_BG, TEAL)
+        bh = 3.0 + sum(PLATE_ROW_MM[kind] for kind, _ in rows)
+        ax.add_patch(FancyBboxPatch((0.6, top - bh + 0.3), w_mm - 1.2, bh - 0.6,
+                                    boxstyle="round,pad=0,rounding_size=1.5", facecolor=fc, edgecolor=ec, lw=1.5))
+        y = top - 1.5
+        for kind, text in rows:
+            step = PLATE_ROW_MM[kind]
+            if kind == "head":
+                ax.text(3.0, y - step / 2, text, fontsize=12.5, fontweight="bold", color=ec, va="center")
+            elif kind in ("formula", "tall"):
+                ax.text(w_mm / 2, y - step / 2, text, fontsize=14, ha="center", va="center", color=NAVY)
+            else:
+                ax.text(3.0, y - step / 2, text, fontsize=11.5, color=SLATE, va="center")
+            y -= step
+        top -= bh + 1.5
+    return save(fig, name), h_mm
 
 
 def axis1_figure(w_mm: float, h_mm: float) -> Path:
@@ -131,7 +155,7 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
     agg, runs = data["aggregated"], data["runs"]
     fig, axes = plt.subplots(1, 2, figsize=(w_mm * MM, h_mm * MM))
     specs = [("vanilla_foal", "F-OAL (paper)", VERMILION, "o", "-"),
-             ("norm_calibrated", "Chỉ chuẩn hoá cột (FD1b)", SAPPHIRE, "s", "--"),
+             ("norm_calibrated", "FD1, chỉ chuẩn hoá cột", SAPPHIRE, "s", "--"),
              ("balanced_woodbury", "FD1 đủ (trọng số + chuẩn hoá)", TEAL, "^", "-")]
 
     ax = axes[0]
@@ -142,8 +166,8 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
                     lw=2.4, markersize=7, capsize=3)
     ax.set_xscale("log")
     ax.set_xlabel(r"Độ lệch $\rho = N_{\max}/N_{\min}$")
-    ax.set_ylabel("1/3 lớp hiếm nhất (%)")
-    ax.set_title("Lớp hiếm sập: 87,5% → 26,6%")
+    ax.set_ylabel("Đúng trên 1/3 lớp ít ảnh nhất (%)")
+    ax.set_title("1/3 lớp ít ảnh nhất: 87,5% → 26,6%")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="lower left", frameon=True)
 
@@ -159,9 +183,9 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
     ax.plot(ranks, bn / bn.mean(), color=MUTED, ls=":", lw=2.0, label=r"F-OAL, cân bằng (như Fig. 3)")
     ax.plot(ranks, vn / vn.mean(), color=VERMILION, lw=2.2, label=r"F-OAL, $\rho = 100$")
     ax.plot(ranks, en / en.mean(), color=TEAL, lw=2.2, label=r"FD1, $\rho = 100$")
-    ax.set_xlabel("Lớp, xếp từ đông → hiếm")
+    ax.set_xlabel("Lớp, xếp từ nhiều → ít ảnh")
     ax.set_ylabel(r"$\|w_c\|$ / trung bình")
-    ax.set_title("Fig. 3 chỉ đúng khi cân bằng")
+    ax.set_title(r"$\|w_c\|$ chỉ đều nhau khi cân bằng")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="upper right", frameon=True)
     fig.tight_layout(pad=0.6, w_pad=2.0)
@@ -180,8 +204,8 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     x = np.arange(len(lams))
     y8 = [p8[key(l)]["stage2_all"] for l in lams]
     y5 = [p5[key(l)]["final_all_domains"] for l in lams]
-    ax.plot(x, y8, color=VERMILION, marker="o", lw=2.4, markersize=8, label="Nhãn đổi giữa luồng (P8)")
-    ax.plot(x, y5, color=SAPPHIRE, marker="s", lw=2.4, markersize=8, ls="--", label="Chỉ đổi miền ảnh (P5)")
+    ax.plot(x, y8, color=VERMILION, marker="o", lw=2.4, markersize=8, label="P8: nhãn đổi giữa luồng")
+    ax.plot(x, y5, color=SAPPHIRE, marker="s", lw=2.4, markersize=8, ls="--", label="P5: nhãn giữ, chỉ đổi miền ảnh")
     for xi, v in [(0, y8[0]), (3, y8[3]), (0, y5[0]), (3, y5[3])]:
         ax.annotate(f"{v + 1e-6:.1f}".replace(".", ","), (xi, v), textcoords="offset points", xytext=(0, 9),
                     ha="center", fontsize=11.5, fontweight="bold", color=SLATE)
@@ -190,12 +214,12 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     ax.set_xlabel("Hệ số quên λ mỗi batch")
     ax.set_ylabel("Độ chính xác cuối (%)")
     ax.set_ylim(50, 80)
-    ax.set_title("Quên giúp khi nhãn đổi, hại khi không")
+    ax.set_title("λ < 1 giúp P8, thiệt P5")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="lower left", frameon=True)
 
     ax = axes[1]
-    groups = ["Lớp bị\nđổi nhãn", "Lớp giữ\nnhãn", "Ảnh còn bị\nđoán nhãn cũ"]
+    groups = ["Đúng\n(lớp đổi nhãn)", "Đúng\n(lớp giữ nhãn)", "Ra nhãn cũ\n(lớp đổi nhãn)"]
     fields = ["stage2_relabelled", "stage2_unchanged", "stage2_predicts_old_label"]
     xg = np.arange(len(groups))
     for i, (k, lbl, col) in enumerate([("foal", "F-OAL (λ = 1)", VERMILION), ("foal_lam0.99", "λ = 0,99", TEAL)]):
@@ -207,8 +231,8 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     ax.set_xticks(xg)
     ax.set_xticklabels(groups)
     ax.set_ylim(0, 100)
-    ax.set_ylabel("% (P8, sau giai đoạn 2)")
-    ax.set_title("F-OAL vẫn đoán nhãn cũ cho 36% ảnh")
+    ax.set_ylabel("% ảnh test, P8 cuối giai đoạn 2")
+    ax.set_title("F-OAL còn đoán nhãn cũ 36%")
     ax.grid(True, axis="y", alpha=0.25, ls="--")
     ax.legend(loc="upper right", frameon=True)
     fig.tight_layout(pad=0.6, w_pad=2.0)
@@ -220,19 +244,33 @@ def main() -> None:
     configure_matplotlib()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pipeline_schematic(203, 76)
-    plate(152, 50, "eq_axis1.png",
-          ("Ridge cộng đều mọi ảnh: vế phải của lớp c tăng theo số ảnh $N_c$",
-           r"$(\Phi^\top\Phi + \gamma I)\,\hat w_c = N_c\,\hat\mu_c,\qquad "
-           r"\|\hat w_c\| \approx \frac{N_c\,\alpha}{N_c\,\alpha^2 + V\sigma^2 + \gamma}$"),
-          ("FD1: tăng trọng số ảnh lớp hiếm, chuẩn hoá cột khi dự đoán",
-           r"$\omega_i = (N_{\mathrm{ref}}/\hat N_{y_i})^{\beta},\qquad "
-           r"\tilde s_c(x) = \phi(x)\,\hat w_c / \|\hat w_c\|^{\tau}$"))
-    plate(152, 50, "eq_axis2.png",
-          ("RLS có hệ số quên λ; F-OAL dùng λ = 1",
-           r"$W_t = \left(\sum_{s \leq t} \lambda^{t-s}\Phi_s^\top\Phi_s + \gamma I\right)^{-1}"
-           r"\sum_{s \leq t} \lambda^{t-s}\Phi_s^\top Y_s$"),
-          ("FD2: λ < 1, batch cũ nhẹ dần, vẫn 1 lượt, không lưu ảnh",
-           r"$\lambda = 0{,}99:\ \ $batch cách 80 bước còn nặng $0{,}99^{80} \approx 0{,}45$"))
+    plate(152, "eq_axis1.png", [
+        ("critique", [
+            ("head", "Ridge cộng đều mọi ảnh: vế phải của lớp c tỉ lệ với số ảnh $N_c$"),
+            ("formula", r"$(\Phi^\top\Phi + \gamma I)\,\hat w_c = N_c\,\hat\mu_c,\qquad "
+                        r"\|\hat w_c\| \approx \frac{N_c\,\alpha}{N_c\,\alpha^2 + V\sigma^2 + \gamma}$"),
+            ("note", "Trái: luôn đúng.  Phải: mô hình đơn giản (tâm lớp trực giao, nhiễu đều)"),
+        ]),
+        ("remedy", [
+            ("head", "FD1: tăng trọng số ảnh lớp ít, chuẩn hoá cột khi dự đoán"),
+            ("formula", r"$\omega_i = (N_{\mathrm{ref}}/\hat N_{y_i})^{\beta},\qquad "
+                        r"\tilde s_c(x) = \phi(x)\,\hat w_c / \|\hat w_c\|^{\tau}$"),
+            ("note", r"$\hat N_c$: số ảnh lớp c đã gặp.  β = 0,65, τ = 0,55 đặt tay"),
+        ]),
+    ])
+    plate(152, "eq_axis2.png", [
+        ("critique", [
+            ("head", "RLS có hệ số quên λ; F-OAL là trường hợp λ = 1"),
+            ("tall", r"$W_t = \left(\sum_{s \leq t} \lambda^{t-s}\Phi_s^\top\Phi_s + \gamma I\right)^{-1}"
+                        r"\sum_{s \leq t} \lambda^{t-s}\Phi_s^\top Y_s$"),
+            ("note", "λ = 1: batch cũ nặng bằng batch mới, kể cả khi nhãn đã đổi"),
+        ]),
+        ("remedy", [
+            ("head", "FD2: λ < 1, batch cũ nhẹ dần; vẫn 1 lượt, không lưu ảnh"),
+            ("formula", r"$\lambda = 0{,}99:\ \ $batch cách 80 bước còn nặng $0{,}99^{80} \approx 0{,}45$"),
+            ("note", "80 batch = cả giai đoạn 2 của P8 (800 ảnh, batch 10)"),
+        ]),
+    ])
     axis1_figure(231, 128)
     axis2_figure(231, 128)
     print("assets written to", OUT_DIR.relative_to(REPO_ROOT).as_posix())

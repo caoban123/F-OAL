@@ -163,10 +163,10 @@ def build() -> Path:
     p = tf.add_paragraph()
     p.line_spacing = 1.0
     p.space_after = Pt(3)
-    run(p, "F-OAL không quên, nhưng nghiêng về lớp đông và không bỏ được nhãn cũ", 30, WHITE, bold=True)
+    run(p, "F-OAL ít quên, nhưng nghiêng về lớp nhiều ảnh và chậm theo nhãn mới", 30, WHITE, bold=True)
     p = tf.add_paragraph()
     p.space_after = Pt(2)
-    run(p, "Phân tích phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1]) trên CIFAR-100, DTD, FGVC-Aircraft", 14, LIGHT, italic=True)
+    run(p, "Phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1]) · ViT-B/16 như paper · CIFAR-100, DTD, FGVC-Aircraft", 14, LIGHT, italic=True)
     p = tf.add_paragraph()
     run(p, "Nguyễn Cao Bản · Nguyễn Thái Thành · Phan Thế Phong (24122014 · 24122029 · 24122050)  |  github.com/caoban123/F-OAL", 12.5, GOLD, bold=True)
     for i, (qr, label) in enumerate([("qr_github.png", "GitHub"), ("qr_wandb.png", "W&B runs")]):
@@ -181,60 +181,67 @@ def build() -> Path:
     rect(s, 8, 55, 208, 97)
     header_bar(s, 8, 55, 208, "01", "F-OAL LÀM GÌ, VÀ CHỖ NÀO CÓ VẤN ĐỀ")
     picture(s, ASSETS / "pipeline.png", 10.5, 67.5, 203, 76)
-    caption(s, 10.5, 144, 203, 7.5, "Hình 1.", "Tự vẽ lại từ [1]. Hai trục chính bên dưới đều nằm ở bước RLS.")
+    caption(s, 10.5, 144, 203, 7.5, "Hình 1.",
+            "Tự vẽ lại từ [1]. Cả hai trục đều ở bước RLS: mọi ảnh, mọi batch được cộng với cùng trọng số.")
 
     rect(s, 221, 55, 191, 97)
     header_bar(s, 221, 55, 191, "02", "BA ĐIỂM MẠNH, ĐÃ KIỂM LẠI", bg=TEAL)
     bullets(s, 224, 68, 185, 83, [
         ("S1 · Học từng batch = học một lần",
-         "RLS cho đúng nghiệm ridge trên toàn bộ dữ liệu: W lệch tương đối 7,4·10⁻¹⁰ [nsindbbk]. "
-         "CIFAR-100: F-OAL quên 5,2% [3v53tmq5], ER 16,7% [xlcme1c3]."),
+         "Cuối luồng CIFAR-100, W của RLS lệch 7,4·10⁻¹⁰ (tương đối) so với ridge học một lần trên toàn bộ dữ liệu; "
+         "dự đoán trùng 100% [nsindbbk]. Độ quên task cũ: F-OAL 5,2% [3v53tmq5]; ER giữ 5.000 ảnh cũ vẫn quên 16,7% [xlcme1c3]."),
         ("S2 · Nhẹ, không lưu ảnh cũ",
-         "Không backward; ma trận R 1000 × 1000 chỉ 7,6 MB. Cả luồng CIFAR-100 (5.000 batch) học trong 28 s trên CPU [s3cbnbat]."),
-        ("S3 · FF + chiếu phi tuyến giúp ảnh khó",
+         "Không lan truyền ngược; ma trận R 1000 × 1000 (float64) 7,6 MB. Phần RLS của cả luồng CIFAR-100 "
+         "(5.000 batch, kể cả chấm điểm sau mỗi task) chạy 28 s trên CPU, đặc trưng ViT trích sẵn [s3cbnbat]."),
+        ("S3 · FF + chiếu phi tuyến giúp bộ dữ liệu khó",
          "Tái lập Table 4, 3 seed: bỏ cả hai mất 10,6 điểm trên DTD và 6,5 điểm trên Aircraft [2qksp3kv]."),
-    ], size=14, lead=TEAL, gap=7)
+    ], size=14, lead=TEAL, gap=5)
 
     # ---- band 2: axis I (157..320) ----
     rect(s, 8, 157, 162, 163, border=VERM, border_pt=1.3)
     header_bar(s, 8, 157, 162, "03A", "TRỤC I · LÝ THUYẾT: LỆCH LỚP", bg=VERM)
-    picture(s, ASSETS / "eq_axis1.png", 13, 170, 152, 50)
-    bullets(s, 11, 223, 156, 96, [
-        ("Paper ngầm cho rằng", "luồng cân bằng. Fig. 3 khoe ‖w_c‖ đều nhau, nhưng chỉ đo trên dữ liệu cân bằng."),
-        ("Hệ quả", "lớp ít ảnh có ‖w_c‖ nhỏ nên điểm thấp hơn lớp đông, dù đặc trưng không bị quên. "
-                   "Công thức ≈ trên đúng cho lớp ít ảnh; lớp rất đông thì ‖w_c‖ bão hoà."),
-        ("Bác bỏ nếu (đặt trước khi chạy)", "ở ρ ≥ 50, 1/3 lớp hiếm tụt dưới 35 điểm hoặc ‖w_c‖ không tương quan với N_c."),
-        ("Chưa chắc", "β = 0,65, τ = 0,55 cố định, chưa chọn trên validation; FD1 mới chạy CIFAR-100. "
-                      "Trên Aircraft, trọng số lớp kiểu AIR [3] (P4) chỉ nâng Ā 26,1% → 34,6% [gsskpowl]."),
-    ], size=14, lead=VERM, gap=6)
+    picture(s, ASSETS / "eq_axis1.png", 13, 170, 152, 52.5)
+    bullets(s, 11, 224, 156, 95, [
+        ("Paper nói", "‖w_c‖ các lớp đều nhau (Fig. 3) vì RLS “xử lý mọi mẫu như nhau”. "
+                      "Nhưng Fig. 3 đo trên luồng cân bằng."),
+        ("Chỗ hở", "như nhau theo từng ảnh ≠ như nhau theo từng lớp. Lớp 5 ảnh có ít “phiếu” hơn lớp 500 ảnh "
+                   "100 lần, nên ‖w_c‖ nhỏ và điểm thấp, dù đặc trưng không bị quên."),
+        ("Dự đoán (H1)", "ở ρ ≥ 50, 1/3 lớp ít ảnh nhất tụt hơn 35 điểm so với ρ = 1. Đo được: tụt 49,6 (ρ = 50) "
+                         "và 60,8 điểm (ρ = 100); ‖w_c‖ tương quan +0,89 với N_c. H1 đứng."),
+        ("Giới hạn của FD1", "β, τ đặt tay, chưa chọn trên validation; mới chạy CIFAR-100. Trên Aircraft ρ = 100, "
+                             "trọng số lớp kiểu AIR [3] (P4) chỉ nâng Ā 26,1% → 34,6% [gsskpowl]."),
+    ], size=14, lead=VERM, gap=5)
 
     rect(s, 175, 157, 237, 163, border=NAVY, border_pt=1.3)
     header_bar(s, 175, 157, 237, "03B", "TRỤC I · THỰC NGHIỆM: CIFAR-100, 3 SEED")
     picture(s, ASSETS / "axis1.png", 178, 170, 231, 128)
     caption(s, 178, 300, 231, 19, "Hình 2.",
-            "Mỗi task trộn lớp đông và lớp hiếm, ρ = N_max / N_min. Ở ρ = 100, 1/3 lớp hiếm của F-OAL rơi 87,5% → 26,6% "
-            "và ‖w_c‖ tương quan +0,89 với N_c [g34o8awx]. FD1 lấy lại 69,3% [fqahbyt4]; chỉ chuẩn hoá cột: 55,1% [kafjjzio]. "
-            "Kiểm chéo: P4 dựng luồng theo cách khác (giữ thứ tự lớp của phần tái lập) vẫn ra Ā 72,4% và lớp hiếm 26,1% [fim2gobp].")
+            "Luồng CIFAR-100 cắt bớt ảnh để lớp nhiều nhất gấp ρ lần lớp ít nhất, thứ tự lớp ngẫu nhiên, 3 seed (phải: seed 42). "
+            "Ở ρ = 100, 1/3 lớp ít ảnh nhất của F-OAL còn 26,6% (ρ = 1: 87,5%) [g34o8awx]; FD1 lấy lại 69,3% [fqahbyt4], "
+            "chỉ chuẩn hoá cột 55,1% [kafjjzio]. Kiểm chéo P4 (giữ thứ tự lớp như phần tái lập): Ā 72,4% (E1: 72,8%), "
+            "lớp ít ảnh 26,1% [fim2gobp].")
 
     # ---- band 3: axis II (325..489) ----
     rect(s, 8, 325, 162, 164, border=VERM, border_pt=1.3)
     header_bar(s, 8, 325, 162, "04A", "TRỤC II · LÝ THUYẾT: NHÃN ĐỔI", bg=VERM)
-    picture(s, ASSETS / "eq_axis2.png", 13, 338, 152, 50)
-    bullets(s, 11, 391, 156, 97, [
-        ("Paper ngầm cho rằng", "nhãn của ảnh không đổi theo thời gian, nên không quên lúc nào cũng có lợi."),
-        ("Hệ quả", "khi nhãn đổi giữa luồng, nhãn cũ vẫn nặng ngang nhãn mới, nên F-OAL kẹt giữa hai cách gán nhãn."),
-        ("Bác bỏ nếu (đặt trước khi chạy)", "λ = 0,99 không hơn F-OAL ít nhất 2 điểm trên ảnh sau khi đổi nhãn. "
-                                            "P8 thêm sau khi P5 (chỉ đổi miền ảnh) bác bỏ bản đầu của giả thuyết này."),
-        ("Đánh đổi", "nhãn không đổi thì quên là thiệt: λ = 0,99 mất 3,3 điểm [zk1h1abj]. Chọn λ phải biết luồng có đổi nhãn không [2]."),
-    ], size=14, lead=VERM, gap=6)
+    picture(s, ASSETS / "eq_axis2.png", 13, 338, 152, 57)
+    bullets(s, 11, 397, 156, 91, [
+        ("Phạm vi của paper", "chỉ có lớp mới đến; nhãn của ảnh đã học không bao giờ đổi."),
+        ("Câu hỏi", "nếu nhãn đổi giữa luồng, không quên còn là ưu điểm không?"),
+        ("Lý thuyết", "với λ = 1, 20 ảnh mang nhãn cũ và 20 ảnh mang nhãn mới nặng như nhau, nên W kẹt giữa hai cách gán."),
+        ("Thứ tự thử", "P5 (chỉ đổi miền ảnh) chạy trước: λ < 1 không giúp, bác bỏ. Sau đó mới đặt P8 với luật "
+                       "λ = 0,99 phải hơn F-OAL ít nhất 2 điểm; kết quả +13,7."),
+        ("Đánh đổi", "nhãn giữ nguyên thì quên là thiệt: P5 mất 3,3 điểm [zk1h1abj]. Đây là đánh đổi đã biết của RLS [2]; "
+                     "chọn λ cần biết trước luồng có đổi nhãn không."),
+    ], size=13.5, lead=VERM, gap=4)
 
     rect(s, 175, 325, 237, 164, border=NAVY, border_pt=1.3)
     header_bar(s, 175, 325, 237, "04B", "TRỤC II · THỰC NGHIỆM: DTD, 3 SEED")
     picture(s, ASSETS / "axis2.png", 178, 338, 231, 128)
     caption(s, 178, 468, 231, 20, "Hình 3.",
-            "P8: 40 lớp DTD; giai đoạn 1 học 20 ảnh mỗi lớp với nhãn gốc, giai đoạn 2 học 20 ảnh còn lại nhưng 20 lớp bị đổi nhãn vòng tròn. "
-            "F-OAL còn 56,3%, λ = 0,99 đạt 70,0% (+13,7) [huy3g0s0]. "
-            "P5: 5 miền sạch → mờ → nhiễu → xám → giảm phân giải, nhãn giữ nguyên [zk1h1abj].")
+            "P8: 40 lớp DTD. Giai đoạn 1: 20 ảnh đầu mỗi lớp, nhãn gốc. Giai đoạn 2: 20 ảnh còn lại, 20 lớp đổi nhãn vòng tròn "
+            "(a → b, b → c, …); chấm mọi ảnh test theo nhãn mới: F-OAL 56,3%, λ = 0,99 70,0% (+13,7) [huy3g0s0]. "
+            "P5: sạch → mờ → nhiễu → xám → giảm phân giải, nhãn giữ, chấm trung bình 5 miền cuối luồng [zk1h1abj].")
 
     # ---- band 4: table + references (494..588) ----
     rect(s, 8, 494, 282, 94)
@@ -243,11 +250,16 @@ def build() -> Path:
     run(p, "(chi tiết và luật bác bỏ trong poster/README.md)", 13, MUTED)
     rows = [
         ("Giới hạn", "Kết quả", "Run"),
-        ("γ, D chọn trên tập test (P6)", "Cao hơn chọn trên validation 4,5 điểm (Aircraft), 2,4 (DTD); γ chọn bằng GCV [5], không nhìn test, ≈ mặc định", "j2oi0qze, kvkijtum"),
-        ("Chi phí Θ(D²), double descent (E3)", "Thời gian ∝ D^2,11; D 1000 → 6000 chỉ +0,8 điểm. Sập 72,6% khi γ = 10⁻³ và D ≈ số ảnh (1 seed); γ = 1 không sập", "nbr04hu5, kyj36qk9"),
-        ("Chiếu N(0, 1) không chia số chiều (C1)", "81% đầu ra sigmoid bão hoà; chiếu đúng phương sai: +16,5 điểm DTD, +18,8 Aircraft", "C1"),
-        ("Điểm số phụ thuộc backbone (P3)", "Giữ F-OAL, đổi sang DINOv2 [4]: Aircraft 64,2% → 79,8%; backbone yếu hơn (in1k) mất 6,7–14,2 điểm", "tywxbku2"),
-        ("RLS ở float32 (P7)", "Cấu hình paper (γ = 1) không lệch; chỉ vỡ khi γ ≤ 0,01 (CIFAR γ = 0,001: 8,1% so với 90,5% ở float64)", "gmd10cim, quyy8ena"),
+        ("γ, D chọn theo điểm test (P6)", "Paper không có validation. Chọn theo test cao hơn chọn theo validation (tách từ task 1) "
+         "4,5 điểm Aircraft, 2,4 DTD; GCV [5], không nhìn test, cho γ ≈ 1", "j2oi0qze, kvkijtum"),
+        ("Chi phí theo D², double descent (E3)", "Thời gian ∝ D^2,11, R 7,6 → 275 MB khi D 1000 → 6000, chỉ +0,8 điểm. "
+         "Sập 72,6% khi γ = 10⁻³ và D ≈ số ảnh (1 seed); không thấy ở γ = 1", "nbr04hu5, kyj36qk9"),
+        ("Chiếu N(0, 1) không chia số chiều (C1)", "81% đầu ra sigmoid bão hoà; chiếu đúng phương sai: +16,5 điểm DTD, +18,8 Aircraft",
+         "C1 (report DTD, Aircraft)"),
+        ("Điểm số phụ thuộc backbone (P3)", "Giữ nguyên F-OAL, đổi backbone sang DINOv2 [4]: Aircraft 64,2% → 79,8%; "
+         "ViT in1k yếu hơn mất 6,7–14,2 điểm", "tywxbku2"),
+        ("RLS ở float32 (P7)", "γ = 1 như paper: không lệch. Chỉ vỡ khi γ ≤ 0,01 (CIFAR γ = 0,001: 8,1% so với 90,5% ở float64 như code gốc)",
+         "gmd10cim, quyy8ena"),
     ]
     tbl = s.shapes.add_table(len(rows), 3, Mm(10.5), Mm(505), Mm(277), Mm(80)).table
     for i, cw in enumerate((70, 170, 37)):
