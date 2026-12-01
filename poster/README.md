@@ -1,5 +1,31 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
+## Poster v3 (sau P9, 2026-12-02)
+
+[`F-OAL_Poster_A2_v3.pptx`](F-OAL_Poster_A2_v3.pptx) (ảnh: [`F-OAL_Poster_A2_v3_preview.png`](F-OAL_Poster_A2_v3_preview.png)),
+dựng bằng `python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v3.pptx`; v2 giữ nguyên.
+Thay đổi so với v2:
+
+* Điểm yếu 2 đổi từ "nhãn thay đổi giữa luồng" (ngoài bài toán OCIL; NCM, SLDA cũng tụt) sang
+  "backbone đóng băng", kiểm bằng P9 (đăng ký trước, `results/poster/p9_frozen_ceiling/`).
+  Hướng 2 đổi từ hệ số quên λ sang fine-tune ViT trên task 1 rồi đóng băng (như APER, RanPAC Phase 1).
+  Thí nghiệm đổi nhãn (P8, P5) chuyển xuống Bảng 1, dòng "Nhãn đổi giữa luồng (ngoài OCIL)".
+* Bảng 1: dòng "Chiếu N(0, 1)" sửa thành "Paper không ghi phương sai phép chiếu" (code gốc dùng
+  Kaiming uniform, nên đây là lỗi mô tả, không phải lỗi phương pháp). Dòng "Điểm số phụ thuộc backbone"
+  chuyển lên hình 3 (phải).
+* Giới hạn của P9: chỉ một tập xa (ImageNet-R); trần chạy 1 lần, công thức cố định, không chỉnh;
+  hướng 2 phá luật một lượt ở task 1; Aircraft chưa có trần nên chỉ nói "đổi head +4, đổi backbone +16".
+
+| Số trên v3 | Run | Ghi chú |
+|---|---|---|
+| Điểm yếu 2: cách trần 7,3 / 15,8; A_last 85,7 / 93,0 / 70,1 / 85,8 | `7vxtw5kg` (P9 CIFAR-100), `mgdaw99i` (P9 ImageNet-R) | `gap_ceiling_minus_A_mean`, `A_frozen_a_last_mean`, `C_ceiling_a_last_mean` |
+| Hướng 2: +4,4 (ImageNet-R), +1,0 (CIFAR-100); 74,4 / 86,7 | như trên | `gain_B_minus_A_mean`, `B_adapt_task1_a_last_mean` |
+| Hình 3 phải: Aircraft F-OAL 54,5, RanPAC 56,4, SLDA 58,5 | `wb2rsfl3` (P2_head_swap_aircraft) | `*/a_last_mean` |
+| Hình 3 phải: in1k 41,0, DINOv2 70,4 | `tywxbku2` (P3_backbone_swap_aircraft) | `foal/a_last_mean` theo backbone |
+| Bảng 1: đổi nhãn 56,3 / 48,1 / 53,1 / 70,0; thiệt 3,3 | `huy3g0s0`, `zk1h1abj` | `*/stage2_all`, `*/final_all_domains` |
+
+Run P9 chi tiết (12 run theo nhánh/seed + 2 run trần): `results/poster/p9_frozen_ceiling/RESULTS.md`.
+
 ## 0. Poster gộp (v2)
 
 Poster A2 dọc, 1 slide: [`F-OAL_Poster_A2_v2.pptx`](F-OAL_Poster_A2_v2.pptx) (ảnh xem nhanh: [`F-OAL_Poster_A2_v2_preview.png`](F-OAL_Poster_A2_v2_preview.png)). Gộp poster lab2 ([`F-OAL_Critical_Analysis_Poster_A2.pptx`](F-OAL_Critical_Analysis_Poster_A2.pptx), [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](../docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) với các thí nghiệm P0–P8 bên dưới; file lab2 giữ nguyên.

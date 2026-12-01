@@ -6,7 +6,8 @@ Copy of ``build_poster_assets.py`` (lab2 poster) with three changes:
   here are the printed sizes (ticks >= 12 pt, titles 14 pt);
 * Axis I keeps two panels (tail accuracy vs rho, weight norms vs class rank);
 * Axis II is the label-swap stress test (P8) with the domain-drift counter-check (P5),
-  read from ``results/poster``.
+  read from ``results/poster``. Since P9 (2026-12-01) weakness 2 is the frozen backbone:
+  ``eq_axis2_frozen.png`` and ``axis2_frozen.png`` (P9 + P2/P3 Aircraft); the P8 assets stay.
 
 Outputs go to ``poster/assets_v2/``; the lab2 assets in ``poster/assets/`` are untouched.
 
@@ -30,6 +31,9 @@ OUT_DIR = REPO_ROOT / "poster" / "assets_v2"
 E1_JSON = REPO_ROOT / "results" / "lab2_empirical" / "e1_longtail" / "cifar100" / "e1_longtail_summary.json"
 P5_JSON = REPO_ROOT / "results" / "poster" / "p5_domain_drift" / "summary.json"
 P8_JSON = REPO_ROOT / "results" / "poster" / "p8_label_swap" / "summary.json"
+P9_JSON = REPO_ROOT / "results" / "poster" / "p9_frozen_ceiling" / "summary.json"
+P2_JSON = REPO_ROOT / "results" / "poster" / "p2_head_swap" / "summary.json"
+P3_DIR = REPO_ROOT / "results" / "poster" / "p3_backbone_swap"
 
 NAVY = "#2E3F57"
 SLATE = "#334155"
@@ -239,6 +243,72 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     return save(fig, "axis2.png")
 
 
+def num(v: float) -> str:
+    """One decimal with a Vietnamese comma."""
+    return f"{v + 1e-9:.1f}".replace(".", ",")
+
+
+def axis2_frozen_figure(w_mm: float, h_mm: float) -> Path:
+    """P9 frozen vs adapted vs ceiling (CIFAR-100, ImageNet-R) and Aircraft head vs backbone swap (P2, P3)."""
+    per = json.loads(P9_JSON.read_text(encoding="utf-8"))["per_dataset"]
+    p2 = json.loads(P2_JSON.read_text(encoding="utf-8"))["per_head"]
+    p3 = {d: json.loads((P3_DIR / d / "summary.json").read_text(encoding="utf-8"))["per_head"]
+          for d in ("lvd142m", "augreg_in1k")}
+    fig, axes = plt.subplots(1, 2, figsize=(w_mm * MM, h_mm * MM), gridspec_kw={"width_ratios": [1.15, 1]})
+
+    ax = axes[0]
+    ds = ["cifar100", "imagenet_r"]
+    arms = [("A_frozen_a_last", "F-OAL, ViT đóng băng", VERMILION),
+            ("B_adapt_task1_a_last", "Hướng 2: fine-tune task 1", TEAL),
+            ("C_ceiling_a_last", "Trần: fine-tune toàn bộ, offline", SAPPHIRE)]
+    xg = np.arange(len(ds))
+    wbar = 0.26
+    for i, (k, lbl, col) in enumerate(arms):
+        vals = [per[d][k] for d in ds]
+        bars = ax.bar(xg + (i - 1) * (wbar + 0.02), vals, wbar, color=col, label=lbl)
+        for b in bars:
+            ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.6, num(b.get_height()),
+                    ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=SLATE)
+    for j, d in enumerate(ds):
+        lo, hi = per[d]["A_frozen_a_last"], per[d]["C_ceiling_a_last"]
+        xa = xg[j] + 1.5 * (wbar + 0.02) + 0.04
+        ax.plot([xg[j] - (wbar + 0.02) - wbar / 2, xa], [lo, lo], color=VERMILION, lw=1.2, ls=":")
+        ax.annotate("", (xa, hi), (xa, lo), arrowprops={"arrowstyle": "<->", "color": VERMILION, "lw": 1.8})
+        ax.text(xa + 0.03, (lo + hi) / 2, num(hi - lo), ha="left", va="center", fontsize=12.5,
+                fontweight="bold", color=VERMILION)
+    ax.set_xticks(xg)
+    ax.set_xticklabels(["CIFAR-100\n(gần ảnh pretrain)", "ImageNet-R\n(xa ảnh pretrain)"])
+    ax.set_xlim(-0.55, 1.78)
+    ax.set_ylim(50, 113)
+    ax.set_yticks(range(50, 101, 10))
+    ax.set_ylabel(r"$A_{\mathrm{last}}$ (%)")
+    ax.set_title("Xa ảnh pretrain: cách trần gấp đôi")
+    ax.grid(True, axis="y", alpha=0.25, ls="--")
+    ax.legend(loc="upper right", frameon=True, fontsize=10.5, borderaxespad=0.3)
+
+    ax = axes[1]
+    items = [("F-OAL", p2["aircraft/foal"]["a_last_mean"], MUTED),
+             ("RanPAC", p2["aircraft/ranpac"]["a_last_mean"], MUTED),
+             ("SLDA", p2["aircraft/slda"]["a_last_mean"], MUTED),
+             ("F-OAL\nViT in1k", p3["augreg_in1k"]["aircraft/foal"]["a_last_mean"], NAVY),
+             ("F-OAL\nDINOv2", p3["lvd142m"]["aircraft/foal"]["a_last_mean"], NAVY)]
+    x = np.array([0, 1, 2, 3.4, 4.4])
+    bars = ax.bar(x, [v for _, v, _ in items], 0.7, color=[c for _, _, c in items])
+    for b in bars:
+        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.0, num(b.get_height()),
+                ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=SLATE)
+    ax.set_xticks(x)
+    ax.set_xticklabels([n for n, _, _ in items])
+    ax.text(1, 92, "cùng ViT (paper),\nđổi head", ha="center", va="top", fontsize=11.5, color=MUTED, fontweight="bold")
+    ax.text(3.9, 92, "giữ F-OAL,\nđổi backbone", ha="center", va="top", fontsize=11.5, color=NAVY, fontweight="bold")
+    ax.set_ylim(0, 100)
+    ax.set_ylabel(r"$A_{\mathrm{last}}$ Aircraft (%)")
+    ax.set_title("Aircraft: đổi head +4, đổi backbone +16")
+    ax.grid(True, axis="y", alpha=0.25, ls="--")
+    fig.tight_layout(pad=0.6, w_pad=2.0)
+    return save(fig, "axis2_frozen.png")
+
+
 def main() -> None:
     """Build every v2 asset at its placed size (sizes must match build_poster_a2_v2.py)."""
     configure_matplotlib()
@@ -271,8 +341,23 @@ def main() -> None:
             ("note", "80 batch = cả giai đoạn 2 của thí nghiệm đổi nhãn (800 ảnh, batch 10)"),
         ]),
     ])
+    plate(152, "eq_axis2_frozen.png", [
+        ("critique", [
+            ("head", "W của RLS đã là ridge tối ưu trên đặc trưng cố định (điểm mạnh 1)"),
+            ("formula", r"$\hat W = \arg\min_W \|Y - \sigma(f_\theta(X)\,\Omega)\,W\|^2 + \gamma\|W\|^2,"
+                        r"\qquad \theta$ cố định"),
+            ("note", r"Head đã tối ưu → chỉ còn đổi được đặc trưng $f_\theta$, mà θ không cập nhật"),
+        ]),
+        ("remedy", [
+            ("head", "Hướng phát triển 2: fine-tune θ trên task 1, rồi đóng băng lại"),
+            ("formula", r"$\theta_1 = \arg\min_\theta\ \mathcal{L}_{\mathrm{CE}}(\mathcal{D}_1;\theta)"
+                        r"\ \ \rightarrow\ \ $F-OAL trên $f_{\theta_1}$ cho cả luồng"),
+            ("note", "Như APER [6], RanPAC [7] (họ dùng adapter); mình fine-tune cả ViT"),
+        ]),
+    ])
     axis1_figure(231, 128)
     axis2_figure(231, 128)
+    axis2_frozen_figure(231, 128)
     print("assets written to", OUT_DIR.relative_to(REPO_ROOT).as_posix())
 
 
