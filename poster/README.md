@@ -1,5 +1,17 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
+## Poster v4 (2026-12-02, bản nộp dự kiến)
+
+[`F-OAL_Poster_A2_v4.pptx`](F-OAL_Poster_A2_v4.pptx) (ảnh: [`F-OAL_Poster_A2_v4_preview.png`](F-OAL_Poster_A2_v4_preview.png)).
+Nội dung như v3, thêm: Bảng 1 viết lại cho dễ hiểu (dòng chú thích γ, D; mỗi giới hạn nói bằng chữ thường,
+double descent và hệ số quên λ được giải thích ngay trong dòng); Điểm mạnh 2 nói rõ không giữ ảnh hay đặc trưng
+cũ nào; màu dịu hơn và font Cambria cho cả poster (`scripts/poster_theme.py`, theme `classic`).
+
+```bash
+POSTER_THEME=classic python scripts/build_poster_assets_v2.py   # -> poster/assets_v2/theme_classic/
+POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v4.pptx
+```
+
 ## Poster v3 (sau P9, 2026-12-02)
 
 [`F-OAL_Poster_A2_v3.pptx`](F-OAL_Poster_A2_v3.pptx) (ảnh: [`F-OAL_Poster_A2_v3_preview.png`](F-OAL_Poster_A2_v3_preview.png)),

@@ -46,6 +46,18 @@ ICE_BG = "#F8FAFC"
 WARM_BG = "#FBF4EE"
 TEAL_BG = "#EFF6F2"
 BORDER = "#CBD5E1"
+BODY_FONT = "Segoe UI"
+
+import sys  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import poster_theme  # noqa: E402
+
+THEME_NAME, THEME = poster_theme.active()
+if THEME:
+    globals().update(THEME["chart"])
+    BODY_FONT = THEME["mpl_font"]
+    OUT_DIR = OUT_DIR / f"theme_{THEME_NAME}"
 
 MM = 1 / 25.4  # inches per millimetre
 
@@ -53,7 +65,7 @@ MM = 1 / 25.4  # inches per millimetre
 def configure_matplotlib() -> None:
     """Fonts in real points: the figures are saved at their placed size."""
     plt.rcParams.update({
-        "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
+        "font.sans-serif": [BODY_FONT, "Segoe UI", "Arial", "DejaVu Sans"],
         "font.size": 12,
         "axes.titlesize": 14,
         "axes.titleweight": "bold",

@@ -55,6 +55,17 @@ RUN_ID = RGBColor(0x94, 0xA3, 0xB8)
 LIGHT = RGBColor(0xE2, 0xE8, 0xF0)
 GOLD = RGBColor(0xFD, 0xE6, 0x8A)
 FONT = "Segoe UI"
+FONT_HEAD = FONT
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import poster_theme  # noqa: E402
+
+THEME_NAME, THEME = poster_theme.active()
+THEMED_ASSETS = None
+if THEME:
+    globals().update({k: RGBColor.from_string(v.lstrip("#")) for k, v in THEME["pptx"].items()})
+    FONT, FONT_HEAD = THEME["font_body"], THEME["font_head"]
+    THEMED_ASSETS = ASSETS / f"theme_{THEME_NAME}"
 
 RUN_ID_RE = re.compile(r"(\[[0-9a-z, ]{6,}\])")
 
@@ -76,11 +87,11 @@ def rect(slide, x, y, w, h, fill=WHITE, border=BORDER, border_pt=1.0, rounded=Tr
     return shp
 
 
-def run(p, text, size, color=TEXT, bold=False, italic=False):
-    """Append one formatted run to a paragraph."""
+def run(p, text, size, color=TEXT, bold=False, italic=False, head=False):
+    """Append one formatted run to a paragraph (``head``: title font)."""
     r = p.add_run()
     r.text = text
-    r.font.name = FONT
+    r.font.name = FONT_HEAD if head else FONT
     r.font.size = Pt(size)
     r.font.bold = bold
     r.font.italic = italic
@@ -116,8 +127,8 @@ def header_bar(slide, x, y, w, badge, title, bg=NAVY, h=11.0):
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]
     if badge:
-        run(p, f"{badge}  |  ", 15, TEAL_BRIGHT if bg == NAVY else GOLD, bold=True)
-    run(p, title, 16, WHITE, bold=True)
+        run(p, f"{badge}  |  ", 15, TEAL_BRIGHT if bg == NAVY else GOLD, bold=True, head=True)
+    run(p, title, 16, WHITE, bold=True, head=True)
 
 
 def bullets(slide, x, y, w, h, items: Sequence[tuple[str, str]], size=14.0, lead=NAVY, gap=6.0):
@@ -140,7 +151,9 @@ def caption(slide, x, y, w, h, label, text, size=12.0):
 
 
 def picture(slide, path: Path, x, y, w, h):
-    """Picture centred in a box, aspect ratio kept."""
+    """Picture centred in a box, aspect ratio kept (themed copy of the figure if one exists)."""
+    if THEMED_ASSETS is not None and (THEMED_ASSETS / path.name).exists():
+        path = THEMED_ASSETS / path.name
     with Image.open(path) as im:
         ratio = im.size[0] / im.size[1]
     pw, ph = (w, w / ratio) if ratio > w / h else (h * ratio, h)
@@ -165,7 +178,7 @@ def build() -> Path:
     p.line_spacing = 1.0
     p.space_after = Pt(3)
     run(p, "F-OAL: học một lượt không quên, nhưng dựa trên hai giả định ngầm: "
-           "dữ liệu cân bằng và ảnh gần ảnh pretrain", 27, WHITE, bold=True)
+           "dữ liệu cân bằng và ảnh gần ảnh pretrain", 27, WHITE, bold=True, head=True)
     p = tf.add_paragraph()
     p.space_after = Pt(2)
     run(p, "Phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1]) · ViT-B/16 như paper · "
@@ -206,8 +219,9 @@ def build() -> Path:
         ("Điểm mạnh 1 · Học từng batch = học một lần",
          "Cuối luồng CIFAR-100, W của RLS lệch 7,4·10⁻¹⁰ (tương đối) so với ridge học một lần trên toàn bộ dữ liệu, "
          "dự đoán trùng 100%; Aircraft lệch 3,2·10⁻¹¹ [nsindbbk]."),
-        ("Điểm mạnh 2 · Không lưu ảnh cũ mà vẫn ít quên",
-         "F-OAL không giữ ảnh nào để ôn lại (exemplar-free). Độ quên task cũ trên CIFAR-100 là 5,2% [3v53tmq5], "
+        ("Điểm mạnh 2 · Không lưu dữ liệu cũ nào mà vẫn ít quên",
+         "F-OAL không giữ lại ảnh hay đặc trưng cũ nào để ôn (exemplar-free), chỉ giữ R và W. "
+         "Độ quên task cũ trên CIFAR-100 là 5,2% [3v53tmq5], "
          "trong khi ER giữ 5.000 ảnh cũ vẫn quên 16,7% [xlcme1c3]."),
         ("Điểm mạnh 3 · Nhẹ và nhanh, không lan truyền ngược",
          "Bộ nhớ chỉ có R 1000 × 1000 (7,6 MB, float64) và W, không tăng theo số ảnh đã thấy. Phần RLS của cả luồng "
@@ -263,45 +277,54 @@ def build() -> Path:
 
     # ---- band 4: table + references (494..588) ----
     rect(s, 8, 494, 282, 94)
-    p = textbox(s, 10.5, 496, 277, 8).paragraphs[0]
-    run(p, "Bảng 1. Các giới hạn phụ đã kiểm ", 14, NAVY, bold=True)
-    run(p, "(nhẹ hơn hai điểm yếu chính; chi tiết trong poster/README.md)", 13, MUTED)
+    tf = textbox(s, 10.5, 495.5, 277, 12)
+    p = tf.paragraphs[0]
+    run(p, "Bảng 1. Các giới hạn khác đã kiểm ", 14, NAVY, bold=True, head=True)
+    run(p, "(nhẹ hơn hai điểm yếu chính; chi tiết: poster/README.md)", 12.5, MUTED)
+    p = tf.add_paragraph()
+    run(p, "γ: hệ số ridge, chống khớp quá (paper đặt 1).  D: số chiều sau phép chiếu ngẫu nhiên (paper đặt 1000).  "
+           "Số trong bảng là độ chính xác (%).", 12, MUTED, italic=True)
     rows = [
-        ("Giới hạn", "Kết quả", "Run"),
-        ("γ, D chọn theo điểm test", "Paper không tách validation. Chọn theo test cao hơn chọn theo validation 4,5 điểm "
-         "(Aircraft), 2,4 (DTD); GCV [5], không nhìn test, cho γ ≈ 1", "j2oi0qze, kvkijtum"),
-        ("Chi phí tăng theo D²", "Thời gian ∝ D^2,11; R 7,6 → 275 MB khi D 1000 → 6000, chỉ thêm 0,8 điểm", "nbr04hu5"),
-        ("Tụt khi D ≈ số ảnh (double descent)", "1.600 ảnh, γ = 10⁻³: A_last 81,5% (D = 500) → 72,6% (D = 2000) → 78,5% "
-         "(D = 4000), 1 seed. γ = 1 như paper: 82,9%, không tụt", "kyj36qk9"),
-        ("Paper không ghi phương sai phép chiếu", "Chỉ ghi “lấy từ phân phối chuẩn”; code gốc dùng Kaiming uniform. "
-         "Lấy N(0, 1): 81% đầu ra sigmoid bão hoà, thấp hơn 16,5 điểm (DTD), 18,8 (Aircraft)", "u7apoirr, do82b0k3"),
-        ("Nhãn đổi giữa luồng (ngoài OCIL)", "Ảnh đã học bị gán nhãn mới (DTD): F-OAL 56,3%, NCM 48,1%, SLDA 53,1%; "
-         "hệ số quên λ = 0,99 [2]: 70,0%, nhưng thiệt 3,3 điểm khi nhãn giữ nguyên", "huy3g0s0, zk1h1abj"),
-        ("RLS ở float32", "γ = 1 như paper: không lệch. Chỉ vỡ khi γ ≤ 0,01 (CIFAR γ = 0,001: 8,1% so với 90,5% ở float64)",
-         "gmd10cim, quyy8ena"),
+        ("Giới hạn", "Đã đo được gì", "Run"),
+        ("Chọn γ, D bằng chính tập test", "Paper không có tập validation. Chọn theo test cao hơn chọn đúng cách (theo "
+         "validation) 4,5 điểm (Aircraft), 2,4 (DTD). Cách chọn không nhìn test (GCV [5]) vẫn ra γ ≈ 1.",
+         "j2oi0qze, kvkijtum"),
+        ("D lớn: tốn nhiều, lợi ít", "Thời gian tăng gần theo D²; bộ nhớ R 7,6 → 275 MB khi D 1000 → 6000, "
+         "điểm chỉ thêm 0,8.", "nbr04hu5"),
+        ("Tụt khi D ≈ số ảnh (double descent)", "Khi số chiều gần bằng số ảnh, ridge với γ nhỏ khớp sát từng ảnh nên rất "
+         "nhạy nhiễu. 1.600 ảnh, γ = 0,001: 81,5% (D = 500) → 72,6% (D = 2000) → 78,5% (D = 4000), 1 seed. "
+         "γ = 1 như paper: 82,9%, không tụt.", "kyj36qk9"),
+        ("Paper không ghi phương sai phép chiếu", "Paper chỉ ghi “lấy từ phân phối chuẩn”, code gốc dùng Kaiming uniform. "
+         "Cài theo chữ bằng N(0, 1): 81% đầu ra sigmoid dính 0 hoặc 1, thấp hơn 16,5 điểm (DTD), 18,8 (Aircraft).",
+         "u7apoirr, do82b0k3"),
+        ("Nhãn cũ bị đổi (ngoài bài toán của paper)", "Ảnh đã học được gán nhãn khác (DTD): F-OAL 56,3%, NCM 48,1%, "
+         "SLDA 53,1%, đều kẹt nhãn cũ. Cho batch cũ nhẹ dần (hệ số quên λ = 0,99 [2]): 70,0%, nhưng thiệt 3,3 điểm "
+         "khi nhãn không đổi.", "huy3g0s0, zk1h1abj"),
+        ("Tính bằng float32 thay float64", "Với γ = 1 như paper: kết quả không đổi. Chỉ hỏng khi γ ≤ 0,01 "
+         "(CIFAR, γ = 0,001: 8,1% so với 90,5% ở float64).", "gmd10cim, quyy8ena"),
     ]
-    tbl = s.shapes.add_table(len(rows), 3, Mm(10.5), Mm(505), Mm(277), Mm(80)).table
-    for i, cw in enumerate((70, 170, 37)):
+    tbl = s.shapes.add_table(len(rows), 3, Mm(10.5), Mm(508.5), Mm(277), Mm(77)).table
+    for i, cw in enumerate((60, 194, 23)):
         tbl.columns[i].width = Mm(cw)
     for r_i, row in enumerate(rows):
         for c_i, val in enumerate(row):
             cell = tbl.cell(r_i, c_i)
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.margin_left, cell.margin_right = Mm(1.5), Mm(1.0)
-            cell.margin_top = cell.margin_bottom = Mm(0.8)
+            cell.margin_top = cell.margin_bottom = Mm(0.6)
             cell.fill.solid()
             cell.fill.fore_color.rgb = NAVY if r_i == 0 else (ICE if r_i % 2 else WHITE)
             p = cell.text_frame.paragraphs[0]
             if r_i == 0:
                 run(p, val, 13, WHITE, bold=True)
             elif c_i == 2:
-                run(p, val, 11, RUN_ID)
+                run(p, val, 10.5, RUN_ID)
             else:
                 run(p, val, 12, VERM if c_i == 0 else TEXT, bold=c_i == 0)
 
     rect(s, 295, 494, 117, 94)
     tf = textbox(s, 297, 496, 113, 90, margin=1.0)
-    run(tf.paragraphs[0], "TÀI LIỆU THAM KHẢO", 14, NAVY, bold=True)
+    run(tf.paragraphs[0], "TÀI LIỆU THAM KHẢO", 14, NAVY, bold=True, head=True)
     for ref in [
         "[1] H. Zhuang et al., F-OAL: Forward-only Online Analytic Learning, NeurIPS 2024.",
         "[2] S. Haykin, Adaptive Filter Theory, 4th ed., Prentice Hall, 2002 (RLS có hệ số quên).",
