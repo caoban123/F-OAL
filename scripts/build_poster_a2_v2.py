@@ -36,17 +36,17 @@ from pptx.util import Mm, Pt
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS = REPO_ROOT / "poster" / "assets_v2"
 LAB2_ASSETS = REPO_ROOT / "poster" / "assets"  # QR codes only (read, not written)
-OUT_PPTX = REPO_ROOT / "poster" / "F-OAL_Poster_A2_v2.pptx"
-OUT_PNG = REPO_ROOT / "poster" / "F-OAL_Poster_A2_v2_preview.png"
+OUT_PPTX = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT / "poster" / "F-OAL_Poster_A2_v2.pptx"
+OUT_PNG = OUT_PPTX.with_name(OUT_PPTX.stem + "_preview.png")
 
 W_MM, H_MM = 420.0, 594.0
 
-CANVAS = RGBColor(0xF1, 0xF5, 0xF9)
+CANVAS = RGBColor(0xF4, 0xF3, 0xEF)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-NAVY = RGBColor(0x0F, 0x29, 0x42)
-TEAL = RGBColor(0x0F, 0x76, 0x6E)
-TEAL_BRIGHT = RGBColor(0x2D, 0xD4, 0xBF)
-VERM = RGBColor(0x9A, 0x34, 0x12)
+NAVY = RGBColor(0x2E, 0x3F, 0x57)
+TEAL = RGBColor(0x2E, 0x7D, 0x62)
+TEAL_BRIGHT = RGBColor(0x9F, 0xD8, 0xC4)
+VERM = RGBColor(0xA8, 0x53, 0x36)
 BORDER = RGBColor(0xCB, 0xD5, 0xE1)
 ICE = RGBColor(0xF8, 0xFA, 0xFC)
 TEXT = RGBColor(0x1E, 0x29, 0x3B)
@@ -115,7 +115,8 @@ def header_bar(slide, x, y, w, badge, title, bg=NAVY, h=11.0):
     tf.margin_left = Mm(3.5)
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]
-    run(p, f"{badge}  |  ", 15, TEAL_BRIGHT if bg == NAVY else GOLD, bold=True)
+    if badge:
+        run(p, f"{badge}  |  ", 15, TEAL_BRIGHT if bg == NAVY else GOLD, bold=True)
     run(p, title, 16, WHITE, bold=True)
 
 
@@ -163,7 +164,8 @@ def build() -> Path:
     p = tf.add_paragraph()
     p.line_spacing = 1.0
     p.space_after = Pt(3)
-    run(p, "F-OAL ít quên, nhưng nghiêng về lớp nhiều ảnh và chậm theo nhãn mới", 30, WHITE, bold=True)
+    run(p, "F-OAL: học một lượt không quên, nhưng dựa trên hai giả định ngầm: "
+           "dữ liệu cân bằng và nhãn không đổi", 27, WHITE, bold=True)
     p = tf.add_paragraph()
     p.space_after = Pt(2)
     run(p, "Phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1]) · ViT-B/16 như paper · CIFAR-100, DTD, FGVC-Aircraft", 14, LIGHT, italic=True)
@@ -180,85 +182,99 @@ def build() -> Path:
     # ---- band 1: pipeline + strengths (55..152) ----
     rect(s, 8, 55, 208, 97)
     header_bar(s, 8, 55, 208, "01", "F-OAL LÀM GÌ, VÀ CHỖ NÀO CÓ VẤN ĐỀ")
-    picture(s, ASSETS / "pipeline.png", 10.5, 67.5, 203, 76)
-    caption(s, 10.5, 144, 203, 7.5, "Hình 1.",
-            "Tự vẽ lại từ [1]. Cả hai trục đều ở bước RLS: mọi ảnh, mọi batch được cộng với cùng trọng số.")
+    picture(s, ASSETS / "foal_fig1_paper.png", 10, 67.5, 158, 73.5)
+    tf = textbox(s, 169, 69, 45.5, 72, margin=0.5)
+    for i, (head, body) in enumerate([
+        ("Cả hai điểm yếu nằm ở bước cập nhật R, W bằng RLS:", ""),
+        ("① ", "mọi ảnh nặng như nhau → W nghiêng về lớp nhiều ảnh (điểm yếu 1)."),
+        ("② ", "mọi batch nặng như nhau → khó theo nhãn mới (điểm yếu 2)."),
+    ]):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.space_after = Pt(5)
+        p.line_spacing = 1.08
+        run(p, head, 12.5, VERM if i else NAVY, bold=True)
+        if body:
+            run(p, body, 12.5, TEXT)
+    caption(s, 10.5, 141.5, 203, 10, "Hình 1.",
+            "Figure 1 của [1]. Ký hiệu: γ hệ số ridge (paper: 1), D số chiều sau chiếu (1000), N_c số ảnh lớp c, "
+            "A_avg / A_last độ chính xác trung bình qua các task / sau task cuối, như [1].", size=11.5)
 
     rect(s, 221, 55, 191, 97)
     header_bar(s, 221, 55, 191, "02", "BA ĐIỂM MẠNH, ĐÃ KIỂM LẠI", bg=TEAL)
     bullets(s, 224, 68, 185, 83, [
-        ("S1 · Học từng batch = học một lần",
-         "Cuối luồng CIFAR-100, W của RLS lệch 7,4·10⁻¹⁰ (tương đối) so với ridge học một lần trên toàn bộ dữ liệu; "
-         "dự đoán trùng 100% [nsindbbk]. Độ quên task cũ: F-OAL 5,2% [3v53tmq5]; ER giữ 5.000 ảnh cũ vẫn quên 16,7% [xlcme1c3]."),
-        ("S2 · Nhẹ, không lưu ảnh cũ",
-         "Không lan truyền ngược; ma trận R 1000 × 1000 (float64) 7,6 MB. Phần RLS của cả luồng CIFAR-100 "
-         "(5.000 batch, kể cả chấm điểm sau mỗi task) chạy 28 s trên CPU, đặc trưng ViT trích sẵn [s3cbnbat]."),
-        ("S3 · FF + chiếu phi tuyến giúp bộ dữ liệu khó",
-         "Tái lập Table 4, 3 seed: bỏ cả hai mất 10,6 điểm trên DTD và 6,5 điểm trên Aircraft [2qksp3kv]."),
-    ], size=14, lead=TEAL, gap=5)
+        ("Điểm mạnh 1 · Học từng batch = học một lần",
+         "Cuối luồng CIFAR-100, W của RLS lệch 7,4·10⁻¹⁰ (tương đối) so với ridge học một lần trên toàn bộ dữ liệu, "
+         "dự đoán trùng 100%; Aircraft lệch 3,2·10⁻¹¹ [nsindbbk]."),
+        ("Điểm mạnh 2 · Không lưu ảnh cũ mà vẫn ít quên",
+         "F-OAL không giữ ảnh nào để ôn lại (exemplar-free). Độ quên task cũ trên CIFAR-100 là 5,2% [3v53tmq5], "
+         "trong khi ER giữ 5.000 ảnh cũ vẫn quên 16,7% [xlcme1c3]."),
+        ("Điểm mạnh 3 · Nhẹ và nhanh, không lan truyền ngược",
+         "Bộ nhớ chỉ có R 1000 × 1000 (7,6 MB, float64) và W, không tăng theo số ảnh đã thấy. Phần RLS của cả luồng "
+         "CIFAR-100 (5.000 batch, kể cả chấm điểm) chạy 28 s trên CPU, đặc trưng ViT trích sẵn [s3cbnbat]."),
+    ], size=13.5, lead=TEAL, gap=4)
 
     # ---- band 2: axis I (157..320) ----
     rect(s, 8, 157, 162, 163, border=VERM, border_pt=1.3)
-    header_bar(s, 8, 157, 162, "03A", "TRỤC I · LÝ THUYẾT: LỆCH LỚP", bg=VERM)
+    header_bar(s, 8, 157, 162, "03", "ĐIỂM YẾU 1: DỮ LIỆU LỆCH LỚP", bg=VERM)
     picture(s, ASSETS / "eq_axis1.png", 13, 170, 152, 52.5)
     bullets(s, 11, 224, 156, 95, [
-        ("Paper nói", "‖w_c‖ các lớp đều nhau (Fig. 3) vì RLS “xử lý mọi mẫu như nhau”. "
-                      "Nhưng Fig. 3 đo trên luồng cân bằng."),
-        ("Chỗ hở", "như nhau theo từng ảnh ≠ như nhau theo từng lớp. Lớp 5 ảnh có ít “phiếu” hơn lớp 500 ảnh "
-                   "100 lần, nên ‖w_c‖ nhỏ và điểm thấp, dù đặc trưng không bị quên."),
-        ("Dự đoán (H1)", "ở ρ ≥ 50, 1/3 lớp ít ảnh nhất tụt hơn 35 điểm so với ρ = 1. Đo được: tụt 49,6 (ρ = 50) "
-                         "và 60,8 điểm (ρ = 100); ‖w_c‖ tương quan +0,89 với N_c. H1 đứng."),
-        ("Giới hạn của FD1", "β, τ đặt tay, chưa chọn trên validation; mới chạy CIFAR-100. Trên Aircraft ρ = 100, "
-                             "trọng số lớp kiểu AIR [3] (P4) chỉ nâng Ā 26,1% → 34,6% [gsskpowl]."),
-    ], size=14, lead=VERM, gap=5)
+        ("Giả định ngầm", "luồng cân bằng. Paper giải thích ‖w_c‖ các lớp đều nhau (Fig. 3) bằng việc RLS "
+                          "“xử lý mọi mẫu như nhau”, nhưng Fig. 3 đo trên dữ liệu cân bằng."),
+        ("Vì sao có vấn đề", "như nhau theo từng ảnh ≠ như nhau theo từng lớp. Lớp 5 ảnh có ít “phiếu” hơn lớp 500 ảnh "
+                             "100 lần → ‖w_c‖ nhỏ, điểm thấp, dù đặc trưng không bị quên."),
+        ("Dự đoán (bác bỏ nếu sai)", "ở ρ ≥ 50, A_last của 1/3 lớp ít ảnh nhất tụt hơn 35 điểm so với ρ = 1."),
+        ("Kết quả", "tụt 49,6 (ρ = 50) và 60,8 điểm (ρ = 100); ‖w_c‖ tương quan +0,89 với N_c → dự đoán đúng."),
+        ("Giới hạn của hướng 1", "β, τ đặt tay; mới chạy CIFAR-100. Trên Aircraft (ρ = 100), trọng số lớp kiểu AIR [3] "
+                                 "chỉ nâng A_avg 26,1% → 34,6% [gsskpowl]."),
+    ], size=13.5, lead=VERM, gap=4)
 
     rect(s, 175, 157, 237, 163, border=NAVY, border_pt=1.3)
-    header_bar(s, 175, 157, 237, "03B", "TRỤC I · THỰC NGHIỆM: CIFAR-100, 3 SEED")
+    header_bar(s, 175, 157, 237, "", "KIỂM CHỨNG: CIFAR-100, 3 SEED")
     picture(s, ASSETS / "axis1.png", 178, 170, 231, 128)
     caption(s, 178, 300, 231, 19, "Hình 2.",
-            "Luồng CIFAR-100 cắt bớt ảnh để lớp nhiều nhất gấp ρ lần lớp ít nhất, thứ tự lớp ngẫu nhiên, 3 seed (phải: seed 42). "
-            "Ở ρ = 100, 1/3 lớp ít ảnh nhất của F-OAL còn 26,6% (ρ = 1: 87,5%) [g34o8awx]; FD1 lấy lại 69,3% [fqahbyt4], "
-            "chỉ chuẩn hoá cột 55,1% [kafjjzio]. Kiểm chéo P4 (giữ thứ tự lớp như phần tái lập): Ā 72,4% (E1: 72,8%), "
-            "lớp ít ảnh 26,1% [fim2gobp].")
+            "Cắt bớt ảnh để lớp nhiều nhất gấp ρ lần lớp ít nhất, thứ tự lớp ngẫu nhiên, 3 seed (hình phải: seed 42). "
+            "ρ = 100: A_last của 1/3 lớp ít ảnh nhất 26,6% (ρ = 1: 87,5%) [g34o8awx]; hướng 1: 69,3% [fqahbyt4]; "
+            "chỉ chuẩn hoá cột: 55,1% [kafjjzio]. Dựng luồng cách khác vẫn ra A_avg 72,4% (cách trên: 72,8%) [fim2gobp].")
 
     # ---- band 3: axis II (325..489) ----
     rect(s, 8, 325, 162, 164, border=VERM, border_pt=1.3)
-    header_bar(s, 8, 325, 162, "04A", "TRỤC II · LÝ THUYẾT: NHÃN ĐỔI", bg=VERM)
+    header_bar(s, 8, 325, 162, "04", "ĐIỂM YẾU 2: NHÃN THAY ĐỔI GIỮA LUỒNG", bg=VERM)
     picture(s, ASSETS / "eq_axis2.png", 13, 338, 152, 57)
     bullets(s, 11, 397, 156, 91, [
-        ("Phạm vi của paper", "chỉ có lớp mới đến; nhãn của ảnh đã học không bao giờ đổi."),
-        ("Câu hỏi", "nếu nhãn đổi giữa luồng, không quên còn là ưu điểm không?"),
-        ("Lý thuyết", "với λ = 1, 20 ảnh mang nhãn cũ và 20 ảnh mang nhãn mới nặng như nhau, nên W kẹt giữa hai cách gán."),
-        ("Thứ tự thử", "P5 (chỉ đổi miền ảnh) chạy trước: λ < 1 không giúp, bác bỏ. Sau đó mới đặt P8 với luật "
-                       "λ = 0,99 phải hơn F-OAL ít nhất 2 điểm; kết quả +13,7."),
-        ("Đánh đổi", "nhãn giữ nguyên thì quên là thiệt: P5 mất 3,3 điểm [zk1h1abj]. Đây là đánh đổi đã biết của RLS [2]; "
-                     "chọn λ cần biết trước luồng có đổi nhãn không."),
+        ("Giả định ngầm", "chỉ có lớp mới đến, nhãn của ảnh đã học không bao giờ đổi, nên “không quên” luôn có lợi."),
+        ("Vì sao có vấn đề", "với λ = 1, 20 ảnh mang nhãn cũ và 20 ảnh mang nhãn mới nặng như nhau → W kẹt giữa hai cách gán."),
+        ("Dự đoán (đặt trước khi chạy)", "khi nhãn đổi, λ = 0,99 hơn F-OAL ít nhất 2 điểm A_last. Thí nghiệm đổi miền ảnh "
+                                         "chạy trước: λ < 1 không giúp, nên mới đặt thí nghiệm đổi nhãn."),
+        ("Kết quả", "+13,7 điểm (56,3% → 70,0%) [huy3g0s0] → dự đoán đúng."),
+        ("Giới hạn của hướng 2", "nhãn giữ nguyên thì quên là thiệt: đổi miền ảnh mất 3,3 điểm [zk1h1abj]. Đánh đổi đã biết "
+                                 "của RLS [2]; phải biết trước luồng có đổi nhãn không."),
     ], size=13.5, lead=VERM, gap=4)
 
     rect(s, 175, 325, 237, 164, border=NAVY, border_pt=1.3)
-    header_bar(s, 175, 325, 237, "04B", "TRỤC II · THỰC NGHIỆM: DTD, 3 SEED")
+    header_bar(s, 175, 325, 237, "", "KIỂM CHỨNG: DTD, 3 SEED")
     picture(s, ASSETS / "axis2.png", 178, 338, 231, 128)
     caption(s, 178, 468, 231, 20, "Hình 3.",
-            "P8: 40 lớp DTD. Giai đoạn 1: 20 ảnh đầu mỗi lớp, nhãn gốc. Giai đoạn 2: 20 ảnh còn lại, 20 lớp đổi nhãn vòng tròn "
-            "(a → b, b → c, …); chấm mọi ảnh test theo nhãn mới: F-OAL 56,3%, λ = 0,99 70,0% (+13,7) [huy3g0s0]. "
-            "P5: sạch → mờ → nhiễu → xám → giảm phân giải, nhãn giữ, chấm trung bình 5 miền cuối luồng [zk1h1abj].")
+            "Đổi nhãn: 40 lớp DTD. Giai đoạn 1 học 20 ảnh đầu mỗi lớp với nhãn gốc; giai đoạn 2 học 20 ảnh còn lại, "
+            "20 lớp bị đổi nhãn vòng tròn (a → b, b → c, …); chấm mọi ảnh test theo nhãn mới [huy3g0s0]. "
+            "Đổi miền ảnh: sạch → mờ → nhiễu → xám → giảm phân giải, nhãn giữ nguyên, chấm trung bình 5 miền cuối luồng [zk1h1abj].")
 
     # ---- band 4: table + references (494..588) ----
     rect(s, 8, 494, 282, 94)
     p = textbox(s, 10.5, 496, 277, 8).paragraphs[0]
-    run(p, "Bảng 1. Giới hạn khác đã kiểm ", 14, NAVY, bold=True)
-    run(p, "(chi tiết và luật bác bỏ trong poster/README.md)", 13, MUTED)
+    run(p, "Bảng 1. Các giới hạn phụ đã kiểm ", 14, NAVY, bold=True)
+    run(p, "(nhẹ hơn hai điểm yếu chính; chi tiết trong poster/README.md)", 13, MUTED)
     rows = [
         ("Giới hạn", "Kết quả", "Run"),
-        ("γ, D chọn theo điểm test (P6)", "Paper không có validation. Chọn theo test cao hơn chọn theo validation (tách từ task 1) "
-         "4,5 điểm Aircraft, 2,4 DTD; GCV [5], không nhìn test, cho γ ≈ 1", "j2oi0qze, kvkijtum"),
-        ("Chi phí theo D², double descent (E3)", "Thời gian ∝ D^2,11, R 7,6 → 275 MB khi D 1000 → 6000, chỉ +0,8 điểm. "
-         "Sập 72,6% khi γ = 10⁻³ và D ≈ số ảnh (1 seed); không thấy ở γ = 1", "nbr04hu5, kyj36qk9"),
-        ("Chiếu N(0, 1) không chia số chiều (C1)", "81% đầu ra sigmoid bão hoà; chiếu đúng phương sai: +16,5 điểm DTD, +18,8 Aircraft",
-         "C1 (report DTD, Aircraft)"),
-        ("Điểm số phụ thuộc backbone (P3)", "Giữ nguyên F-OAL, đổi backbone sang DINOv2 [4]: Aircraft 64,2% → 79,8%; "
+        ("γ, D chọn theo điểm test", "Paper không tách validation. Chọn theo test cao hơn chọn theo validation 4,5 điểm "
+         "(Aircraft), 2,4 (DTD); GCV [5], không nhìn test, cho γ ≈ 1", "j2oi0qze, kvkijtum"),
+        ("Chi phí tăng theo D²", "Thời gian ∝ D^2,11; R 7,6 → 275 MB khi D 1000 → 6000, chỉ thêm 0,8 điểm", "nbr04hu5"),
+        ("Tụt khi D ≈ số ảnh (double descent)", "1.600 ảnh, γ = 10⁻³: A_last 81,5% (D = 500) → 72,6% (D = 2000) → 78,5% "
+         "(D = 4000), 1 seed. γ = 1 như paper: 82,9%, không tụt", "kyj36qk9"),
+        ("Chiếu N(0, 1) không chia theo số chiều", "81% đầu ra sigmoid bão hoà (≈ 0 hoặc 1); chiếu đúng phương sai: "
+         "+16,5 điểm DTD, +18,8 Aircraft", "u7apoirr, do82b0k3"),
+        ("Điểm số phụ thuộc backbone", "Giữ nguyên F-OAL, đổi backbone sang DINOv2 [4]: Aircraft 64,2% → 79,8%; "
          "ViT in1k yếu hơn mất 6,7–14,2 điểm", "tywxbku2"),
-        ("RLS ở float32 (P7)", "γ = 1 như paper: không lệch. Chỉ vỡ khi γ ≤ 0,01 (CIFAR γ = 0,001: 8,1% so với 90,5% ở float64 như code gốc)",
+        ("RLS ở float32", "γ = 1 như paper: không lệch. Chỉ vỡ khi γ ≤ 0,01 (CIFAR γ = 0,001: 8,1% so với 90,5% ở float64)",
          "gmd10cim, quyy8ena"),
     ]
     tbl = s.shapes.add_table(len(rows), 3, Mm(10.5), Mm(505), Mm(277), Mm(80)).table
@@ -278,7 +294,7 @@ def build() -> Path:
             elif c_i == 2:
                 run(p, val, 11, RUN_ID)
             else:
-                run(p, val, 12.5, VERM if c_i == 0 else TEXT, bold=c_i == 0)
+                run(p, val, 12, VERM if c_i == 0 else TEXT, bold=c_i == 0)
 
     rect(s, 295, 494, 117, 94)
     tf = textbox(s, 297, 496, 113, 90, margin=1.0)
@@ -319,10 +335,10 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     out = build()
     prs = Presentation(str(out))
-    print(f"{out.relative_to(REPO_ROOT).as_posix()}: {len(prs.slides)} slide, "
+    print(f"{out.as_posix()}: {len(prs.slides)} slide, "
           f"{prs.slide_width / 36000:.1f} x {prs.slide_height / 36000:.1f} mm, {out.stat().st_size / 2**20:.2f} MB")
     if export_preview(out, OUT_PNG):
-        print("preview:", OUT_PNG.relative_to(REPO_ROOT).as_posix())
+        print("preview:", OUT_PNG.as_posix())
 
 
 if __name__ == "__main__":

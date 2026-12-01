@@ -31,16 +31,16 @@ E1_JSON = REPO_ROOT / "results" / "lab2_empirical" / "e1_longtail" / "cifar100" 
 P5_JSON = REPO_ROOT / "results" / "poster" / "p5_domain_drift" / "summary.json"
 P8_JSON = REPO_ROOT / "results" / "poster" / "p8_label_swap" / "summary.json"
 
-NAVY = "#0F2942"
+NAVY = "#2E3F57"
 SLATE = "#334155"
 MUTED = "#64748B"
-VERMILION = "#C2410C"
-SAPPHIRE = "#0284C7"
-TEAL = "#0F766E"
+VERMILION = "#C0603D"
+SAPPHIRE = "#4C6FC4"
+TEAL = "#2E8C6B"
 AMBER = "#D97706"
 ICE_BG = "#F8FAFC"
-WARM_BG = "#FFF7ED"
-TEAL_BG = "#F0FDFA"
+WARM_BG = "#FBF4EE"
+TEAL_BG = "#EFF6F2"
 BORDER = "#CBD5E1"
 
 MM = 1 / 25.4  # inches per millimetre
@@ -155,8 +155,8 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
     agg, runs = data["aggregated"], data["runs"]
     fig, axes = plt.subplots(1, 2, figsize=(w_mm * MM, h_mm * MM))
     specs = [("vanilla_foal", "F-OAL (paper)", VERMILION, "o", "-"),
-             ("norm_calibrated", "FD1, chỉ chuẩn hoá cột", SAPPHIRE, "s", "--"),
-             ("balanced_woodbury", "FD1 đủ (trọng số + chuẩn hoá)", TEAL, "^", "-")]
+             ("norm_calibrated", "Hướng 1, chỉ chuẩn hoá cột", SAPPHIRE, "s", "--"),
+             ("balanced_woodbury", "Hướng 1 đủ (trọng số + chuẩn hoá)", TEAL, "^", "-")]
 
     ax = axes[0]
     for m_id, label, col, mk, ls in specs:
@@ -166,7 +166,7 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
                     lw=2.4, markersize=7, capsize=3)
     ax.set_xscale("log")
     ax.set_xlabel(r"Độ lệch $\rho = N_{\max}/N_{\min}$")
-    ax.set_ylabel("Đúng trên 1/3 lớp ít ảnh nhất (%)")
+    ax.set_ylabel(r"$A_{\mathrm{last}}$ trên 1/3 lớp ít ảnh nhất (%)")
     ax.set_title("1/3 lớp ít ảnh nhất: 87,5% → 26,6%")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="lower left", frameon=True)
@@ -182,9 +182,9 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
     en = np.asarray(fix["effective_column_norms"])[order]
     ax.plot(ranks, bn / bn.mean(), color=MUTED, ls=":", lw=2.0, label=r"F-OAL, cân bằng (như Fig. 3)")
     ax.plot(ranks, vn / vn.mean(), color=VERMILION, lw=2.2, label=r"F-OAL, $\rho = 100$")
-    ax.plot(ranks, en / en.mean(), color=TEAL, lw=2.2, label=r"FD1, $\rho = 100$")
+    ax.plot(ranks, en / en.mean(), color=TEAL, lw=2.2, label=r"Hướng 1, $\rho = 100$")
     ax.set_xlabel("Lớp, xếp từ nhiều → ít ảnh")
-    ax.set_ylabel(r"$\|w_c\|$ / trung bình")
+    ax.set_ylabel(r"$\|w_c\|$ chia trung bình các lớp")
     ax.set_title(r"$\|w_c\|$ chỉ đều nhau khi cân bằng")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="upper right", frameon=True)
@@ -204,17 +204,17 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     x = np.arange(len(lams))
     y8 = [p8[key(l)]["stage2_all"] for l in lams]
     y5 = [p5[key(l)]["final_all_domains"] for l in lams]
-    ax.plot(x, y8, color=VERMILION, marker="o", lw=2.4, markersize=8, label="P8: nhãn đổi giữa luồng")
-    ax.plot(x, y5, color=SAPPHIRE, marker="s", lw=2.4, markersize=8, ls="--", label="P5: nhãn giữ, chỉ đổi miền ảnh")
+    ax.plot(x, y8, color=VERMILION, marker="o", lw=2.4, markersize=8, label="Đổi nhãn giữa luồng")
+    ax.plot(x, y5, color=SAPPHIRE, marker="s", lw=2.4, markersize=8, ls="--", label="Đổi miền ảnh, nhãn giữ nguyên")
     for xi, v in [(0, y8[0]), (3, y8[3]), (0, y5[0]), (3, y5[3])]:
         ax.annotate(f"{v + 1e-6:.1f}".replace(".", ","), (xi, v), textcoords="offset points", xytext=(0, 9),
                     ha="center", fontsize=11.5, fontweight="bold", color=SLATE)
     ax.set_xticks(x)
     ax.set_xticklabels(["1\n(F-OAL)", "0,999", "0,995", "0,99", "0,98"])
     ax.set_xlabel("Hệ số quên λ mỗi batch")
-    ax.set_ylabel("Độ chính xác cuối (%)")
+    ax.set_ylabel(r"$A_{\mathrm{last}}$ cuối luồng (%)")
     ax.set_ylim(50, 80)
-    ax.set_title("λ < 1 giúp P8, thiệt P5")
+    ax.set_title("λ < 1 giúp khi đổi nhãn, thiệt khi đổi miền")
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(loc="lower left", frameon=True)
 
@@ -231,7 +231,7 @@ def axis2_figure(w_mm: float, h_mm: float) -> Path:
     ax.set_xticks(xg)
     ax.set_xticklabels(groups)
     ax.set_ylim(0, 100)
-    ax.set_ylabel("% ảnh test, P8 cuối giai đoạn 2")
+    ax.set_ylabel("% ảnh test (đổi nhãn, cuối luồng)")
     ax.set_title("F-OAL còn đoán nhãn cũ 36%")
     ax.grid(True, axis="y", alpha=0.25, ls="--")
     ax.legend(loc="upper right", frameon=True)
@@ -252,10 +252,10 @@ def main() -> None:
             ("note", "Trái: luôn đúng.  Phải: mô hình đơn giản (tâm lớp trực giao, nhiễu đều)"),
         ]),
         ("remedy", [
-            ("head", "FD1: tăng trọng số ảnh lớp ít, chuẩn hoá cột khi dự đoán"),
+            ("head", "Hướng phát triển 1: tăng trọng số ảnh lớp ít, chuẩn hoá cột"),
             ("formula", r"$\omega_i = (N_{\mathrm{ref}}/\hat N_{y_i})^{\beta},\qquad "
                         r"\tilde s_c(x) = \phi(x)\,\hat w_c / \|\hat w_c\|^{\tau}$"),
-            ("note", r"$\hat N_c$: số ảnh lớp c đã gặp.  β = 0,65, τ = 0,55 đặt tay"),
+            ("note", r"$\hat N_c$: số ảnh lớp c đã gặp.  β = 0,65, τ = 0,55 đặt tay (chưa tối ưu)"),
         ]),
     ])
     plate(152, "eq_axis2.png", [
@@ -266,9 +266,9 @@ def main() -> None:
             ("note", "λ = 1: batch cũ nặng bằng batch mới, kể cả khi nhãn đã đổi"),
         ]),
         ("remedy", [
-            ("head", "FD2: λ < 1, batch cũ nhẹ dần; vẫn 1 lượt, không lưu ảnh"),
+            ("head", "Hướng phát triển 2: λ < 1, batch cũ nhẹ dần; vẫn 1 lượt"),
             ("formula", r"$\lambda = 0{,}99:\ \ $batch cách 80 bước còn nặng $0{,}99^{80} \approx 0{,}45$"),
-            ("note", "80 batch = cả giai đoạn 2 của P8 (800 ảnh, batch 10)"),
+            ("note", "80 batch = cả giai đoạn 2 của thí nghiệm đổi nhãn (800 ảnh, batch 10)"),
         ]),
     ])
     axis1_figure(231, 128)
