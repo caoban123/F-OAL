@@ -24,7 +24,7 @@ from src.foal.rls import OnlineRidgeRLS
 
 DEFAULT_BACKBONE_TAG = 'augreg2_in21k_ft_in1k'
 #: A0 preprocessing of each dataset in the reproduction (configs/*a0*).
-A0_INTERPOLATION = {'cifar100': 'bilinear', 'dtd': 'bilinear', 'aircraft': 'lanczos'}
+A0_INTERPOLATION = {'cifar100': 'bilinear', 'dtd': 'bilinear', 'aircraft': 'lanczos', 'imagenet_r': 'bilinear'}
 
 
 @dataclass
@@ -88,13 +88,17 @@ def build_stream(dataset: str, seed: int, train_labels, test_labels) -> Stream:
     """Rebuild the stream of ``scripts/train.py`` for one seed (class order seed = seed).
 
     CIFAR-100 and FGVC-Aircraft: 100 classes in 10 tasks of 10. DTD: 40 of 47 classes in
-    10 tasks of 4, 40 training images per class drawn with the same seed.
+    10 tasks of 4, 40 training images per class drawn with the same seed. ImageNet-R (P9):
+    200 classes in 10 tasks of 20.
     """
     train = np.asarray(train_labels)
     test = np.asarray(test_labels)
     if dataset == 'dtd':
         order = make_dtd_class_order(num_classes_to_use=40, total_classes=47, seed=seed)
         specs = make_dtd_task_specs(train, test, order, 4, samples_per_class=40, seed=seed)
+    elif dataset == 'imagenet_r':
+        order = make_class_order(200, seed)
+        specs = make_task_specs(train, test, order, 20)
     else:
         order = make_class_order(100, seed)
         specs = make_task_specs(train, test, order, 10)

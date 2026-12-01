@@ -36,6 +36,7 @@ if str(ROOT) not in sys.path:
 from src.foal.datasets import cifar100_transforms, load_cifar100  # noqa: E402
 from src.foal.dtd_datasets import load_dtd  # noqa: E402
 from src.foal.dataset_adapters.fgvc_aircraft import load_fgvc_aircraft  # noqa: E402
+from src.foal.poster.imagenet_r import load_imagenet_r  # noqa: E402
 
 
 class AllImages(Dataset):
@@ -83,8 +84,10 @@ class Corrupted:
         raise ValueError(f'Unknown corruption {self.kind}')
 
 
-def load_sources(dataset: str):
-    """Return (train_source, test_source) for ``cifar100``, ``aircraft`` or ``dtd``."""
+def load_sources(dataset: str, limit: int | None = None):
+    """Return (train_source, test_source) for ``cifar100``, ``aircraft``, ``dtd`` or ``imagenet_r``."""
+    if dataset == 'imagenet_r':
+        return load_imagenet_r(limit)
     if dataset == 'cifar100':
         return load_cifar100()
     if dataset == 'aircraft':
@@ -156,7 +159,7 @@ def sha(t: torch.Tensor) -> str:
 def main() -> None:
     """Parse CLI arguments, extract both splits and save one ``.pt`` file per split."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--dataset', required=True, choices=['cifar100', 'aircraft', 'dtd'])
+    parser.add_argument('--dataset', required=True, choices=['cifar100', 'aircraft', 'dtd', 'imagenet_r'])
     parser.add_argument('--interpolation', default='bilinear', choices=['bilinear', 'bicubic', 'lanczos'])
     parser.add_argument('--backbone', default='vit_base_patch16_224.augreg2_in21k_ft_in1k')
     parser.add_argument('--normalize', action='store_true', help='Normalize with mean=std=0.5 (default: raw)')
@@ -169,6 +172,10 @@ def main() -> None:
     parser.add_argument('--out', default='features')
     parser.add_argument('--corruption', default='none', choices=['none', 'blur', 'noise', 'gray', 'lowres'],
                         help='Image corruption for the domain-incremental stream (P5); raw images only')
+    parser.add_argument('--checkpoint', default=None,
+                        help='Backbone state_dict to load before extraction (P9 adapted ViT)')
+    parser.add_argument('--tag-suffix', default='', help='Appended to the backbone tag of the file name')
+    parser.add_argument('--limit', type=int, default=None, help='Smoke tests: first N images of each split')
     args = parser.parse_args()
 
     import timm
@@ -177,6 +184,11 @@ def main() -> None:
     torch.manual_seed(0)
     network = timm.create_model(args.backbone, pretrained=True, num_classes=0,
                                 **json.loads(args.model_kwargs)).to(device).eval()
+    if args.checkpoint:
+        state = torch.load(args.checkpoint, map_location='cpu')
+        missing, unexpected = network.load_state_dict({k: v.float() for k, v in state.items()}, strict=False)
+        if missing or unexpected:
+            raise RuntimeError(f'checkpoint mismatch: missing {missing[:5]}, unexpected {unexpected[:5]}')
     for p in network.parameters():
         p.requires_grad_(False)
     if args.timm_norm:
@@ -192,15 +204,19 @@ def main() -> None:
         if args.normalize:
             raise ValueError('--corruption expects raw [0, 1] images')
         transform = Corrupted(transform, args.corruption)
-    train_source, test_source = load_sources(args.dataset)
+    train_source, test_source = load_sources(args.dataset, args.limit)
+    if args.limit and args.dataset != 'imagenet_r':
+        train_source, test_source = (src.select(range(min(args.limit, len(src)))) for src in (train_source, test_source))
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     bb_tag = args.backbone.split('.')[-1] if '.' in args.backbone else args.backbone
     if args.corruption != 'none':
         bb_tag = f'{bb_tag}_{args.corruption}'
+    if args.tag_suffix:
+        bb_tag = f'{bb_tag}_{args.tag_suffix}'
     prep = {'image_size': 224, 'interpolation': args.interpolation, 'normalize': args.normalize,
-            'corruption': args.corruption,
+            'corruption': args.corruption, 'checkpoint': args.checkpoint,
             'mean': list(mean) if args.normalize else None, 'std': list(std) if args.normalize else None}
     for split, source in (('train', train_source), ('test', test_source)):
         t0 = time.monotonic()

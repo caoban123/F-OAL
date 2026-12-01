@@ -1,4 +1,4 @@
-"""Log one compact W&B run per poster experiment and dataset (P0-P8), offline.
+"""Log one compact W&B run per poster experiment and dataset (P0-P9), offline.
 
 The experiment scripts log one run per seed and setting (444 runs). For the poster, every
 number should point to one run, so this script reads the result files under
@@ -38,6 +38,7 @@ SECTION = {
     'P6_gamma_dim_selection': 'other limit L1',
     'P7_float32_precision': 'other limit L2',
     'P8_label_swap': 'other limit L3',
+    'P9_frozen_ceiling': 'weakness 2 (frozen backbone, near vs far) + direction 2 (first-task adaptation)',
 }
 BACKBONE = {'augreg2_in21k_ft_in1k': 'augreg2 (paper)', 'augreg_in1k': 'augreg_in1k', 'lvd142m': 'DINOv2'}
 
@@ -202,13 +203,28 @@ def p8(root: Path) -> None:
         read(d / 'runs.csv'), [d / 'runs.csv', d / 'summary.json'])
 
 
+def p9(root: Path) -> None:
+    d = root / 'p9_frozen_ceiling'
+    if not (d / 'summary.json').exists():
+        print('P9: no summary.json yet, skipped')
+        return
+    summ = json.loads((d / 'summary.json').read_text(encoding='utf-8'))
+    rows = read(d / 'runs.csv')
+    verdict = {f'{k}/{m}': v for k in ('gate', 'weakness2', 'direction2') for m, v in summ.get(k, {}).items()}
+    files = [d / 'PLAN.md', d / 'runs.csv', d / 'summary.json'] + sorted(d.glob('finetune_*.json'))
+    for ds, per in summ['per_dataset'].items():
+        log('P9_frozen_ceiling', f'P9_frozen_ceiling_{ds}', {'dataset': ds, 'head': 'foal', 'D': 1000, 'gamma': 1.0},
+            {**{f'{k}_mean': v for k, v in per.items()}, **verdict},
+            [r for r in rows if r['dataset'] == ds], files)
+
+
 def main() -> None:
     """Write every summary run."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--results', default='results/poster')
     args = parser.parse_args()
     root = Path(args.results)
-    for fn in (p0, p1, p2, p3, p4, p5, p6, p7, p8):
+    for fn in (p0, p1, p2, p3, p4, p5, p6, p7, p8, p9):
         fn(root)
 
 
