@@ -1,0 +1,2 @@
+0	0s	nvidia-smi --query-gpu=name,memory.total --format=csv
+0	2591s	python scripts/poster/p9_finetune.py --dataset cifar100 --scope all --out out/p9

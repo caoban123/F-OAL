@@ -1,0 +1,9 @@
+0	0s	nvidia-smi --query-gpu=name,memory.total --format=csv
+0	386s	python scripts/poster/extract_features.py --dataset imagenet_r --out out/features
+0	958s	python scripts/poster/p9_finetune.py --dataset imagenet_r --scope all --out out/p9
+0	93s	python scripts/poster/p9_finetune.py --dataset imagenet_r --scope task1 --seed 42 --out out/p9
+0	318s	python scripts/poster/extract_features.py --dataset imagenet_r --checkpoint out/p9/adapt_imagenet_r_seed42_backbone.pt --tag-suffix adapt_seed42 --out out/features
+0	109s	python scripts/poster/p9_finetune.py --dataset imagenet_r --scope task1 --seed 123 --out out/p9
+0	317s	python scripts/poster/extract_features.py --dataset imagenet_r --checkpoint out/p9/adapt_imagenet_r_seed123_backbone.pt --tag-suffix adapt_seed123 --out out/features
+0	113s	python scripts/poster/p9_finetune.py --dataset imagenet_r --scope task1 --seed 2026 --out out/p9
+0	317s	python scripts/poster/extract_features.py --dataset imagenet_r --checkpoint out/p9/adapt_imagenet_r_seed2026_backbone.pt --tag-suffix adapt_seed2026 --out out/features

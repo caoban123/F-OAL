@@ -1,0 +1,50 @@
+{
+  "name": "adapt_cifar100_seed2026",
+  "dataset": "cifar100",
+  "scope": "task1",
+  "seed": 2026,
+  "num_train_images": 5000,
+  "num_classes": 10,
+  "recipe": {
+    "optimizer": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "batch_size": 64,
+    "epochs": 5,
+    "warmup_fraction": 0.05,
+    "schedule": "cosine",
+    "label_smoothing": 0.1,
+    "amp": "fp16",
+    "train_aug": "RandomResizedCrop(224, scale=(0.6, 1)) + HorizontalFlip",
+    "input": "raw [0, 1]"
+  },
+  "backbone": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "device": "cuda",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0611125234603882,
+      "minutes": 0.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5629942483901977,
+      "minutes": 1.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5279725541114807,
+      "minutes": 2.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5136582569122314,
+      "minutes": 2.6
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5098815603256226,
+      "minutes": 3.2
+    }
+  ]
+}

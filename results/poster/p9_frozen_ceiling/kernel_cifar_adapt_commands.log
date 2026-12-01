@@ -1,0 +1,8 @@
+0	0s	nvidia-smi --query-gpu=name,memory.total --format=csv
+0	668s	python scripts/poster/extract_features.py --dataset cifar100 --out out/features
+0	206s	python scripts/poster/p9_finetune.py --dataset cifar100 --scope task1 --seed 42 --out out/p9
+0	617s	python scripts/poster/extract_features.py --dataset cifar100 --checkpoint out/p9/adapt_cifar100_seed42_backbone.pt --tag-suffix adapt_seed42 --out out/features
+0	206s	python scripts/poster/p9_finetune.py --dataset cifar100 --scope task1 --seed 123 --out out/p9
+0	618s	python scripts/poster/extract_features.py --dataset cifar100 --checkpoint out/p9/adapt_cifar100_seed123_backbone.pt --tag-suffix adapt_seed123 --out out/features
+0	205s	python scripts/poster/p9_finetune.py --dataset cifar100 --scope task1 --seed 2026 --out out/p9
+0	618s	python scripts/poster/extract_features.py --dataset cifar100 --checkpoint out/p9/adapt_cifar100_seed2026_backbone.pt --tag-suffix adapt_seed2026 --out out/features

@@ -1,0 +1,37 @@
+{
+  "per_dataset": {
+    "cifar100": {
+      "C_ceiling_a_last": 93.0,
+      "A_frozen_a_last": 85.71,
+      "A_frozen_a_avg": 90.5907,
+      "B_adapt_task1_a_last": 86.68666666666667,
+      "B_adapt_task1_a_avg": 91.53653333333334,
+      "gap_ceiling_minus_A": 7.29,
+      "gain_B_minus_A": 0.9766666666666666
+    },
+    "imagenet_r": {
+      "C_ceiling_a_last": 85.80926666666667,
+      "A_frozen_a_last": 70.0562,
+      "A_frozen_a_avg": 76.8258,
+      "B_adapt_task1_a_last": 74.43946666666668,
+      "B_adapt_task1_a_avg": 81.52606666666667,
+      "gap_ceiling_minus_A": 15.753066666666667,
+      "gain_B_minus_A": 4.383266666666667
+    }
+  },
+  "gate": {
+    "cifar100_A_last": 85.71,
+    "target": 85.71,
+    "passed": true
+  },
+  "weakness2": {
+    "gap_imagenet_r": 15.753066666666667,
+    "gap_cifar100": 7.29,
+    "difference": 8.463066666666666,
+    "stands": true
+  },
+  "direction2": {
+    "gain_imagenet_r": 4.383266666666667,
+    "helps": true
+  }
+}

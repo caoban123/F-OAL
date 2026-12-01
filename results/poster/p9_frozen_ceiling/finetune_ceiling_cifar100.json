@@ -1,0 +1,51 @@
+{
+  "name": "ceiling_cifar100",
+  "dataset": "cifar100",
+  "scope": "all",
+  "seed": 0,
+  "num_train_images": 50000,
+  "num_classes": 100,
+  "recipe": {
+    "optimizer": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "batch_size": 64,
+    "epochs": 5,
+    "warmup_fraction": 0.05,
+    "schedule": "cosine",
+    "label_smoothing": 0.1,
+    "amp": "fp16",
+    "train_aug": "RandomResizedCrop(224, scale=(0.6, 1)) + HorizontalFlip",
+    "input": "raw [0, 1]"
+  },
+  "backbone": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "device": "cuda",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7768165180778503,
+      "minutes": 8.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.044514213142395,
+      "minutes": 16.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9296332290267945,
+      "minutes": 25.2
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8666932201385498,
+      "minutes": 33.7
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.8381569508361817,
+      "minutes": 42.1
+    }
+  ],
+  "test_accuracy_pct": 93.00000071525574
+}

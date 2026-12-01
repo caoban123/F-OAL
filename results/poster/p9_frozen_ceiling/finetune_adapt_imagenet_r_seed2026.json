@@ -1,0 +1,50 @@
+{
+  "name": "adapt_imagenet_r_seed2026",
+  "dataset": "imagenet_r",
+  "scope": "task1",
+  "seed": 2026,
+  "num_train_images": 2544,
+  "num_classes": 20,
+  "recipe": {
+    "optimizer": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "batch_size": 64,
+    "epochs": 5,
+    "warmup_fraction": 0.05,
+    "schedule": "cosine",
+    "label_smoothing": 0.1,
+    "amp": "fp16",
+    "train_aug": "RandomResizedCrop(224, scale=(0.6, 1)) + HorizontalFlip",
+    "input": "raw [0, 1]"
+  },
+  "backbone": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "device": "cuda",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 2.029022917807477,
+      "minutes": 0.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8239181157927843,
+      "minutes": 0.7
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6789244001016677,
+      "minutes": 1.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6479954951964084,
+      "minutes": 1.4
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6382439185238484,
+      "minutes": 1.7
+    }
+  ]
+}

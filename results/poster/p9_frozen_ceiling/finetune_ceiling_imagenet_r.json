@@ -1,0 +1,51 @@
+{
+  "name": "ceiling_imagenet_r",
+  "dataset": "imagenet_r",
+  "scope": "all",
+  "seed": 0,
+  "num_train_images": 24002,
+  "num_classes": 200,
+  "recipe": {
+    "optimizer": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "batch_size": 64,
+    "epochs": 5,
+    "warmup_fraction": 0.05,
+    "schedule": "cosine",
+    "label_smoothing": 0.1,
+    "amp": "fp16",
+    "train_aug": "RandomResizedCrop(224, scale=(0.6, 1)) + HorizontalFlip",
+    "input": "raw [0, 1]"
+  },
+  "backbone": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "device": "cuda",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 3.0195532022699814,
+      "minutes": 3.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4367984970374243,
+      "minutes": 6.2
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1683342872326716,
+      "minutes": 9.3
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0516909367491252,
+      "minutes": 12.4
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.0128579393604102,
+      "minutes": 15.5
+    }
+  ],
+  "test_accuracy_pct": 85.89529991149902
+}
