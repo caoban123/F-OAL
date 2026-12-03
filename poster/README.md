@@ -1,6 +1,33 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
-## Poster v4 (2026-12-02, bản nộp dự kiến)
+## Poster v5 (2026-12-03, bản nộp dự kiến)
+
+[`F-OAL_Poster_A2_v5.pptx`](F-OAL_Poster_A2_v5.pptx) (ảnh: [`F-OAL_Poster_A2_v5_preview.png`](F-OAL_Poster_A2_v5_preview.png)).
+Sửa theo góp ý trên v4: ít chữ hơn (1.249 → khoảng 1.115 từ), tên mục 01, 02 ngắn lại, Hình 1 ghi tên hình gốc,
+"Fig. 3" ghi rõ là hình của paper, điểm mạnh 1 thêm DTD, điểm mạnh 2 thêm DER++ (P10), điểm mạnh 3 so tốc độ
+và bộ nhớ với phương pháp khác (F-OAL không nhanh hơn trên đặc trưng trích sẵn), hướng 1 viết bằng 2 bước chữ.
+
+```bash
+POSTER_THEME=classic python scripts/build_poster_assets_v2.py
+POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
+```
+
+Số mới trong v5:
+
+| Số trên poster | Run W&B | Nguồn |
+|---|---|---|
+| S1: DTD lệch 9,6·10⁻¹², dự đoán trùng 100% | `2ws7bvma` (P1_rls_equals_ridge_dtd) | `results/poster/p1_rls_equals_ridge_dtd/results.json` |
+| S2: quên F-OAL 5,7%, ER 16,9%, DER++ 20,6% (CIFAR-100, 3 seed) | `rkp8i5x3` (P10_replay_forgetting_cifar100) | `results/poster/p10_replay_forgetting/summary.json` |
+| S3: cả luồng F-OAL 34 s, ER 5 s, cùng máy; bộ đệm ER 5.000 × 768 float32 = 14,6 MB | `rkp8i5x3` | như trên, `seconds_mean` |
+| S3: NCM, SLDA kém 8,6 và 0,8 điểm A_last | `s3cbnbat` (P2_head_swap_cifar100) | `results/poster/p2_head_swap/summary.json` |
+
+P10 (kế hoạch: `results/poster/p10_replay_forgetting/PLAN.md`, đặt trước khi chạy): ER trong harness quên 16,9%,
+khớp ER của bản tái lập (16,7%, `xlcme1c3`) trong ±5 điểm. Cả 3 seed ER và DER++ đều quên hơn F-OAL → điểm mạnh 2
+giữ nguyên. Trên DTD (40 ảnh/lớp) hai cách ôn lại học kém hẳn trong một lượt: quên 52,4% (ER) và 67,1% (DER++),
+F-OAL 8,2% (`1zjq4hlj`); không đưa lên poster vì một lượt với ít ảnh bất lợi cho SGD. Run từng seed (18 run)
+nằm offline ở `F-OAL-poster-wandb/p10/`, chưa sync.
+
+## Poster v4 (2026-12-02)
 
 [`F-OAL_Poster_A2_v4.pptx`](F-OAL_Poster_A2_v4.pptx) (ảnh: [`F-OAL_Poster_A2_v4_preview.png`](F-OAL_Poster_A2_v4_preview.png)).
 Nội dung như v3, thêm: Bảng 1 viết lại cho dễ hiểu (dòng chú thích γ, D; mỗi giới hạn nói bằng chữ thường,

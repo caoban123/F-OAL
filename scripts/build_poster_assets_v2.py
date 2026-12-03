@@ -126,7 +126,7 @@ def pipeline_schematic(w_mm: float, h_mm: float) -> Path:
     return save(fig, "pipeline.png")
 
 
-PLATE_ROW_MM = {"head": 7.0, "formula": 9.5, "tall": 14.0, "note": 6.0}
+PLATE_ROW_MM = {"head": 7.0, "formula": 9.5, "tall": 14.0, "note": 6.0, "step": 8.0}
 
 
 def plate_height(boxes) -> float:
@@ -158,6 +158,8 @@ def plate(w_mm: float, name: str, boxes) -> tuple[Path, float]:
                 ax.text(3.0, y - step / 2, text, fontsize=12.5, fontweight="bold", color=ec, va="center")
             elif kind in ("formula", "tall"):
                 ax.text(w_mm / 2, y - step / 2, text, fontsize=14, ha="center", va="center", color=NAVY)
+            elif kind == "step":  # one plain-language line with a small formula, left-aligned
+                ax.text(3.0, y - step / 2, text, fontsize=12.5, color=NAVY, va="center")
             else:
                 ax.text(3.0, y - step / 2, text, fontsize=11.5, color=SLATE, va="center")
             y -= step
@@ -196,7 +198,7 @@ def axis1_figure(w_mm: float, h_mm: float) -> Path:
     bn = np.asarray(bal["raw_column_norms"])
     vn = np.asarray(lt["raw_column_norms"])[order]
     en = np.asarray(fix["effective_column_norms"])[order]
-    ax.plot(ranks, bn / bn.mean(), color=MUTED, ls=":", lw=2.0, label=r"F-OAL, cân bằng (như Fig. 3)")
+    ax.plot(ranks, bn / bn.mean(), color=MUTED, ls=":", lw=2.0, label=r"F-OAL, cân bằng ($\rho = 1$)")
     ax.plot(ranks, vn / vn.mean(), color=VERMILION, lw=2.2, label=r"F-OAL, $\rho = 100$")
     ax.plot(ranks, en / en.mean(), color=TEAL, lw=2.2, label=r"Hướng 1, $\rho = 100$")
     ax.set_xlabel("Lớp, xếp từ nhiều → ít ảnh")
@@ -328,16 +330,17 @@ def main() -> None:
     pipeline_schematic(203, 76)
     plate(152, "eq_axis1.png", [
         ("critique", [
-            ("head", "Ridge cộng đều mọi ảnh: vế phải của lớp c tỉ lệ với số ảnh $N_c$"),
+            ("head", "Ridge cộng đều mọi ảnh, nên cột $\\hat w_c$ lớn theo số ảnh $N_c$ của lớp"),
             ("formula", r"$(\Phi^\top\Phi + \gamma I)\,\hat w_c = N_c\,\hat\mu_c,\qquad "
                         r"\|\hat w_c\| \approx \frac{N_c\,\alpha}{N_c\,\alpha^2 + V\sigma^2 + \gamma}$"),
             ("note", "Trái: luôn đúng.  Phải: mô hình đơn giản (tâm lớp trực giao, nhiễu đều)"),
         ]),
         ("remedy", [
-            ("head", "Hướng phát triển 1: tăng trọng số ảnh lớp ít, chuẩn hoá cột"),
-            ("formula", r"$\omega_i = (N_{\mathrm{ref}}/\hat N_{y_i})^{\beta},\qquad "
-                        r"\tilde s_c(x) = \phi(x)\,\hat w_c / \|\hat w_c\|^{\tau}$"),
-            ("note", r"$\hat N_c$: số ảnh lớp c đã gặp.  β = 0,65, τ = 0,55 đặt tay (chưa tối ưu)"),
+            ("head", "Hướng phát triển 1: vẫn giải ridge như cũ, chỉ cân lại cho các lớp"),
+            ("step", r"① Lúc học: ảnh lớp c nhân trọng số $(N_{\mathrm{ref}}/\hat N_c)^{0{,}65}$"
+                     r" → lớp ít ảnh nặng hơn"),
+            ("step", r"② Lúc đoán: điểm lớp c chia cho $\|\hat w_c\|^{0{,}55}$ → cột to hết lấn át"),
+            ("note", r"$\hat N_c$: số ảnh lớp c đã gặp, $N_{\mathrm{ref}} = N_{\max}/2$; hai số mũ đặt tay, chưa tối ưu"),
         ]),
     ])
     plate(152, "eq_axis2.png", [

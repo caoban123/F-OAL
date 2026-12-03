@@ -181,10 +181,9 @@ def build() -> Path:
            "dữ liệu cân bằng và ảnh gần ảnh pretrain", 27, WHITE, bold=True, head=True)
     p = tf.add_paragraph()
     p.space_after = Pt(2)
-    run(p, "Phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1]) · ViT-B/16 như paper · "
-           "CIFAR-100, ImageNet-R, DTD, FGVC-Aircraft", 14, LIGHT, italic=True)
+    run(p, "Phản biện và kiểm chứng F-OAL (Zhuang et al., NeurIPS 2024 [1])", 14, LIGHT, italic=True)
     p = tf.add_paragraph()
-    run(p, "Nguyễn Cao Bản · Nguyễn Thái Thành · Phan Thế Phong (24122014 · 24122029 · 24122050)  |  github.com/caoban123/F-OAL", 12.5, GOLD, bold=True)
+    run(p, "Nguyễn Cao Bản · Võ Thái Thành · Phan Thế Phong  |  github.com/caoban123/F-OAL", 12.5, GOLD, bold=True)
     for i, (qr, label) in enumerate([("qr_github.png", "GitHub"), ("qr_wandb.png", "W&B runs")]):
         qx = 337 + i * 38
         rect(s, qx, 5, 34.5, 41, fill=WHITE, border=TEAL_BRIGHT, border_pt=1.2)
@@ -195,13 +194,15 @@ def build() -> Path:
 
     # ---- band 1: pipeline + strengths (55..152) ----
     rect(s, 8, 55, 208, 97)
-    header_bar(s, 8, 55, 208, "01", "F-OAL LÀM GÌ, VÀ CHỖ NÀO CÓ VẤN ĐỀ")
+    header_bar(s, 8, 55, 208, "01", "KIẾN TRÚC F-OAL VÀ ĐIỂM YẾU CÓ THỂ GẶP")
     picture(s, ASSETS / "foal_fig1_paper.png", 10, 67.5, 158, 73.5)
     tf = textbox(s, 169, 69, 45.5, 72, margin=0.5)
     for i, (head, body) in enumerate([
         ("Hai điểm yếu nằm ở hai khối của hình:", ""),
-        ("① ", "RLS cộng mọi ảnh nặng như nhau → W nghiêng về lớp nhiều ảnh (điểm yếu 1)."),
-        ("② ", "ViT đóng băng → điểm bị chặn bởi đặc trưng, nặng hơn khi ảnh xa ảnh pretrain (điểm yếu 2)."),
+        ("① Khối RLS: ", "ảnh nào cũng góp như nhau vào W, nên lớp nhiều ảnh có cột W to hơn và "
+                        "lấn lớp ít ảnh (điểm yếu 1)."),
+        ("② Khối ViT: ", "đóng băng, không học thêm. Ảnh càng khác ảnh pretrain, đặc trưng càng kém, "
+                        "W không bù được (điểm yếu 2)."),
     ]):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.space_after = Pt(5)
@@ -210,37 +211,35 @@ def build() -> Path:
         if body:
             run(p, body, 12.5, TEXT)
     caption(s, 10.5, 141.5, 203, 10, "Hình 1.",
-            "Figure 1 của [1]. Ký hiệu: γ hệ số ridge (paper: 1), D số chiều sau chiếu (1000), N_c số ảnh lớp c, "
-            "A_avg / A_last độ chính xác trung bình qua các task / sau task cuối, như [1].", size=11.5)
+            "Quy trình học của F-OAL (Figure 1 trong [1]).", size=11.5)
 
     rect(s, 221, 55, 191, 97)
-    header_bar(s, 221, 55, 191, "02", "BA ĐIỂM MẠNH, ĐÃ KIỂM LẠI", bg=TEAL)
+    header_bar(s, 221, 55, 191, "02", "BA ĐIỂM MẠNH", bg=TEAL)
     bullets(s, 224, 68, 185, 83, [
-        ("Điểm mạnh 1 · Học từng batch = học một lần",
-         "Cuối luồng CIFAR-100, W của RLS lệch 7,4·10⁻¹⁰ (tương đối) so với ridge học một lần trên toàn bộ dữ liệu, "
-         "dự đoán trùng 100%; Aircraft lệch 3,2·10⁻¹¹ [nsindbbk]."),
+        ("Điểm mạnh 1 · Học từng batch cho ra đúng nghiệm học một lần",
+         "W học từng batch trùng với ridge giải một lần trên cả tập (nghiệm đóng), chỉ lệch cỡ sai số làm tròn: "
+         "7,4·10⁻¹⁰ (CIFAR-100), 9,6·10⁻¹² (DTD), 3,2·10⁻¹¹ (Aircraft); dự đoán trùng 100% [nsindbbk, 2ws7bvma]."),
         ("Điểm mạnh 2 · Không lưu dữ liệu cũ nào mà vẫn ít quên",
-         "F-OAL không giữ lại ảnh hay đặc trưng cũ nào để ôn (exemplar-free), chỉ giữ R và W. "
-         "Độ quên task cũ trên CIFAR-100 là 5,2% [3v53tmq5], "
-         "trong khi ER giữ 5.000 ảnh cũ vẫn quên 16,7% [xlcme1c3]."),
-        ("Điểm mạnh 3 · Nhẹ và nhanh, không lan truyền ngược",
-         "Bộ nhớ chỉ có R 1000 × 1000 (7,6 MB, float64) và W, không tăng theo số ảnh đã thấy. Phần RLS của cả luồng "
-         "CIFAR-100 (5.000 batch, kể cả chấm điểm) chạy 28 s trên CPU, đặc trưng ViT trích sẵn [s3cbnbat]."),
+         "Chỉ giữ R và W, không giữ dữ liệu cũ để ôn. CIFAR-100: F-OAL quên 5,7%, ít hơn ER (16,9%) và "
+         "DER++ (20,6%) dù hai cách này ôn lại 5.000 đặc trưng cũ, 3 seed [rkp8i5x3]."),
+        ("Điểm mạnh 3 · Nhẹ, không lan truyền ngược",
+         "Bộ nhớ là R 1000 × 1000 (7,6 MB) và W, không tăng theo số ảnh; bộ đệm ER là 14,6 MB. Nhưng trên đặc trưng "
+         "trích sẵn F-OAL không nhanh hơn: 34 s, ER 5 s [rkp8i5x3]. NCM, SLDA cũng nhẹ, kém 8,6 và 0,8 điểm [s3cbnbat]."),
     ], size=13.5, lead=TEAL, gap=4)
 
     # ---- band 2: axis I (157..320) ----
     rect(s, 8, 157, 162, 163, border=VERM, border_pt=1.3)
     header_bar(s, 8, 157, 162, "03", "ĐIỂM YẾU 1: DỮ LIỆU LỆCH LỚP", bg=VERM)
-    picture(s, ASSETS / "eq_axis1.png", 13, 170, 152, 52.5)
-    bullets(s, 11, 224, 156, 95, [
-        ("Giả định ngầm", "luồng cân bằng. Paper giải thích ‖w_c‖ các lớp đều nhau (Fig. 3) bằng việc RLS "
-                          "“xử lý mọi mẫu như nhau”, nhưng Fig. 3 đo trên dữ liệu cân bằng."),
-        ("Vì sao có vấn đề", "như nhau theo từng ảnh ≠ như nhau theo từng lớp. Lớp 5 ảnh có ít “phiếu” hơn lớp 500 ảnh "
-                             "100 lần → ‖w_c‖ nhỏ, điểm thấp, dù đặc trưng không bị quên."),
-        ("Dự đoán (bác bỏ nếu sai)", "ở ρ ≥ 50, A_last của 1/3 lớp ít ảnh nhất tụt hơn 35 điểm so với ρ = 1."),
-        ("Kết quả", "tụt 49,6 (ρ = 50) và 60,8 điểm (ρ = 100); ‖w_c‖ tương quan +0,89 với N_c → dự đoán đúng."),
-        ("Giới hạn của hướng 1", "β, τ đặt tay; mới chạy CIFAR-100. Trên Aircraft (ρ = 100), trọng số lớp kiểu AIR [3] "
-                                 "chỉ nâng A_avg 26,1% → 34,6% [gsskpowl]."),
+    picture(s, ASSETS / "eq_axis1.png", 13, 170, 152, 59)
+    bullets(s, 11, 231, 156, 88, [
+        ("Giả định ngầm", "luồng cân bằng. Paper dựa vào Fig. 3 của [1] (độ lớn cột W các lớp đều nhau) để nói RLS "
+                          "“xử lý mọi mẫu như nhau”, nhưng Fig. 3 đo trên DTD, lớp nào cũng 40 ảnh."),
+        ("Vì sao có vấn đề", "lớp 5 ảnh có ít “phiếu” hơn lớp 500 ảnh 100 lần → cột w_c nhỏ, điểm thấp."),
+        ("Dự đoán (bác bỏ nếu sai)", "khi lớp đông nhất gấp ρ ≥ 50 lần lớp ít nhất, A_last (độ chính xác cuối luồng) "
+                                     "của 1/3 lớp ít ảnh nhất tụt hơn 35 điểm."),
+        ("Kết quả", "tụt 49,6 (ρ = 50) và 60,8 điểm (ρ = 100); ‖w_c‖ tương quan +0,89 với N_c → đúng dự đoán."),
+        ("Giới hạn của hướng 1", "số mũ đặt tay; mới chạy CIFAR-100. Trên Aircraft, cách cân lớp của AIR [3] "
+                                 "chỉ nâng 26,1% → 34,6% [gsskpowl]."),
     ], size=13.5, lead=VERM, gap=4)
 
     rect(s, 175, 157, 237, 163, border=NAVY, border_pt=1.3)
@@ -249,59 +248,57 @@ def build() -> Path:
     caption(s, 178, 300, 231, 19, "Hình 2.",
             "Cắt bớt ảnh để lớp nhiều nhất gấp ρ lần lớp ít nhất, thứ tự lớp ngẫu nhiên, 3 seed (hình phải: seed 42). "
             "ρ = 100: A_last của 1/3 lớp ít ảnh nhất 26,6% (ρ = 1: 87,5%) [g34o8awx]; hướng 1: 69,3% [fqahbyt4]; "
-            "chỉ chuẩn hoá cột: 55,1% [kafjjzio]. Dựng luồng cách khác vẫn ra A_avg 72,4% (cách trên: 72,8%) [fim2gobp].")
+            "chỉ chia cột (bước ②): 55,1% [kafjjzio].")
 
     # ---- band 3: axis II (325..489) ----
     rect(s, 8, 325, 162, 164, border=VERM, border_pt=1.3)
     header_bar(s, 8, 325, 162, "04", "ĐIỂM YẾU 2: BACKBONE ĐÓNG BĂNG", bg=VERM)
     picture(s, ASSETS / "eq_axis2_frozen.png", 13, 338, 152, 52.5)
     bullets(s, 11, 393, 156, 95, [
-        ("Giả định ngầm", "đặc trưng của ViT pretrain đủ tốt cho mọi luồng, nên không bao giờ cần cập nhật θ."),
-        ("Vì sao có vấn đề", "W đã là ridge tối ưu trên đặc trưng cố định (điểm mạnh 1), nên A_last bị chặn bởi đặc trưng. "
-                             "Ảnh càng xa ảnh pretrain, đặc trưng càng khó tách lớp."),
-        ("Dự đoán (đặt trước khi chạy)", "khoảng cách tới trần (fine-tune toàn bộ ViT, offline) trên ImageNet-R lớn hơn "
+        ("Giả định ngầm", "đặc trưng ViT pretrain đủ tốt cho mọi luồng, không cần cập nhật θ."),
+        ("Vì sao có vấn đề", "W đã tối ưu (điểm mạnh 1), nên điểm bị chặn bởi đặc trưng; ảnh càng xa ảnh pretrain "
+                             "càng khó tách lớp."),
+        ("Dự đoán (đặt trước khi chạy)", "khoảng cách tới trần (fine-tune cả ViT) trên ImageNet-R lớn hơn "
                                          "CIFAR-100 ít nhất 5 điểm."),
-        ("Kết quả", "7,3 (CIFAR-100) và 15,8 điểm (ImageNet-R), chênh 8,5 → dự đoán đúng. "
-                    "Hướng 2: +4,4 trên ImageNet-R, +1,0 trên CIFAR-100 [7vxtw5kg, mgdaw99i]."),
-        ("Giới hạn của hướng 2", "phá luật một lượt ở task 1 (5 epoch). RanPAC, SLDA cũng đóng băng nên chịu cùng "
-                                 "giới hạn; trần chạy 1 lần, công thức cố định, chưa chỉnh."),
+        ("Kết quả", "7,3 (CIFAR-100) và 15,8 điểm (ImageNet-R) → đúng dự đoán. "
+                    "Hướng 2: +4,4 (ImageNet-R), +1,0 (CIFAR-100) [7vxtw5kg, mgdaw99i]."),
+        ("Giới hạn của hướng 2", "phá luật một lượt ở task 1; trần chạy 1 lần, chưa chỉnh. "
+                                 "RanPAC, SLDA cũng đóng băng nên cũng chịu."),
     ], size=13.5, lead=VERM, gap=4)
 
     rect(s, 175, 325, 237, 164, border=NAVY, border_pt=1.3)
     header_bar(s, 175, 325, 237, "", "KIỂM CHỨNG: CIFAR-100, IMAGENET-R, AIRCRAFT · 3 SEED")
     picture(s, ASSETS / "axis2_frozen.png", 178, 338, 231, 128)
     caption(s, 178, 468, 231, 20, "Hình 3.",
-            "Trái: F-OAL như paper, 10 task; ImageNet-R [8] 200 lớp, chia 80/20 mỗi lớp. Trần: fine-tune toàn bộ ViT trên "
-            "mọi ảnh train, 5 epoch, công thức chốt trước khi chạy, chấm trên cùng cách chia task [7vxtw5kg, mgdaw99i]. "
-            "Phải: Aircraft, cùng ViT đổi head [wb2rsfl3]; giữ F-OAL đổi backbone, DINOv2 [4] [tywxbku2].")
+            "Trái: ImageNet-R [8] 200 lớp, chia 80/20 mỗi lớp, 10 task. Trần: fine-tune cả ViT trên mọi ảnh train, "
+            "5 epoch, công thức chốt trước khi chạy [7vxtw5kg, mgdaw99i]. "
+            "Phải: Aircraft, đổi head [wb2rsfl3]; giữ F-OAL, đổi backbone sang DINOv2 [4] [tywxbku2].")
 
     # ---- band 4: table + references (494..588) ----
     rect(s, 8, 494, 282, 94)
     tf = textbox(s, 10.5, 495.5, 277, 12)
     p = tf.paragraphs[0]
     run(p, "Bảng 1. Các giới hạn khác đã kiểm ", 14, NAVY, bold=True, head=True)
-    run(p, "(nhẹ hơn hai điểm yếu chính; chi tiết: poster/README.md)", 12.5, MUTED)
+    run(p, "(chi tiết: poster/README.md)", 12.5, MUTED)
     p = tf.add_paragraph()
-    run(p, "γ: hệ số ridge, chống khớp quá (paper đặt 1).  D: số chiều sau phép chiếu ngẫu nhiên (paper đặt 1000).  "
-           "Số trong bảng là độ chính xác (%).", 12, MUTED, italic=True)
+    run(p, "γ: hệ số ridge (paper đặt 1).  D: số chiều sau phép chiếu ngẫu nhiên (paper đặt 1000).  "
+           "Số là độ chính xác (%).", 12, MUTED, italic=True)
     rows = [
         ("Giới hạn", "Đã đo được gì", "Run"),
-        ("Chọn γ, D bằng chính tập test", "Paper không có tập validation. Chọn theo test cao hơn chọn đúng cách (theo "
-         "validation) 4,5 điểm (Aircraft), 2,4 (DTD). Cách chọn không nhìn test (GCV [5]) vẫn ra γ ≈ 1.",
+        ("Chọn γ, D bằng chính tập test", "Paper không có tập validation. Chọn theo test cao hơn chọn theo validation "
+         "4,5 điểm (Aircraft), 2,4 (DTD); GCV [5] (không nhìn test) vẫn ra γ ≈ 1.",
          "j2oi0qze, kvkijtum"),
-        ("D lớn: tốn nhiều, lợi ít", "Thời gian tăng gần theo D²; bộ nhớ R 7,6 → 275 MB khi D 1000 → 6000, "
+        ("D lớn: tốn nhiều, lợi ít", "D 1000 → 6000: bộ nhớ R 7,6 → 275 MB, thời gian tăng gần theo D², "
          "điểm chỉ thêm 0,8.", "nbr04hu5"),
-        ("Tụt khi D ≈ số ảnh (double descent)", "Khi số chiều gần bằng số ảnh, ridge với γ nhỏ khớp sát từng ảnh nên rất "
-         "nhạy nhiễu. 1.600 ảnh, γ = 0,001: 81,5% (D = 500) → 72,6% (D = 2000) → 78,5% (D = 4000), 1 seed. "
-         "γ = 1 như paper: 82,9%, không tụt.", "kyj36qk9"),
-        ("Paper không ghi phương sai phép chiếu", "Paper chỉ ghi “lấy từ phân phối chuẩn”, code gốc dùng Kaiming uniform. "
-         "Cài theo chữ bằng N(0, 1): 81% đầu ra sigmoid dính 0 hoặc 1, thấp hơn 16,5 điểm (DTD), 18,8 (Aircraft).",
+        ("Tụt khi D ≈ số ảnh (double descent)", "1.600 ảnh, γ = 0,001: 81,5% (D = 500) → 72,6% (D = 2000) → "
+         "78,5% (D = 4000), 1 seed. γ = 1 như paper: không tụt.", "kyj36qk9"),
+        ("Paper không ghi phương sai phép chiếu", "Code gốc dùng Kaiming uniform. Cài theo chữ “phân phối chuẩn” N(0, 1): "
+         "81% đầu ra sigmoid dính 0 hoặc 1, thấp hơn 16,5 điểm (DTD), 18,8 (Aircraft).",
          "u7apoirr, do82b0k3"),
-        ("Nhãn cũ bị đổi (ngoài bài toán của paper)", "Ảnh đã học được gán nhãn khác (DTD): F-OAL 56,3%, NCM 48,1%, "
-         "SLDA 53,1%, đều kẹt nhãn cũ. Cho batch cũ nhẹ dần (hệ số quên λ = 0,99 [2]): 70,0%, nhưng thiệt 3,3 điểm "
-         "khi nhãn không đổi.", "huy3g0s0, zk1h1abj"),
-        ("Tính bằng float32 thay float64", "Với γ = 1 như paper: kết quả không đổi. Chỉ hỏng khi γ ≤ 0,01 "
-         "(CIFAR, γ = 0,001: 8,1% so với 90,5% ở float64).", "gmd10cim, quyy8ena"),
+        ("Nhãn cũ bị đổi (ngoài phạm vi paper)", "DTD: F-OAL 56,3%, NCM 48,1%, SLDA 53,1%, đều kẹt nhãn cũ. "
+         "Cho batch cũ nhẹ dần (λ = 0,99 [2]): 70,0%, nhưng mất 3,3 điểm khi nhãn không đổi.", "huy3g0s0, zk1h1abj"),
+        ("Tính bằng float32 thay float64", "γ = 1 như paper: không đổi. Chỉ hỏng khi γ ≤ 0,01 "
+         "(CIFAR-100, γ = 0,001: 8,1% so với 90,5%).", "gmd10cim, quyy8ena"),
     ]
     tbl = s.shapes.add_table(len(rows), 3, Mm(10.5), Mm(508.5), Mm(277), Mm(77)).table
     for i, cw in enumerate((60, 194, 23)):
