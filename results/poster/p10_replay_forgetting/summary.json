@@ -1,0 +1,44 @@
+{
+  "cifar100/foal": {
+    "a_avg_mean": 90.5907,
+    "a_last_mean": 85.71,
+    "forgetting_mean": 5.6963,
+    "seconds_mean": 33.66666666666667,
+    "forgetting_std": 0.4388958760343959
+  },
+  "cifar100/er": {
+    "a_avg_mean": 86.68453333333333,
+    "a_last_mean": 79.67333333333333,
+    "forgetting_mean": 16.940766666666665,
+    "seconds_mean": 4.633333333333333,
+    "forgetting_std": 1.7533712736706195
+  },
+  "cifar100/derpp": {
+    "a_avg_mean": 85.11366666666666,
+    "a_last_mean": 77.46,
+    "forgetting_mean": 20.574066666666667,
+    "seconds_mean": 8.166666666666666,
+    "forgetting_std": 2.2431817588713883
+  },
+  "dtd/foal": {
+    "a_avg_mean": 85.85556666666666,
+    "a_last_mean": 77.3125,
+    "forgetting_mean": 8.240733333333333,
+    "seconds_mean": 1.1333333333333333,
+    "forgetting_std": 0.34951097741463516
+  },
+  "dtd/er": {
+    "a_avg_mean": 54.6275,
+    "a_last_mean": 37.104166666666664,
+    "forgetting_mean": 52.361133333333335,
+    "seconds_mean": 0.1,
+    "forgetting_std": 2.369304086294819
+  },
+  "dtd/derpp": {
+    "a_avg_mean": 45.2027,
+    "a_last_mean": 25.6875,
+    "forgetting_mean": 67.06020000000001,
+    "seconds_mean": 0.26666666666666666,
+    "forgetting_std": 4.921434495144686
+  }
+}

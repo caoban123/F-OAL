@@ -39,6 +39,7 @@ SECTION = {
     'P7_float32_precision': 'other limit L2',
     'P8_label_swap': 'other limit L3',
     'P9_frozen_ceiling': 'weakness 2 (frozen backbone, near vs far) + direction 2 (first-task adaptation)',
+    'P10_replay_forgetting': 'strength 2 (forgetting vs two replay methods) + strength 3 (memory, time on cached features)',
 }
 BACKBONE = {'augreg2_in21k_ft_in1k': 'augreg2 (paper)', 'augreg_in1k': 'augreg_in1k', 'lvd142m': 'DINOv2'}
 
@@ -218,14 +219,32 @@ def p9(root: Path) -> None:
             [r for r in rows if r['dataset'] == ds], files)
 
 
+def p10(root: Path) -> None:
+    d = root / 'p10_replay_forgetting'
+    if not (d / 'summary.json').exists():
+        print('P10: no summary.json yet, skipped')
+        return
+    summ = json.loads((d / 'summary.json').read_text(encoding='utf-8'))
+    rows = read(d / 'runs.csv')
+    for ds in ('cifar100', 'dtd'):
+        s = {f'{k.split("/")[1]}/{m}': v for k, per in summ.items() if k.startswith(ds + '/') for m, v in per.items()}
+        log('P10_replay_forgetting', f'P10_replay_forgetting_{ds}',
+            {'dataset': ds, 'buffer': 5000, 'derpp_alpha': 0.1, 'derpp_beta': 0.5, 'seeds': '42,123,2026'},
+            s, [r for r in rows if r['dataset'] == ds], [d / 'PLAN.md', d / 'runs.csv', d / 'summary.json'])
+
+
 def main() -> None:
-    """Write every summary run."""
+    """Write every summary run (or only the experiments named in ``--only``)."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--results', default='results/poster')
+    parser.add_argument('--only', default='', help='comma-separated, e.g. p10 (default: all)')
     args = parser.parse_args()
     root = Path(args.results)
-    for fn in (p0, p1, p2, p3, p4, p5, p6, p7, p8, p9):
-        fn(root)
+    fns = (p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10)
+    only = {x.strip() for x in args.only.split(',') if x.strip()}
+    for fn in fns:
+        if not only or fn.__name__ in only:
+            fn(root)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,13 @@
+[
+  {
+    "dataset": "dtd",
+    "seed": 42,
+    "gamma": 1.0,
+    "train_samples": 1600,
+    "relative_frobenius_diff": 9.616549698313303e-12,
+    "max_abs_diff": 3.1156535684750963e-12,
+    "test_prediction_agreement": 1.0,
+    "a_last_rls_pct": 76.0625,
+    "accepted": true
+  }
+]
