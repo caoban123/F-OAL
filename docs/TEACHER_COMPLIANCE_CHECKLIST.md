@@ -38,4 +38,4 @@ Tài liệu này đối chiếu trực tiếp nhánh **`main`** của kho lưu t
    - Sử dụng trong các phép quét đa cấu hình (`Table 4 Multi-Seed`, `Lab 2 E1 Long-Tail`, `Lab 2 E3 Scaling`) khi encoder đóng băng hoàn toàn không đổi.
    - Chỉ nạp cache khi khớp tuyệt đối `indices_sha256`, `backbone_name`, `pretrained_tag`, `feature_fusion`, `dataset_name` và `preprocessing`.
 3. **Tái tạo Bảng biểu, Đồ họa & Poster từ Kết quả Đã Lưu (`Post-hoc Analysis & Poster Build`):**
-   - Các script `scripts/analyze_*`, `scripts/generate_*`, `scripts/build_poster_assets.py` và `scripts/build_poster_a2_pptx.py` đọc trực tiếp từ các tệp JSON/CSV đã kiểm định trong `results/` để xuất hình ảnh và file `.pptx`.
+   - Các script `scripts/analyze_*`, `scripts/generate_*`, `scripts/build_poster_assets_v2.py` và `scripts/build_poster_a2_v2.py` đọc trực tiếp từ các tệp JSON/CSV đã kiểm định trong `results/` để xuất hình ảnh và file `.pptx` bản nộp `v5`.

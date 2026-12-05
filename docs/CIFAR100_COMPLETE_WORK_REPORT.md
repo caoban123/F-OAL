@@ -1073,9 +1073,9 @@ Với việc pha nghiên cứu CIFAR-100 đã chính thức khép lại trọn v
 1. **Báo cáo và Tài liệu Nghiên cứu:**
    - [`docs/CIFAR100_COMPLETE_WORK_REPORT.md`](CIFAR100_COMPLETE_WORK_REPORT.md): Báo cáo tổng kết toàn diện (tài liệu này).
    - [`docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md`](CIFAR100_FINAL_REPRODUCTION_REPORT.md): Báo cáo kiểm toán khoa học tóm lược.
-   - [`docs/cifar100_completion_checklist.md`](cifar100_completion_checklist.md): Bảng kiểm tra đóng giai đoạn CIFAR-100.
+   - `docs/cifar100_completion_checklist.md` *(lưu trong Git history)*: Bảng kiểm tra đóng giai đoạn CIFAR-100.
    - [`docs/experiments.md`](experiments.md): Nhật ký tổng hợp toàn bộ số liệu thực nghiệm từ P0 đến Headline.
-   - [`docs/team_parallel_dataset_plan.md`](team_parallel_dataset_plan.md): Kế hoạch song song cho DTD và FGVC-Aircraft.
+   - `docs/team_parallel_dataset_plan.md` *(lưu trong Git history)*: Kế hoạch song song cho DTD và FGVC-Aircraft.
 2. **Biểu đồ Trực quan Hóa Chính Thức (`results/headline_analysis/`):**
    - `fig1_headline_final_task_matrices.png`: Bản đồ nhiệt (heatmap) ma trận $10 \times 10$ của cả 4 mô hình.
    - `fig2_headline_final_foal_vs_baselines.png`: Biểu đồ cột so sánh $\bar{A}, A_{10}$ và Forgetting.

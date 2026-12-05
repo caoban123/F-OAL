@@ -401,7 +401,7 @@ Toàn bộ 3 thí nghiệm C1 đầy đủ (10 tasks $\times$ 10 classes, 50.000
 
 ## 7. Thí nghiệm Kiểm soát C2: Căn chỉnh Trọng số Pretrained ViT Backbone (ImageNet-21K vs 1K)
 
-Chi tiết kế hoạch nghiên cứu được tài liệu hóa đầy đủ tại [docs/c2_backbone_alignment_plan.md](c2_backbone_alignment_plan.md).
+Chi tiết kế hoạch nghiên cứu được tài liệu hóa đầy đủ tại `docs/c2_backbone_alignment_plan.md` *(lưu trong Git history)*.
 
 - **Mục tiêu nghiên cứu:** Định lượng mức độ đóng góp độc lập của trọng số Pretrained ViT Checkpoint (`vit_base_patch16_224.augreg2_in21k_ft_in1k` trong mã nguồn tác giả vs `vit_base_patch16_224.augreg_in1k` ban đầu của nhóm) đối với khoảng cách $\approx 7.7\text{ pp}$ còn lại sau C1.
 - **Trạng thái hiện tại:** **FULL_GPU_COMPLETED_AND_VERIFIED** (Nghiệm thu thực nghiệm thành công ngày 02/11/2026).
@@ -511,7 +511,7 @@ e1p16b5](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-n
 - **Nhánh thực nghiệm:** `experiment/table4-ablation`
 - **Gói nén lưu trữ:** `foal_table4_ablation_results.zip` (SHA256: `90f191d12b06fbd804779fcb038a12574c9b7cdc2f32369a6975dd6309e09e7a`)
 - **Tài liệu phân tích:** [`results/table4_analysis/`](../results/table4_analysis/) (Bao gồm 7 hình vẽ PNG xuất bản, 7 CSV manifests, 3 JSON manifests)
-- **Tài liệu kế hoạch chi tiết:** [`docs/table4_ablation_plan.md`](table4_ablation_plan.md)
+- **Tài liệu kế hoạch chi tiết:** `docs/table4_ablation_plan.md` *(lưu trong Git history)*
 
 ### 9.1. Bảng Kết quả Thực nghiệm Table 4 (CIFAR-100, 10 Tasks, Seed 42)
 
@@ -607,7 +607,7 @@ e1p16b5](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-n
 - Phân công song song hai thành viên (`docs/team_parallel_dataset_plan.md`):
   - **Thành viên A (Track DTD):** `src/foal/dataset_adapters/dtd.py`, branch `experiment/dtd-ablation`. Đo đạc 4 cấu hình Table 4 trên 40 lớp texture (10 tasks $\times$ 4 lớp), kiểm chứng mức suy giảm $11.6\text{ pp}$ khi bỏ SP.
   - **Thành viên B (Track FGVC-Aircraft):** `src/foal/dataset_adapters/fgvc_aircraft.py`, branch `experiment/fgvc-aircraft-ablation`. Đo đạc 4 cấu hình Table 4 trên 100 lớp aircraft variants (10 tasks $\times$ 10 lớp), điều tra đối chiếu bất đồng số liệu giữa Section 4.4 ($66.2\%$) và Table 4 ($62.2\%$).
-- Lộ trình tổng thể 6 cột mốc: [`docs/FOAL_FINAL_REPRODUCTION_ROADMAP.md`](FOAL_FINAL_REPRODUCTION_ROADMAP.md).
+- Lộ trình tổng thể 6 cột mốc: `docs/FOAL_FINAL_REPRODUCTION_ROADMAP.md` *(lưu trong Git history)*.
 
 
 ---

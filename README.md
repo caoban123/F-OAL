@@ -355,7 +355,7 @@ Theo quy định của Lab Book (*ghi nhận chi tiết các điểm yếu đã 
 * **File PowerPoint `.pptx` nộp chính thức (1 slide `Portrait A2`, bản `v5`):** **[`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)**
 * **Tài liệu ánh xạ mọi con số trên Poster `v5` $\to$ W&B Run & Luật bác bỏ:** **[`poster/README.md`](poster/README.md)**
 * **Kịch bản thuyết trình 3.5 phút & 15 câu hỏi vấn đáp cho Poster `v5`:** **[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md)**
-* *(Các phiên bản tiền nhiệm `F-OAL_Critical_Analysis_Poster_A2.pptx`, `poster_foal_nhom12.pptx`, `v2`–`v4` được lưu nguyên vẹn trong `poster/` để lưu vết quá trình phản biện nội bộ).*
+* *(Nhánh `main` chỉ giữ bản nộp chính thức **`v5`** cùng bộ asset `theme_classic` cần thiết để tái dựng bằng `build_poster_a2_v2.py`; các bản nháp tiền nhiệm `v1`–`v4` được lưu trong lịch sử Git).*
 
 ![Xem trước Poster Khoa học Portrait A2 — Bản nộp chính thức v5](poster/F-OAL_Poster_A2_v5_preview.png)
 

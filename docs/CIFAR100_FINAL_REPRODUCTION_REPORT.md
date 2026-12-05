@@ -186,6 +186,6 @@ All final numerical artifacts and figures are versioned in [`results/headline_an
 
 The CIFAR-100 reproduction phase is concluded with documented limitations (**`CIFAR100_REPORT_READY_WITH_LIMITATIONS`**).
 
-The team moves to multi-dataset validation under [`docs/team_parallel_dataset_plan.md`](../docs/team_parallel_dataset_plan.md):
+The team moves to multi-dataset validation (DTD and FGVC-Aircraft tracks — kế hoạch song song gốc lưu trong Git history `docs/team_parallel_dataset_plan.md`):
 - **Member A (DTD Track):** `experiment/dtd-reproduction` (40 classes, 10 tasks $\times$ 4 classes). Test whether Smooth Projection prevents representation collapse when ViT features lack linear separability (paper reports $-11.6\text{ pp}$ drop without SP).
 - **Member B (FGVC-Aircraft Track):** `experiment/fgvcaircraft-reproduction` (100 classes, 10 tasks $\times$ 10 classes). Test fine-grained class separation under Table 4 and investigate the Section 4.4 text discrepancy ($66.2\%$ vs. $62.2\%$).

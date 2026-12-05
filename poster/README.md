@@ -29,22 +29,22 @@ giữ nguyên. Trên DTD (40 ảnh/lớp) hai cách ôn lại học kém hẳn t
 F-OAL 8,2% (`1zjq4hlj`); không đưa lên poster vì một lượt với ít ảnh bất lợi cho SGD. Run từng seed (18 run)
 nằm offline ở `F-OAL-poster-wandb/p10/`, chưa sync.
 
-## Poster v4 (2026-12-02)
+## Poster v4 (2026-12-02 — bản nháp cũ, lưu trong Git history)
 
-[`F-OAL_Poster_A2_v4.pptx`](F-OAL_Poster_A2_v4.pptx) (ảnh: [`F-OAL_Poster_A2_v4_preview.png`](F-OAL_Poster_A2_v4_preview.png)).
+`F-OAL_Poster_A2_v4.pptx` (ảnh: `F-OAL_Poster_A2_v4_preview.png`; đã dọn khỏi nhánh `main` để chỉ giữ bản nộp `v5`, có thể xem lại trong Git history).
 Nội dung như v3, thêm: Bảng 1 viết lại cho dễ hiểu (dòng chú thích γ, D; mỗi giới hạn nói bằng chữ thường,
 double descent và hệ số quên λ được giải thích ngay trong dòng); Điểm mạnh 2 nói rõ không giữ ảnh hay đặc trưng
 cũ nào; màu dịu hơn và font Cambria cho cả poster (`scripts/poster_theme.py`, theme `classic`).
 
 ```bash
 POSTER_THEME=classic python scripts/build_poster_assets_v2.py   # -> poster/assets_v2/theme_classic/
-POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v4.pptx
+POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
 ```
 
-## Poster v3 (sau P9, 2026-12-02)
+## Poster v3 (sau P9, 2026-12-02 — bản nháp cũ, lưu trong Git history)
 
-[`F-OAL_Poster_A2_v3.pptx`](F-OAL_Poster_A2_v3.pptx) (ảnh: [`F-OAL_Poster_A2_v3_preview.png`](F-OAL_Poster_A2_v3_preview.png)),
-dựng bằng `python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v3.pptx`; v2 giữ nguyên.
+`F-OAL_Poster_A2_v3.pptx` (ảnh: `F-OAL_Poster_A2_v3_preview.png`; lưu trong Git history),
+dựng bằng `python scripts/build_poster_a2_v2.py`.
 Thay đổi so với v2:
 
 * Điểm yếu 2 đổi từ "nhãn thay đổi giữa luồng" (ngoài bài toán OCIL; NCM, SLDA cũng tụt) sang
@@ -67,15 +67,15 @@ Thay đổi so với v2:
 
 Run P9 chi tiết (12 run theo nhánh/seed + 2 run trần): `results/poster/p9_frozen_ceiling/RESULTS.md`.
 
-## 0. Poster gộp (v2)
+## 0. Poster gộp (v2 — bản nháp cũ, lưu trong Git history)
 
-Poster A2 dọc, 1 slide: [`F-OAL_Poster_A2_v2.pptx`](F-OAL_Poster_A2_v2.pptx) (ảnh xem nhanh: [`F-OAL_Poster_A2_v2_preview.png`](F-OAL_Poster_A2_v2_preview.png)). Gộp poster lab2 ([`F-OAL_Critical_Analysis_Poster_A2.pptx`](F-OAL_Critical_Analysis_Poster_A2.pptx), [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](../docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) với các thí nghiệm P0–P8 bên dưới; file lab2 giữ nguyên.
+Poster A2 dọc, 1 slide: `F-OAL_Poster_A2_v2.pptx` (ảnh: `F-OAL_Poster_A2_v2_preview.png`; lưu trong Git history). Gộp poster lab2 (`F-OAL_Critical_Analysis_Poster_A2.pptx`, [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](../docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) với các thí nghiệm P0–P8 bên dưới.
 
-Dựng lại (cần `python-pptx`, `matplotlib`, `Pillow`; preview PNG xuất qua PowerPoint trên Windows):
+Dựng lại bản nộp hiện hành (`v5`, cần `python-pptx`, `matplotlib`, `Pillow`; preview PNG xuất qua PowerPoint trên Windows):
 
 ```bash
-python scripts/build_poster_assets_v2.py   # hình và công thức -> poster/assets_v2/
-python scripts/build_poster_a2_v2.py       # poster/F-OAL_Poster_A2_v2.pptx + preview
+POSTER_THEME=classic python scripts/build_poster_assets_v2.py   # hình và công thức -> poster/assets_v2/theme_classic/
+POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
 ```
 
 Luận điểm: F-OAL ít quên, nhưng nghiêng về lớp nhiều ảnh (trục I) và chậm theo nhãn mới (trục II).
@@ -110,10 +110,9 @@ So với poster lab2: trục II cũ (Θ(D²), double descent, γ_auto) chuyển 
 | Bảng 1: DINOv2 64,2 → 79,8; in1k −6,7…−14,2 | `tywxbku2` (P3) và 2 run P3 còn lại | `gain/*`, `loss/*` |
 | Bảng 1: float32 8,1 vs 90,5 | `gmd10cim`, `quyy8ena` (P7) | `D1000/gamma0.001/*` |
 
-## Poster riêng v1 (layout B, để tham khảo)
+## Poster riêng v1 (layout B — bản nháp cũ, lưu trong Git history)
 
-Poster A2 dọc, 1 slide: [`poster_foal_nhom12.pptx`](poster_foal_nhom12.pptx) (ảnh xem nhanh: [`poster_foal_nhom12.png`](poster_foal_nhom12.png)).
-Dựng lại bằng `node poster/build_poster_b.js out.pptx` (cần `pptxgenjs@3.12.0` và `qrcode@1.5.3`; số trên poster ghi tay trong script, lấy từ `results/poster/`).
+Poster A2 dọc, 1 slide: `poster_foal_nhom12.pptx` (ảnh: `poster_foal_nhom12.png`, script Node.js `build_poster_b.js`; đã dọn khỏi nhánh `main`, lưu trong Git history).
 
 Luận điểm v1: F-OAL không quên và rất nhẹ, nhưng điểm số đến từ backbone và gãy khi dữ liệu lệch lớp.
 

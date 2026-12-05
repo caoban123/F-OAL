@@ -41,8 +41,7 @@ F-OAL/
 │   ├── run_lab2_longtail.py / run_lab2_scaling_sensitivity.py / run_lab2_corruptions.py
 │   ├── poster/                                   # [POSTER P0–P10] p0..p10 scripts, p9_finetune, extract_features, log_summary_runs
 │   ├── sync_lab2_to_wandb.py / harmonize_wandb_workspace_and_runs.py
-│   ├── build_poster_assets_v2.py / build_poster_a2_v2.py / poster_theme.py  # Xuất Poster A2 bản nộp chính thức v5 (theme_classic)
-│   └── build_poster_assets.py / build_poster_a2_pptx.py  # Bản dựng Poster Lab 2 tiền nhiệm
+│   └── build_poster_assets_v2.py / build_poster_a2_v2.py / poster_theme.py  # Xuất Poster A2 bản nộp chính thức v5 (theme_classic)
 │
 ├── notebooks/                                    # Bộ Jupyter Notebooks chạy thực tế trên Google Colab / Kaggle GPU
 │   ├── foal_cifar100_full_reproduction.ipynb / foal_cifar100_multiseed_ablation.ipynb / foal_cifar100_headline_final.ipynb
@@ -54,8 +53,8 @@ F-OAL/
 │   ├── F-OAL_Poster_A2_v5.pptx                   # [BẢN NỘP CHÍNH THỨC v5] File .pptx 1 slide duy nhất (theme_classic, Cambria)
 │   ├── F-OAL_Poster_A2_v5_preview.png            # Ảnh kết xuất thực tế của Poster v5
 │   ├── README.md                                 # Bảng ánh xạ toàn bộ số liệu Poster v5 -> W&B runs & luật bác bỏ P0–P10
-│   ├── assets_v2/                                # Hình đồ họa, công thức LaTeX & Figure 1 gốc cho Poster v2–v5
-│   └── F-OAL_Poster_A2_v{2,3,4}.pptx / F-OAL_Critical_Analysis_Poster_A2.pptx  # Các bản tiền nhiệm lưu vết chỉnh sửa
+│   ├── assets/qr_{github,wandb}.png              # Mã QR GitHub & W&B dùng trong footer Poster v5
+│   └── assets_v2/                                # Hình đồ họa `theme_classic/` & Figure 1 gốc cho Poster v5
 │
 ├── results/                                      # Kết quả JSON/CSV/PNG đã xác minh (không commit file trọng số .pt/.zip lớn)
 │   ├── README.md                                 # Chỉ mục chi tiết cấu trúc kết quả thực nghiệm

@@ -1055,12 +1055,12 @@ Dưới đây là bảng chuẩn hóa theo đúng yêu cầu của giảng viên
 
 ## 25. Triển khai Thí nghiệm Kiểm soát C2 (Controlled Pretrained ViT Backbone Alignment)
 
-- **Kế hoạch Nghiên cứu Đầy đủ:** [`docs/c2_backbone_alignment_plan.md`](c2_backbone_alignment_plan.md).
+- **Kế hoạch Nghiên cứu Đầy đủ:** `docs/c2_backbone_alignment_plan.md` *(lưu trong Git history)*.
 - **Nhánh làm việc:** `experiment/c2-backbone-alignment` (tách từ `main` commit `e2252b9`).
 - **Câu hỏi Nghiên cứu:** Xác định mức độ ảnh hưởng của checkpoint ViT `vit_base_patch16_224.augreg2_in21k_ft_in1k` (ImageNet-21K tiền huấn luyện, cấu hình tác giả) so với `vit_base_patch16_224.augreg_in1k` (ImageNet-1K ban đầu của nhóm).
 - **Thiết kế Kiểm soát Đơn yếu tố:** Cố định tuyệt đối ma trận chiếu $P$ (cùng seed 42, $D=1000$, `official_uniform`, cùng SHA256), cố định tiền xử lý, thứ tự lớp, siêu tham số và tối ưu giải tích RLS.
 - **Trạng thái Thực nghiệm C2:**
-  - `PLANNED`: Hoàn thành văn bản kế hoạch [`docs/c2_backbone_alignment_plan.md`](c2_backbone_alignment_plan.md).
+  - `PLANNED`: Hoàn thành văn bản kế hoạch `docs/c2_backbone_alignment_plan.md` *(lưu trong Git history)*.
   - `IMPLEMENTED`: Đã triển khai hỗ trợ backbone và chẩn đoán biểu diễn trong `src/foal/`.
   - `UNIT_TESTED`: 8/8 ca kiểm thử trong `tests/test_c2_backbone.py` vượt qua tuyệt đối (tổng cộng 56 unit tests).
   - `PILOT_VERIFIED`: Đã chạy kiểm chứng Pilot B0 đạt $\bar{A} = 79.00\%$, $A_2 = 78.00\%$.
@@ -1076,7 +1076,7 @@ Dưới đây là bảng chuẩn hóa theo đúng yêu cầu của giảng viên
 
 ## 26. Triển khai Thí nghiệm Kiểm soát C3 (Controlled Preprocessing Alignment — Factorial $2 \times 2$)
 
-- **Kế hoạch Nghiên cứu Đầy đủ:** [`docs/c3_preprocessing_alignment_plan.md`](c3_preprocessing_alignment_plan.md).
+- **Kế hoạch Nghiên cứu Đầy đủ:** `docs/c3_preprocessing_alignment_plan.md` *(lưu trong Git history)*.
 - **Nhánh làm việc:** `experiment/c3-preprocessing-alignment` (tách từ `main` commit `7b76fd7`).
 - **Câu hỏi Nghiên cứu:** Xác định tác động của Phương pháp Nội suy (Bicubic vs Bilinear) và Chuẩn hóa Dải Pixel (Normalized $[-1, 1]$ vs Raw $[0, 1]$) trong thiết kế giai thừa $2 \times 2$.
 - **Bốn Cấu hình Giai thừa:**
@@ -1102,7 +1102,7 @@ Dưới đây là bảng chuẩn hóa theo đúng yêu cầu của giảng viên
 
 ## 27. Triển khai Thí nghiệm Table 4 (Ablation Study: Feature Fusion $\times$ Smooth Projection)
 
-- **Kế hoạch Nghiên cứu Đầy đủ:** [`docs/table4_ablation_plan.md`](table4_ablation_plan.md).
+- **Kế hoạch Nghiên cứu Đầy đủ:** `docs/table4_ablation_plan.md` *(lưu trong Git history)*.
 - **Nhánh làm việc:** `experiment/table4-ablation` (tách từ `main` commit `e1fe4f3`).
 - **Câu hỏi Nghiên cứu:** Xác định đóng góp thực nghiệm độc lập và tương tác của Feature Fusion (FF, trung bình CLS 12 layer) và Smooth Projection (SP, $D=1000$, $\sigma(\cdot)$ phi tuyến) trên CIFAR-100 trong cấu hình căn chỉnh tác giả (Bilinear, Raw $[0, 1]$).
 - **Thiết kế Nghiên cứu:** Mô hình Giai thừa $2 \times 2$ (A0: Full, A1: w/o FF, A2: w/o SP, A3: w/o Both).
@@ -1125,7 +1125,7 @@ Dưới đây là bảng chuẩn hóa theo đúng yêu cầu của giảng viên
 - **Merge Table 4 vào `main`:** Commit `747b828` (`Merge branch 'experiment/table4-ablation' into main`).
 - **Nhánh phát triển mới:** `experiment/headline-comparison` (tracked tại `origin/experiment/headline-comparison`).
 - **Tiêu chuẩn Khép lại Pha CIFAR-100:**
-  - Thiết lập cổng kiểm toán 15 tiêu chí khách quan tại [`docs/cifar100_completion_checklist.md`](cifar100_completion_checklist.md).
+  - Thiết lập cổng kiểm toán 15 tiêu chí khách quan tại `docs/cifar100_completion_checklist.md` *(lưu trong Git history)*.
   - Trạng thái: **`CIFAR100_PENDING_BASELINES`** (C0–C3 và Table 4 đã hoàn tất 100%; chờ chạy GPU Colab cho LwF và ER).
 - **Hiện thực Baseline Headline (Table 2 Parity):**
   - **LwF (Learning without Forgetting):** [`src/foal/baselines/lwf.py`](../src/foal/baselines/lwf.py), [`configs/headline/lwf_cifar100.yaml`](../configs/headline/lwf_cifar100.yaml).
@@ -1136,8 +1136,8 @@ Dưới đây là bảng chuẩn hóa theo đúng yêu cầu của giảng viên
   - Khung adapter kế thừa an toàn: [`src/foal/dataset_adapters/base.py`](../src/foal/dataset_adapters/base.py) (không xâm lấn `src/foal/datasets.py`).
   - **Track DTD (Thành viên A):** [`src/foal/dataset_adapters/dtd.py`](../src/foal/dataset_adapters/dtd.py), 40 lớp texture, 10 tasks $\times$ 4 lớp, kiểm chứng mức suy giảm 11.6 pp.
   - **Track FGVC-Aircraft (Thành viên B):** [`src/foal/dataset_adapters/fgvc_aircraft.py`](../src/foal/dataset_adapters/fgvc_aircraft.py), 100 lớp aircraft variants, 10 tasks $\times$ 10 lớp, điều tra đối chiếu bất đồng Section 4.4 ($66.2\%$) và Table 4 ($62.2\%$).
-  - Kế hoạch phân công và quản trị nhóm: [`docs/team_parallel_dataset_plan.md`](team_parallel_dataset_plan.md).
-  - Lộ trình tổng thể 6 cột mốc: [`docs/FOAL_FINAL_REPRODUCTION_ROADMAP.md`](FOAL_FINAL_REPRODUCTION_ROADMAP.md).
+  - Kế hoạch phân công và quản trị nhóm: `docs/team_parallel_dataset_plan.md` *(lưu trong Git history)*.
+  - Lộ trình tổng thể 6 cột mốc: `docs/FOAL_FINAL_REPRODUCTION_ROADMAP.md` *(lưu trong Git history)*.
 - **Kiểm thử tự động:** Đã bổ sung 10 unit tests trong [`tests/test_headline_comparison.py`](../tests/test_headline_comparison.py) và [`tests/test_dataset_adapters.py`](../tests/test_dataset_adapters.py); toàn bộ 83/83 tests toàn repository đều vượt qua 100%.
 
 ---
