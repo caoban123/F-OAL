@@ -2,7 +2,19 @@
 
 > **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Kịch bản Bảo vệ Poster Workshop (`v5`)](../docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | [Checklist Giảng viên](../docs/TEACHER_COMPLIANCE_CHECKLIST.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
 
-## Poster v5 (2026-12-03, bản nộp dự kiến)
+## Bản nộp cuối: poster tiếng Anh (2026-12-05)
+
+[`F-OAL_Poster_A2_EN.pptx`](F-OAL_Poster_A2_EN.pptx) (PDF in: [`F-OAL_Poster_A2_EN.pdf`](F-OAL_Poster_A2_EN.pdf), ảnh: [`F-OAL_Poster_A2_EN_preview.png`](F-OAL_Poster_A2_EN_preview.png)).
+Dịch từ v5 sang tiếng Anh và sửa tiếp trên Canva; không dựng lại bằng script. Khác v5:
+
+* Tiêu đề: "…but it assumes balanced classes and images close to pretraining". Điểm yếu 2 ghi "Assumption" thay cho "Hidden assumption", vì paper (trang 10, mục 4.8) đã tự nêu limitation "reliance on a powerful pre-trained backbone encoder". Điểm yếu 1 giữ "Hidden assumption" vì paper không nhắc chuyện lệch lớp.
+* Điểm yếu 2: "W is already the optimal ridge fit… the main lever left is the features" (head đổi được vài điểm, xem Hình 3 phải, nên không viết "only the features").
+* Điểm yếu 1: số lớp hiếm ở ρ = 100 lấy cùng một lượt P4 (`fim2gobp`): F-OAL 26.1, NCM 65.2, SLDA 65.6.
+* Ô "Two other checks": N(0, 1) ghi là cách đọc theo chữ "normal distribution" (paper không ghi phương sai); số 16.5 / 18.8 ghi rõ ViT-B/16 in1k, seed 42 (`u7apoirr`, `do82b0k3`).
+* Tài liệu [3] AIR: tác giả đầu là Di Fang. [2] bỏ ghi chú "forgetting factor".
+* Mã run W&B không ghi giữa câu nữa: mỗi số trỏ tới [9]–[18], mã run nằm ở dòng cuối References. Khổ file đúng A2 (420 × 594 mm).
+
+## Poster v5 (2026-12-03, bản tiếng Việt, trước bản nộp cuối)
 
 [`F-OAL_Poster_A2_v5.pptx`](F-OAL_Poster_A2_v5.pptx) (ảnh: [`F-OAL_Poster_A2_v5_preview.png`](F-OAL_Poster_A2_v5_preview.png)).
 Sửa theo góp ý trên v4: ít chữ hơn (1.249 → khoảng 1.115 từ), tên mục 01, 02 ngắn lại, Hình 1 ghi tên hình gốc,
