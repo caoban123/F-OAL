@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the merged single-slide A2 portrait poster (v2) for F-OAL.
+"""Build the merged single-slide A2 portrait poster for F-OAL.
 
 Based on ``build_poster_a2_pptx.py`` (lab2 poster): same layout grammar (header, pipeline +
 strengths, two axes with theory on the left and evidence on the right, synthesis table),
@@ -9,14 +9,14 @@ same palette. Changes:
 * Axis II is the label-swap stress test (P8) with the domain-drift counter-check (P5);
   the O(D^2) / double-descent results of lab2 E3 move to the synthesis table;
 * body text >= 14 pt, captions and table >= 12 pt, figures drawn at placed size
-  (``build_poster_assets_v2.py``), W&B run ids in small grey after each number.
+  (``build_poster_assets.py``), W&B run ids in small grey after each number.
 
-Outputs ``poster/F-OAL_Poster_A2_v2.pptx`` and a PNG preview; lab2 files are untouched.
+Outputs ``poster/F-OAL_Poster_A2_VI.pptx`` and a PNG preview; lab2 files are untouched.
 Needs ``python-pptx`` and ``Pillow``.
 
 Usage:
-    python scripts/build_poster_assets_v2.py
-    python scripts/build_poster_a2_v2.py
+    python scripts/build_poster_assets.py
+    python scripts/build_poster_a2.py
 """
 from __future__ import annotations
 
@@ -34,9 +34,9 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Mm, Pt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ASSETS = REPO_ROOT / "poster" / "assets_v2"
+ASSETS = REPO_ROOT / "poster" / "assets_a2"
 LAB2_ASSETS = REPO_ROOT / "poster" / "assets"  # QR codes only (read, not written)
-OUT_PPTX = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT / "poster" / "F-OAL_Poster_A2_v2.pptx"
+OUT_PPTX = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT / "poster" / "F-OAL_Poster_A2_VI.pptx"
 OUT_PNG = OUT_PPTX.with_name(OUT_PPTX.stem + "_preview.png")
 
 W_MM, H_MM = 420.0, 594.0
@@ -161,7 +161,7 @@ def picture(slide, path: Path, x, y, w, h):
 
 
 def build() -> Path:
-    """Lay out the poster; the asset sizes match build_poster_assets_v2.py."""
+    """Lay out the poster; the asset sizes match build_poster_assets.py."""
     prs = Presentation()
     prs.slide_width, prs.slide_height = Mm(W_MM), Mm(H_MM)
     s = prs.slides.add_slide(prs.slide_layouts[6])

@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
 """Colour and font themes for the A2 poster, chosen with the environment variable ``POSTER_THEME``.
 
-Without the variable both poster scripts keep their own built-in palette (v2/v3 look).
-With it, ``build_poster_assets_v2.py`` writes its figures to ``poster/assets_v2/theme_<name>/``
-and ``build_poster_a2_v2.py`` uses those figures and the theme colours and fonts.
+Without the variable both poster scripts keep their own built-in palette.
+With it, ``build_poster_assets.py`` writes its figures to ``poster/assets_a2/theme_<name>/``
+and ``build_poster_a2.py`` uses those figures and the theme colours and fonts.
 
 Fonts are limited to ones shipped with Windows/Office (Calibri, Cambria, Georgia), so the
 .pptx looks the same on another machine. Chart colours (``verm``, ``teal``, ``sapphire``)
 pass the dataviz palette validator (lightness, chroma, colour-blind separation, contrast).
 
 Usage:
-    POSTER_THEME=classic python scripts/build_poster_assets_v2.py
-    POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/out.pptx
+    POSTER_THEME=classic python scripts/build_poster_assets.py
+    POSTER_THEME=classic python scripts/build_poster_a2.py poster/out.pptx
 """
 from __future__ import annotations
 
 import os
 
 THEMES = {
-    # Chosen for v4 (2026-12-02): Cambria everywhere (lining digits, full Vietnamese; Corbel and
+    # Chosen for the classic theme (2026-12-02): Cambria everywhere (lining digits, full Vietnamese; Corbel and
     # Candara were tried but use old-style digits), cool paper, navy header, gold accents.
     'classic': {
         'font_head': 'Cambria', 'font_body': 'Cambria', 'mpl_font': 'Cambria',

@@ -35,7 +35,7 @@ python -m pytest -q \
   --ignore=tests/test_vit_transforms.py
 ```
 
-*(Phiên bản khóa phụ thuộc chi tiết được lưu tại [`requirements-lock.txt`](requirements-lock.txt)).*
+*(Chi tiết khóa phụ thuộc được lưu tại [`requirements-lock.txt`](requirements-lock.txt)).*
 
 ---
 
@@ -101,7 +101,7 @@ python -m scripts.run_lab2_corruptions --dataset dtd --seed 42
 python -m scripts.generate_lab2_figures
 ```
 
-### 2.5. Chế độ 5 — Bộ Thí nghiệm Kiểm chứng Poster (`P0–P10`) & Tái xuất Poster A2 Bản `v5`
+### 2.5. Chế độ 5 — Bộ Thí nghiệm Kiểm chứng Poster (`P0–P10`) & Tái xuất Poster A2
 
 Toàn bộ thí nghiệm đăng ký trước `P0–P10` (`src/foal/poster/`, `scripts/poster/`, chi tiết tại [`poster/README.md`](poster/README.md)):
 
@@ -112,12 +112,12 @@ python -m pytest -v tests/test_poster_heads.py tests/test_critical_analysis.py
 # 2. Vẽ lại hình & bảng tổng hợp từ kết quả results/poster/
 python scripts/poster/make_figures.py --results results/poster
 
-# 3. Tái xuất đồ họa & đóng gói Poster A2 v5 tiếng Việt (theme_classic, Cambria); bản nộp tiếng Anh sửa trên Canva
+# 3. Tái xuất đồ họa & đóng gói Poster A2 tiếng Việt (theme_classic, Cambria); bản nộp tiếng Anh sửa trên Canva
 # Linux / macOS:
-POSTER_THEME=classic python scripts/build_poster_assets_v2.py
-POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
+POSTER_THEME=classic python scripts/build_poster_assets.py
+POSTER_THEME=classic python scripts/build_poster_a2.py poster/F-OAL_Poster_A2_VI.pptx
 # Windows PowerShell:
-# $env:POSTER_THEME="classic"; python scripts/build_poster_assets_v2.py; python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
+# $env:POSTER_THEME="classic"; python scripts/build_poster_assets.py; python scripts/build_poster_a2.py poster/F-OAL_Poster_A2_VI.pptx
 ```
 
 ---
@@ -132,6 +132,6 @@ POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2
 | [`src/foal/rls.py`](src/foal/rls.py) | `OnlineRidgeRLS`: cập nhật đệ quy Woodbury ma trận $\mathbf{R}_t \in \mathbb{R}^{D \times D}$ và $\mathbf{W}_t \in \mathbb{R}^{D \times C}$ ở `float64`. | Section 3.2 (Eq. 10–13) |
 | [`src/foal/model.py`](src/foal/model.py) | Ghép nối toàn tuyến F-OAL, quản lý mở rộng số lớp động qua từng task. | Toàn bộ Pipeline F-OAL |
 | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) | `BalancedOnlineRidgeRLS` (`Hướng 1` / `FD1`), `compute_trace_scaled_gamma` (`FD2`), Long-Tail & nhiễu ảnh. | Lab 2 (`E1`, `E3`) & Poster Trục 1 |
-| [`src/foal/poster/`](src/foal/poster/) | `heads.py` (`NCM`, `SLDA`, `RanPAC`, `AIR`, $\lambda$-RLS), `imagenet_r.py`, `ridge_grid.py` (`GCV`), `stream.py`. | Poster `v5` (`P0–P10`, `P9` Frozen Ceiling) |
+| [`src/foal/poster/`](src/foal/poster/) | `heads.py` (`NCM`, `SLDA`, `RanPAC`, `AIR`, $\lambda$-RLS), `imagenet_r.py`, `ridge_grid.py` (`GCV`), `stream.py`. | Poster (`P0–P10`, `P9` Frozen Ceiling) |
 | [`src/foal/metrics.py`](src/foal/metrics.py) | Tính ma trận tam giác dưới $R_{k,j}$, $\bar{A}$, $A_T$, $F_{\text{past}}$ (9-task) và $F_{\text{code}}$ (10-task). | Section 4.1 & Chẩn đoán `C0` |
 | [`src/foal/datasets.py`](src/foal/datasets.py) & [`dataset_adapters/`](src/foal/dataset_adapters/) | Nạp tự động CIFAR-100, DTD, FGVC-Aircraft từ Hugging Face; chia luồng 1-pass không lặp mẫu. | Section 4.1 |

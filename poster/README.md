@@ -1,11 +1,11 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
-> **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Kịch bản Bảo vệ Poster Workshop (`v5`)](../docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | [Checklist Giảng viên](../docs/TEACHER_COMPLIANCE_CHECKLIST.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
+> **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Kịch bản Bảo vệ Poster Workshop](../docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | [Checklist Giảng viên](../docs/TEACHER_COMPLIANCE_CHECKLIST.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
 
 ## Bản nộp cuối: poster tiếng Anh (2026-12-05)
 
 [`F-OAL_Poster_A2_EN.pptx`](F-OAL_Poster_A2_EN.pptx) (PDF in: [`F-OAL_Poster_A2_EN.pdf`](F-OAL_Poster_A2_EN.pdf), ảnh: [`F-OAL_Poster_A2_EN_preview.png`](F-OAL_Poster_A2_EN_preview.png)).
-Dịch từ v5 sang tiếng Anh và sửa tiếp trên Canva; không dựng lại bằng script. Khác v5:
+Dịch từ bản tiếng Việt sang tiếng Anh và sửa tiếp trên Canva; không dựng lại bằng script. Khác bản tiếng Việt:
 
 * Tiêu đề: "F-OAL: One Pass, Little Forgetting — But Sensitive to Class Imbalance and Large Domain Gaps". "Domain gap" là chữ APER [6] và RanPAC [7] dùng cho khoảng cách giữa dữ liệu pretrain và dữ liệu đích; không dùng "domain shift" vì trong continual learning chữ đó hay hiểu là phân phối đổi giữa các task trong stream (P5 đã thử kiểu đó, giả thuyết không đứng). Điểm yếu 2 ghi "Assumption" thay cho "Hidden assumption", vì paper (trang 10, mục 4.8) đã tự nêu limitation "reliance on a powerful pre-trained backbone encoder". Điểm yếu 1 giữ "Hidden assumption" vì paper không nhắc chuyện lệch lớp.
 * Điểm yếu 2: "W is already the optimal ridge fit… the main lever left is the features" (head đổi được vài điểm, xem Hình 3 phải, nên không viết "only the features").
@@ -16,19 +16,19 @@ Dịch từ v5 sang tiếng Anh và sửa tiếp trên Canva; không dựng lạ
 * Dải chú thích cuối poster: viết tắt (RLS, DTD, ER/DER++, NCM, SLDA, GCV), chỉ số (A_last, A_avg, F) và mọi ký hiệu trong hai hộp công thức (W, ŵ_c, R, Φ, Ω, σ, f_θ, θ₁, 𝒟₁, ℒ_CE, N_c, V, μ̂_c, α, σ², ρ, γ, D). α, V, σ² theo mô hình đơn giản ở `docs/CRITICAL_ANALYSIS_REPORT.md` (L1.2).
 * Điểm yếu 1: Fig. 3 của paper ghi "columns of W of similar length" (không phải "equal"): hình cho thấy độ dài cột gần nhau, không bằng hẳn.
 
-## Poster v5 (2026-12-03, bản tiếng Việt, trước bản nộp cuối)
+## Bản tiếng Việt (2026-12-03)
 
-[`F-OAL_Poster_A2_v5.pptx`](F-OAL_Poster_A2_v5.pptx) (ảnh: [`F-OAL_Poster_A2_v5_preview.png`](F-OAL_Poster_A2_v5_preview.png)).
-Sửa theo góp ý trên v4: ít chữ hơn (1.249 → khoảng 1.115 từ), tên mục 01, 02 ngắn lại, Hình 1 ghi tên hình gốc,
+[`F-OAL_Poster_A2_VI.pptx`](F-OAL_Poster_A2_VI.pptx) (ảnh: [`F-OAL_Poster_A2_VI_preview.png`](F-OAL_Poster_A2_VI_preview.png)).
+ít chữ hơn (1.249 → khoảng 1.115 từ), tên mục 01, 02 ngắn lại, Hình 1 ghi tên hình gốc,
 "Fig. 3" ghi rõ là hình của paper, điểm mạnh 1 thêm DTD, điểm mạnh 2 thêm DER++ (P10), điểm mạnh 3 so tốc độ
 và bộ nhớ với phương pháp khác (F-OAL không nhanh hơn trên đặc trưng trích sẵn), hướng 1 viết bằng 2 bước chữ.
 
 ```bash
-POSTER_THEME=classic python scripts/build_poster_assets_v2.py
-POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
+POSTER_THEME=classic python scripts/build_poster_assets.py
+POSTER_THEME=classic python scripts/build_poster_a2.py poster/F-OAL_Poster_A2_VI.pptx
 ```
 
-Số mới trong v5:
+Số mới:
 
 | Số trên poster | Run W&B | Nguồn |
 |---|---|---|
@@ -42,95 +42,6 @@ khớp ER của bản tái lập (16,7%, `xlcme1c3`) trong ±5 điểm. Cả 3 s
 giữ nguyên. Trên DTD (40 ảnh/lớp) hai cách ôn lại học kém hẳn trong một lượt: quên 52,4% (ER) và 67,1% (DER++),
 F-OAL 8,2% (`1zjq4hlj`); không đưa lên poster vì một lượt với ít ảnh bất lợi cho SGD. Run từng seed (18 run)
 nằm offline ở `F-OAL-poster-wandb/p10/`, chưa sync.
-
-## Poster v4 (2026-12-02 — bản nháp cũ, lưu trong Git history)
-
-`F-OAL_Poster_A2_v4.pptx` (ảnh: `F-OAL_Poster_A2_v4_preview.png`; đã dọn khỏi nhánh `main` để chỉ giữ bản nộp `v5`, có thể xem lại trong Git history).
-Nội dung như v3, thêm: Bảng 1 viết lại cho dễ hiểu (dòng chú thích γ, D; mỗi giới hạn nói bằng chữ thường,
-double descent và hệ số quên λ được giải thích ngay trong dòng); Điểm mạnh 2 nói rõ không giữ ảnh hay đặc trưng
-cũ nào; màu dịu hơn và font Cambria cho cả poster (`scripts/poster_theme.py`, theme `classic`).
-
-```bash
-POSTER_THEME=classic python scripts/build_poster_assets_v2.py   # -> poster/assets_v2/theme_classic/
-POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
-```
-
-## Poster v3 (sau P9, 2026-12-02 — bản nháp cũ, lưu trong Git history)
-
-`F-OAL_Poster_A2_v3.pptx` (ảnh: `F-OAL_Poster_A2_v3_preview.png`; lưu trong Git history),
-dựng bằng `python scripts/build_poster_a2_v2.py`.
-Thay đổi so với v2:
-
-* Điểm yếu 2 đổi từ "nhãn thay đổi giữa luồng" (ngoài bài toán OCIL; NCM, SLDA cũng tụt) sang
-  "backbone đóng băng", kiểm bằng P9 (đăng ký trước, `results/poster/p9_frozen_ceiling/`).
-  Hướng 2 đổi từ hệ số quên λ sang fine-tune ViT trên task 1 rồi đóng băng (như APER, RanPAC Phase 1).
-  Thí nghiệm đổi nhãn (P8, P5) chuyển xuống Bảng 1, dòng "Nhãn đổi giữa luồng (ngoài OCIL)".
-* Bảng 1: dòng "Chiếu N(0, 1)" sửa thành "Paper không ghi phương sai phép chiếu" (code gốc dùng
-  Kaiming uniform, nên đây là lỗi mô tả, không phải lỗi phương pháp). Dòng "Điểm số phụ thuộc backbone"
-  chuyển lên hình 3 (phải).
-* Giới hạn của P9: chỉ một tập xa (ImageNet-R); trần chạy 1 lần, công thức cố định, không chỉnh;
-  hướng 2 phá luật một lượt ở task 1; Aircraft chưa có trần nên chỉ nói "đổi head +4, đổi backbone +16".
-
-| Số trên v3 | Run | Ghi chú |
-|---|---|---|
-| Điểm yếu 2: cách trần 7,3 / 15,8; A_last 85,7 / 93,0 / 70,1 / 85,8 | `7vxtw5kg` (P9 CIFAR-100), `mgdaw99i` (P9 ImageNet-R) | `gap_ceiling_minus_A_mean`, `A_frozen_a_last_mean`, `C_ceiling_a_last_mean` |
-| Hướng 2: +4,4 (ImageNet-R), +1,0 (CIFAR-100); 74,4 / 86,7 | như trên | `gain_B_minus_A_mean`, `B_adapt_task1_a_last_mean` |
-| Hình 3 phải: Aircraft F-OAL 54,5, RanPAC 56,4, SLDA 58,5 | `wb2rsfl3` (P2_head_swap_aircraft) | `*/a_last_mean` |
-| Hình 3 phải: in1k 41,0, DINOv2 70,4 | `tywxbku2` (P3_backbone_swap_aircraft) | `foal/a_last_mean` theo backbone |
-| Bảng 1: đổi nhãn 56,3 / 48,1 / 53,1 / 70,0; thiệt 3,3 | `huy3g0s0`, `zk1h1abj` | `*/stage2_all`, `*/final_all_domains` |
-
-Run P9 chi tiết (12 run theo nhánh/seed + 2 run trần): `results/poster/p9_frozen_ceiling/RESULTS.md`.
-
-## 0. Poster gộp (v2 — bản nháp cũ, lưu trong Git history)
-
-Poster A2 dọc, 1 slide: `F-OAL_Poster_A2_v2.pptx` (ảnh: `F-OAL_Poster_A2_v2_preview.png`; lưu trong Git history). Gộp poster lab2 (`F-OAL_Critical_Analysis_Poster_A2.pptx`, [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](../docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) với các thí nghiệm P0–P8 bên dưới.
-
-Dựng lại bản nộp hiện hành (`v5`, cần `python-pptx`, `matplotlib`, `Pillow`; preview PNG xuất qua PowerPoint trên Windows):
-
-```bash
-POSTER_THEME=classic python scripts/build_poster_assets_v2.py   # hình và công thức -> poster/assets_v2/theme_classic/
-POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
-```
-
-Luận điểm: F-OAL ít quên, nhưng nghiêng về lớp nhiều ảnh (trục I) và chậm theo nhãn mới (trục II).
-
-Cách viết: mỗi khẳng định chỉ nói đúng phạm vi đã đo. Công thức ‖ŵ_c‖ ≈ … ghi rõ là mô hình đơn giản (tâm lớp trực giao, nhiễu đều), phương trình (ΦᵀΦ+γI)ŵ_c = N_c μ̂_c mới là cái luôn đúng. H1 của trục I không ghi "đặt trước khi chạy" vì commit cùng lúc với kết quả; trục II ghi rõ thứ tự P5 (bác bỏ) rồi mới đến P8. 80 batch trong 0,99^80 là cả giai đoạn 2 của P8 (800 ảnh, batch 10).
-
-| Phần | Nội dung | Nguồn |
-|---|---|---|
-| 02 Điểm mạnh | S1 RLS = ridge; S2 bộ nhớ và thời gian; S3 FF + chiếu phi tuyến | P1, P2, Table 4 (lab2) |
-| 03 Trục I | Lệch lớp: công thức, FD1, bác bỏ H1 | lab2 E1 (`results/lab2_empirical/e1_longtail/`), kiểm chéo P4 |
-| 04 Trục II | Nhãn đổi giữa luồng, hệ số quên λ (FD2) | P8, đối chứng P5 |
-| Bảng 1 | γ/D chọn trên test, Θ(D²) và double descent, chiếu N(0, 1), backbone, float32 | P6, lab2 E3, C1, P3, P7 |
-
-So với poster lab2: trục II cũ (Θ(D²), double descent, γ_auto) chuyển xuống Bảng 1 vì chỉ vỡ khi γ = 10⁻³ (paper dùng γ = 1) và lưới E3 chỉ có seed 42 (`results/lab2_empirical/e3_scaling_gamma/cifar100/e3_grid_runs.csv`); ở D = 1000 (chế độ ít mẫu V = 1.600), γ_auto ngang γ = 1 (87,74 so với 87,71). Trục I giữ nguyên số của lab2, thêm: công thức ‖w_c‖ chỉ gần tỉ lệ N_c khi lớp ít ảnh; β = 0,65, τ = 0,55 là hằng số trong `scripts/run_lab2_longtail.py` (không chọn trên validation); FD1 chưa chạy Aircraft.
-
-### Số trên poster v2 → run W&B
-
-| Số | Run | Ghi chú |
-|---|---|---|
-| S1: W lệch 7,4·10⁻¹⁰, dự đoán trùng 100% | `nsindbbk` (P1_rls_equals_ridge) | `cifar100/relative_frobenius_diff`, `test_prediction_agreement` |
-| S1: quên 5,2% vs ER 16,7% | `3v53tmq5`, `xlcme1c3` | run tái lập CIFAR-100 |
-| S2: 28 s cả luồng CIFAR-100 | `s3cbnbat` (P2_head_swap_cifar100) | `foal/seconds_mean` = 27,6 |
-| S3: +10,6 DTD, +6,5 Aircraft | `2qksp3kv` | ablation Table 4 |
-| Trục I: 87,5 → 26,6, r = +0,89; tụt 49,6 (ρ = 50), 60,8 (ρ = 100); E1 Ā 72,8 | `g34o8awx` | lab2 E1 vanilla, `e1_longtail_summary.json` |
-| Trục I: FD1 69,3; chỉ chuẩn hoá 55,1 | `fqahbyt4`, `kafjjzio` | lab2 E1 |
-| Trục I: kiểm chéo Ā 72,4, lớp hiếm 26,1 | `fim2gobp` (P4_class_imbalance_cifar100) | `foal/rho100/{a_avg,few}` |
-| Trục I: Aircraft 26,1 → 34,6 | `gsskpowl` (P4_class_imbalance_aircraft) | `foal/rho100/a_avg`, `foal_air/rho100/a_avg` |
-| Trục II: 56,3 vs 70,0; đổi nhãn 33 vs 61; đoán nhãn cũ 36% | `huy3g0s0` (P8_label_swap_dtd) | `foal/*`, `foal_lam0.99/*` |
-| Trục II: 68,8 vs 65,4 (mất 3,3) | `zk1h1abj` (P5_domain_drift_dtd) | `*/final_all_domains` |
-| Bảng 1: lạc quan 4,5 / 2,4; GCV | `j2oi0qze`, `kvkijtum` (P6) | `optimism/mean`, `gcv_D1000/a_avg_mean` |
-| Bảng 1: α = 2,11; 72,6% ở D = 2000, γ = 10⁻³ | `nbr04hu5`, `kyj36qk9` | lab2 E3, seed 42 |
-| Bảng 1: DINOv2 64,2 → 79,8; in1k −6,7…−14,2 | `tywxbku2` (P3) và 2 run P3 còn lại | `gain/*`, `loss/*` |
-| Bảng 1: float32 8,1 vs 90,5 | `gmd10cim`, `quyy8ena` (P7) | `D1000/gamma0.001/*` |
-
-## Poster riêng v1 (layout B — bản nháp cũ, lưu trong Git history)
-
-Poster A2 dọc, 1 slide: `poster_foal_nhom12.pptx` (ảnh: `poster_foal_nhom12.png`, script Node.js `build_poster_b.js`; đã dọn khỏi nhánh `main`, lưu trong Git history).
-
-Luận điểm v1: F-OAL không quên và rất nhẹ, nhưng điểm số đến từ backbone và gãy khi dữ liệu lệch lớp.
-
-Mọi số là trung bình 3 seed (42, 123, 2026) trên ViT-B/16 `augreg2_in21k_ft_in1k` như paper, cùng luồng class-incremental và thứ tự lớp với phần reproduce. Baseline (NCM, SLDA, RanPAC, trọng số lớp kiểu AIR, RLS có hệ số quên) tự cài từ công thức trong paper của họ: [`src/foal/poster/heads.py`](../src/foal/poster/heads.py), có test trong [`tests/test_poster_heads.py`](../tests/test_poster_heads.py).
 
 ## 1. Thí nghiệm P0–P8
 

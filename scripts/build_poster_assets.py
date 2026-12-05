@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Figures and formula plates for the merged A2 poster (v2).
+"""Figures and formula plates for the merged A2 poster.
 
-Copy of ``build_poster_assets.py`` (lab2 poster) with three changes:
+Based on the Lab 2 poster asset builder, with three changes:
 * every figure is drawn at the size it is placed on the poster, so the font sizes set
   here are the printed sizes (ticks >= 12 pt, titles 14 pt);
 * Axis I keeps two panels (tail accuracy vs rho, weight norms vs class rank);
@@ -9,10 +9,10 @@ Copy of ``build_poster_assets.py`` (lab2 poster) with three changes:
   read from ``results/poster``. Since P9 (2026-12-01) weakness 2 is the frozen backbone:
   ``eq_axis2_frozen.png`` and ``axis2_frozen.png`` (P9 + P2/P3 Aircraft); the P8 assets stay.
 
-Outputs go to ``poster/assets_v2/``; the lab2 assets in ``poster/assets/`` are untouched.
+Outputs go to ``poster/assets_a2/``; the lab2 assets in ``poster/assets/`` are untouched.
 
 Usage:
-    python scripts/build_poster_assets_v2.py
+    python scripts/build_poster_assets.py
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 import numpy as np  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = REPO_ROOT / "poster" / "assets_v2"
+OUT_DIR = REPO_ROOT / "poster" / "assets_a2"
 E1_JSON = REPO_ROOT / "results" / "lab2_empirical" / "e1_longtail" / "cifar100" / "e1_longtail_summary.json"
 P5_JSON = REPO_ROOT / "results" / "poster" / "p5_domain_drift" / "summary.json"
 P8_JSON = REPO_ROOT / "results" / "poster" / "p8_label_swap" / "summary.json"
@@ -324,7 +324,7 @@ def axis2_frozen_figure(w_mm: float, h_mm: float) -> Path:
 
 
 def main() -> None:
-    """Build every v2 asset at its placed size (sizes must match build_poster_a2_v2.py)."""
+    """Build every asset at its placed size (sizes must match build_poster_a2.py)."""
     configure_matplotlib()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pipeline_schematic(203, 76)

@@ -1,14 +1,14 @@
-# KỊCH BẢN TRÌNH BÀY & BỘ 15 CÂU HỎI VẤN ĐÁP POSTER WORKSHOP (BẢN NỘP CHÍNH THỨC `v5`)
+# KỊCH BẢN TRÌNH BÀY & BỘ 15 CÂU HỎI VẤN ĐÁP POSTER WORKSHOP
 
-> **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Tài liệu Poster `poster/README.md`](../poster/README.md) | [Poster A2 `v5` (`.pptx`)](../poster/F-OAL_Poster_A2_v5.pptx) | [Kết quả `P9` Frozen Ceiling](../results/poster/p9_frozen_ceiling/RESULTS.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
+> **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Tài liệu Poster `poster/README.md`](../poster/README.md) | [Poster A2 (`.pptx`)](../poster/F-OAL_Poster_A2_VI.pptx) | [Kết quả `P9` Frozen Ceiling](../results/poster/p9_frozen_ceiling/RESULTS.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
 >
 > **Học phần:** Nhập môn Học máy (*Introduction to Machine Learning*) — Trường ĐHKHTN, ĐHQG-HCM (HCMUS)
 > **Nhóm 12:** **Nguyễn Cao Bản · Võ Thái Thành · Phan Thế Phong** (`24122014 · 24122029 · 24122050`)
-> **Poster treo tại Workshop:** [`poster/F-OAL_Poster_A2_v5.pptx`](../poster/F-OAL_Poster_A2_v5.pptx) (1 slide khổ dọc `Portrait A2`, `420 × 594 mm`, `theme_classic`).
+> **Poster treo tại Workshop:** [`poster/F-OAL_Poster_A2_VI.pptx`](../poster/F-OAL_Poster_A2_VI.pptx) (1 slide khổ dọc `Portrait A2`, `420 × 594 mm`, `theme_classic`).
 
 ---
 
-## 1. Kịch Bản Pitch 3 Phút 30 Giây Đứng Cạnh Poster `v5` (Chia Đều Cho 3 Thành Viên)
+## 1. Kịch Bản Pitch 3 Phút 30 Giây Đứng Cạnh Poster (Chia Đều Cho 3 Thành Viên)
 
 ### Thành viên 1 (0:00 – 1:10) — Kiến trúc F-OAL & Ba Điểm Mạnh Được Bảo Chứng (Ô `01` & `02`)
 * *(Chỉ vào Hình 1 ở Ô `01`)*:
@@ -84,12 +84,12 @@
     - **Đáp:** Cả F-OAL và RanPAC đều giải bài toán Ridge trên phép chiếu ngẫu nhiên đóng băng, nhưng RanPAC mở rộng chiều chiếu lớn hơn ($M = 10{,}000$ với ReLU), tự chọn $\lambda$ thích nghi trên 20% dữ liệu huấn luyện và không bị ép vào $D = 1{,}000, \gamma = 1$. Kết quả này củng cố luận điểm: sức mạnh chính đến từ không gian đặc trưng pretrain + nghiệm Ridge, không phải thiết kế độc nhất của hàm Sigmoid hay $D=1{,}000$.
 
 13. **Hỏi: Lỗi thiếu phương sai phép chiếu ở `C1` là lỗi của phương pháp F-OAL hay lỗi trình bày của bài báo?**
-    - **Đáp:** Là **lỗi mô tả trong bài báo**, không phải lỗi thuật toán gốc — nhóm đã ghi nhận rất công bằng trên Bảng 1 của Poster `v5`. Mã nguồn tác giả dùng `nn.Linear(768, 1000, bias=False)` mặc định của PyTorch (Kaiming uniform $\sigma_P^2 = \frac{1}{3\cdot 768}$ nên `0%` bão hòa), nhưng văn bản bài báo trang 4 chỉ viết lấy mẫu từ *"normal distribution"* mà bỏ quên hệ số $1/d_{\text{in}}$, khiến bất kỳ ai cài độc lập theo chữ $\mathcal{N}(0, 1)$ đều bị bão hòa `>81%` Sigmoid và mất `16–19` điểm trên DTD/Aircraft.
+    - **Đáp:** Là **lỗi mô tả trong bài báo**, không phải lỗi thuật toán gốc — nhóm đã ghi nhận rất công bằng trên Bảng 1 của Poster. Mã nguồn tác giả dùng `nn.Linear(768, 1000, bias=False)` mặc định của PyTorch (Kaiming uniform $\sigma_P^2 = \frac{1}{3\cdot 768}$ nên `0%` bão hòa), nhưng văn bản bài báo trang 4 chỉ viết lấy mẫu từ *"normal distribution"* mà bỏ quên hệ số $1/d_{\text{in}}$, khiến bất kỳ ai cài độc lập theo chữ $\mathcal{N}(0, 1)$ đều bị bão hòa `>81%` Sigmoid và mất `16–19` điểm trên DTD/Aircraft.
 
 14. **Hỏi: Kiểm chứng `P0` ở chân trang dùng để đảm bảo điều gì?**
     - **Đáp:** Vì các thí nghiệm `P1–P10` chạy trên **bộ nhớ đệm đặc trưng ViT đóng băng** để tiết kiệm GPU và đảm bảo mọi head so sánh đúng trên cùng 1 tensor đặc trưng, `P0` (`08stysqe`) kiểm tra chéo 9 runs `A0` (3 seeds × 3 tập dữ liệu) giữa chạy từ ảnh thô gốc và chạy từ cache — xác nhận khớp `9/9` runs với sai số $\le 0,01$ điểm phần trăm trước khi chấp nhận bất kỳ kết quả `P1–P10` nào.
 
 15. **Hỏi: Nếu triển khai F-OAL cho một ứng dụng thực tế (ví dụ phân loại ảnh y tế có lệch lớp và xa ImageNet), nhóm sẽ đề xuất kiến trúc nào?**
-    - **Đáp:** Kết hợp trực tiếp **cả 2 hướng phát triển** của Poster `v5` trên nền `float64` với $\gamma$ chọn qua GCV (hoặc $\gamma=1$):
+    - **Đáp:** Kết hợp trực tiếp **cả 2 hướng phát triển** của Poster trên nền `float64` với $\gamma$ chọn qua GCV (hoặc $\gamma=1$):
       1. Dùng backbone tiền huấn luyện mạnh gần miền nhất (hoặc **fine-tune ViT / LoRA ở Task 1** rồi đóng băng như Hướng 2 — tăng mạnh nhất khi xa ImageNet).
       2. Thay tầng RLS gốc bằng **`BalancedOnlineRidgeRLS` (Hướng 1)** để chống sụp đổ các lớp bệnh hiếm mà vẫn giữ nguyên ưu điểm 1-pass và không cần lưu ảnh bệnh nhân (bảo vệ quyền riêng tư y tế).
