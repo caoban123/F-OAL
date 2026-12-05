@@ -1,5 +1,7 @@
 # Poster: Critical Analysis + Empirical Demonstration (Nhóm 12)
 
+> **Điều hướng nhanh:** [← Trang chủ `README.md`](../README.md) | [Kịch bản Bảo vệ Poster Workshop (`v5`)](../docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | [Checklist Giảng viên](../docs/TEACHER_COMPLIANCE_CHECKLIST.md) | [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg)
+
 ## Poster v5 (2026-12-03, bản nộp dự kiến)
 
 [`F-OAL_Poster_A2_v5.pptx`](F-OAL_Poster_A2_v5.pptx) (ảnh: [`F-OAL_Poster_A2_v5_preview.png`](F-OAL_Poster_A2_v5_preview.png)).

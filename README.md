@@ -1,4 +1,4 @@
-# F-OAL: Tái lập Thực nghiệm Đa Miền, Phân tích Phản biện Lý thuyết & Giải pháp Giải tích Không Lưu Mẫu
+# F-OAL: Tái lập Thực nghiệm Đa Miền, Phân tích Phản biện Lý thuyết & Kiểm chứng Poster A2
 
 [![CI (CPU Unit & Reproducibility Tests)](https://github.com/caoban123/F-OAL/actions/workflows/ci.yml/badge.svg)](https://github.com/caoban123/F-OAL/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-0F2942)
@@ -6,7 +6,7 @@
 ![Paradigm](https://img.shields.io/badge/OCIL-Forward--Only%20%7C%20Zero--Replay-0284C7)
 
 > **Đồ án Môn học:** Nhập môn Học máy (*Introduction to Machine Learning*) — Khoa Công nghệ Thông tin, Trường ĐHKHTN, ĐHQG-HCM (HCMUS)
-> **Nhóm thực hiện:** **Nguyễn Cao Bản · Nguyễn Thái Thành · Phan Thế Phong** (`MSSV: 24122014 · 24122029 · 24122050`)
+> **Nhóm thực hiện (Nhóm 12):** **Nguyễn Cao Bản · Võ Thái Thành · Phan Thế Phong** (`MSSV: 24122014 · 24122029 · 24122050`)
 > **Bài báo gốc:** Huiping Zhuang\*, Yuchen Liu\*, Run He, Kai Tong, Ziqian Zeng, Cen Chen, Yi Wang, Lap-Pui Chau — *"F-OAL: Forward-only Online Analytic Learning with Fast Training and Low Memory Footprint in Class Incremental Learning"*, **NeurIPS 2024** ([Proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/48ffa38c13078d6ce26b328e7f373243-Abstract-Conference.html) · [PDF](https://papers.neurips.cc/paper_files/paper/2024/file/48ffa38c13078d6ce26b328e7f373243-Paper-Conference.pdf) · [Mã nguồn tác giả](https://github.com/liuyuchen-cz/F-OAL)).
 
 ---
@@ -15,36 +15,36 @@
 
 ### A. Trung tâm Báo cáo Trực tuyến Weights & Biases (`hcmus-foal-reproduction`)
 
-Toàn bộ thực nghiệm của dự án được quản lý tập trung trên một W&B Project công khai duy nhất: **[`hcmus-foal-reproduction`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction)**. Để thuận tiện nhất khi chấm bài, nhóm tổ chức thành **2 chế độ xem đồng bộ**:
-* **Xem Báo cáo Tổng hợp & Đồ thị So sánh Đa Mô hình (Khuyên dùng đầu tiên):** Nhấp vào **4 trang W&B Report công khai** dưới đây (mỗi biểu đồ đã khóa sẵn đúng bộ lọc thực nghiệm, hiển thị đầy đủ trên mọi trình duyệt không cần đăng nhập).
-* **Xem Chi tiết Từng Lượt chạy Đơn lẻ (`Overview`, `Charts`, `Logs`, `Artifacts`):** Nhấp vào từng mã Run ở **[Mục 6](#6-hệ-thống-đăng-ký-thực-nghiệm-wb--kiểm-toán-nguồn-gốc-provenance)** (Workspace đã được chuẩn hóa mở sẵn mục `Charts` tự động ở Trang 1 và đồng bộ đầy đủ khóa `summary/*_pct` để không xảy ra hiện tượng khung biểu đồ trống).
+Toàn bộ thực nghiệm từ Lab 1 (Tái lập) đến Lab 2 & Poster A2 (`E1`, `E3`, `P0–P10`) được quản lý tập trung trên một W&B Project công khai duy nhất: **[`hcmus-foal-reproduction`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction)**. Để thuận tiện nhất khi chấm bài, hệ thống cung cấp **2 chế độ xem đồng bộ**:
+* **Xem Báo cáo Tổng hợp & Đồ thị Đối sánh Đa Mô hình (Khuyên dùng đầu tiên):** Mở **4 trang W&B Report công khai** dưới đây (mỗi biểu đồ đã khóa bộ lọc cố định, xem đầy đủ không cần đăng nhập).
+* **Xem Chi tiết Từng Lượt chạy Đơn lẻ (`Overview`, `Charts`, `Logs`, `Artifacts`):** Nhấp vào từng mã Run ở **[Mục 6](#6-hệ-thống-đăng-ký-thực-nghiệm-wb--kiểm-toán-nguồn-gốc-provenance)** (Workspace đã chuẩn hóa mục `Charts` tự động ở Trang 1 và đồng bộ đầy đủ khóa `summary/*_pct`).
 
 | STT | Chuyên đề Báo cáo Trực tuyến (Public W&B Reports) | Tập dữ liệu / Chặng | Đường dẫn Trực tiếp |
 | :---: | :--- | :---: | :--- |
 | **1** | **Tái lập Kết quả, So sánh Baselines & Chuỗi Chẩn đoán C1–C3** | **CIFAR-100** *(Core Scope)* | [Mở W&B Report CIFAR-100](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-T-i-l-p-k-t-qu-v-ph-n-t-ch-th-c-nghi-m-tr-n-b-d-li-u-CIFAR-100--VmlldzoxODI2NDExMA) |
 | **2** | **Tái lập Thực nghiệm, Baselines & Phân tích Ablation Đa Seed** | **DTD** *(Cross-Domain)* | [Mở W&B Report DTD](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-T%C3%A1i-l%E1%BA%ADp-th%E1%BB%B1c-nghi%E1%BB%87m-v%C3%A0-ph%C3%A2n-t%C3%ADch-ablation-tr%C3%AAn-DTD--VmlldzoxODI3ODAxMQ) |
 | **3** | **Thí nghiệm Loại bỏ Thành phần (Table 4) & Kiểm soát C1–C3** | **FGVC-Aircraft** *(Fine-Grained)* | [Mở W&B Report FGVC-Aircraft](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Th%C3%AD-nghi%E1%BB%87m-lo%E1%BA%A1i-b%E1%BB%8F-th%C3%A0nh-ph%E1%BA%A7n-tr%C3%AAn-FGVC-Aircraft--VmlldzoxODI3NTM0Mg) |
-| **4** | **Phản biện Lý thuyết & Thực nghiệm Lab 2 (`Long-Tail` & `Scaling`)** | **Lab 2** *(152 Runs, `FD1` & `FD2`)* | [Mở W&B Report Lab 2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Ph%C3%A2n-t%C3%ADch-Ph%E1%BA%A3n-bi%E1%BB%87n-L%C3%BD-thuy%E1%BA%BFt-Th%E1%BB%B1c-nghi%E1%BB%87m-Lab-2-Long-Tail-Scaling--VmlldzoxODM1OTE5Mg) |
+| **4** | **Giải thích Poster A2: Học một lượt, ít quên, nhưng dựa trên hai giả định ngầm** | **Lab 2 & Poster (`E1/E3` + `P0–P10`)** | [Mở W&B Report Poster A2 & Lab 2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg) |
 
 ### B. Bảng Ánh xạ Toàn bộ Học liệu Theo Cấu trúc Đánh giá HCMUS
 
 | Chặng Đồ án | Trọng tâm Khoa học & Kỹ thuật | Mã nguồn Chính | Tài liệu Báo cáo & Sản phẩm Nộp |
 | :--- | :--- | :--- | :--- |
-| **Checklist Tuân thủ** | Đối chiếu 13 tiêu chí bắt buộc của HCMUS Lab Book | Toàn bộ repo `main` | [`docs/TEACHER_COMPLIANCE_CHECKLIST.md`](docs/TEACHER_COMPLIANCE_CHECKLIST.md) · [`docs/hcmus_core_scope_matrix.md`](docs/hcmus_core_scope_matrix.md) |
+| **Checklist Tuân thủ** | Đối chiếu 13 tiêu chí bắt buộc của HCMUS Lab Book trên `main` | Toàn bộ repo `main` | [`docs/TEACHER_COMPLIANCE_CHECKLIST.md`](docs/TEACHER_COMPLIANCE_CHECKLIST.md) · [`docs/hcmus_core_scope_matrix.md`](docs/hcmus_core_scope_matrix.md) |
 | **Clean-Room Core** | Tự hiện thực F-OAL từ công thức bài báo (`FrozenViT`, `FF`, `SP`, `Woodbury RLS`) | [`src/foal/`](src/foal/) · [`tests/`](tests/) | [`README_IMPLEMENTATION.md`](README_IMPLEMENTATION.md) · [`docs/repository_structure.md`](docs/repository_structure.md) |
 | **Lab 1 — Tái lập & Mở rộng** | Headline Table 2 + Multi-Seed Table 4 (36 runs) + Chẩn đoán C0–C3 trên **CIFAR-100, DTD, Aircraft** | [`scripts/reproduce_cifar100.py`](scripts/reproduce_cifar100.py) · [`configs/`](configs/) | [`docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md`](docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md) · [`docs/dtd_ablation_report.md`](docs/dtd_ablation_report.md) · [`docs/aircraft_ablation_report_vi.md`](docs/aircraft_ablation_report_vi.md) |
-| **Milestone 3 — Critical Analysis** | Kiểm toán 5 giả định ẩn, 5 lỗi nội tại PDF, 3 điểm mạnh (`S1–S3`), 3 điểm yếu (`L1–L3`) & 3 giải pháp (`FD1–FD3`) | — | [`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md) · [`docs/Limitations_2.md`](docs/Limitations_2.md) |
-| **Lab 2 — Empirical Demo** | Hiện thực giải pháp 0-replay `BalancedOnlineRidgeRLS` (`FD1`) & `Trace-Scaled Ridge` (`FD2`); 54 runs `E1` + 98 runs `E3` | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) · [`scripts/run_lab2_longtail.py`](scripts/run_lab2_longtail.py) | [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md) · [`notebooks/foal_lab2_empirical_demonstration.ipynb`](notebooks/foal_lab2_empirical_demonstration.ipynb) |
-| **Poster Workshop** | Poster khoa học **1 slide `Portrait A2 (420 × 594 mm)`** chuẩn mù màu + Kịch bản bảo vệ 3.5 phút | [`scripts/build_poster_a2_pptx.py`](scripts/build_poster_a2_pptx.py) | **[`poster/F-OAL_Critical_Analysis_Poster_A2.pptx`](poster/F-OAL_Critical_Analysis_Poster_A2.pptx)** · [`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) |
+| **Milestone 3 — Critical Analysis** | Kiểm toán giả định ẩn, lỗi nội tại PDF, điểm mạnh (`S1–S3`), hạn chế lý thuyết & luật bác bỏ đặt trước khi chạy | — | [`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md) · [`poster/README.md`](poster/README.md) · [`docs/Limitations_2.md`](docs/Limitations_2.md) |
+| **Lab 2 — Empirical Demo (`E1/E3` + `P0–P10`)** | Thực nghiệm **Long-Tail (`E1`, `P4`)**, **Frozen Backbone Ceiling (`P9`, ImageNet-R vs CIFAR-100)**, **Head/Backbone/Replay Swaps (`P2`, `P3`, `P10` ER & DER++)**, **Scaling/GCV/Float32/Drift (`E3`, `P5–P8`)** | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) · [`src/foal/poster/`](src/foal/poster/) · [`scripts/poster/`](scripts/poster/) | [`poster/README.md`](poster/README.md) · [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md) · [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md) |
+| **Poster Workshop (Bản nộp chính thức `v5`)** | Poster khoa học **1 slide `Portrait A2 (420 × 594 mm)`** bản `v5` (`theme_classic`, Cambria) + Kịch bản bảo vệ 3.5 phút & 15 câu vấn đáp | [`scripts/build_poster_a2_v2.py`](scripts/build_poster_a2_v2.py) · [`scripts/build_poster_assets_v2.py`](scripts/build_poster_assets_v2.py) | **[`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)** · [`poster/F-OAL_Poster_A2_v5_preview.png`](poster/F-OAL_Poster_A2_v5_preview.png) · [`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) |
 
 ### Mục lục Nội dung
 1. [Kiến trúc Hệ thống, Cấu trúc Mã nguồn & Thư viện Phụ trợ](#1-kiến-trúc-hệ-thống-cấu-trúc-mã-nguồn--thư-viện-phụ-trợ)
 2. [Hướng dẫn Cài đặt & Chạy Lại Nhanh (Quick Start)](#2-hướng-dẫn-cài-đặt--chạy-lại-nhanh-quick-start)
 3. [Giới thiệu Toàn diện & Nền tảng Toán học Bài báo F-OAL (NeurIPS 2024)](#3-giới-thiệu-toàn-diện--nền-tảng-toán-học-bài-báo-f-oal-neurips-2024)
 4. [Giai đoạn I — Kết quả Tái lập Thực nghiệm & Giải mã Chênh lệch Đa Tập Dữ Liệu](#4-giai-đoạn-i--kết-quả-tái-lập-thực-nghiệm--giải-mã-chênh-lệch-đa-tập-dữ-liệu)
-5. [Giai đoạn II — Phân tích Phản biện Lý thuyết, Thực nghiệm Lab 2 & Poster A2](#5-giai-đoạn-ii--phân-tích-phản-biện-lý-thuyết-thực-nghiệm-lab-2--poster-a2)
+5. [Giai đoạn II — Phân tích Phản biện, Thực nghiệm `E1/E3` & `P0–P10` và Poster A2 (`v5`)](#5-giai-đoạn-ii--phân-tích-phản-biện-thực-nghiệm-e1e3--p0p10-và-poster-a2-v5)
 6. [Hệ thống Đăng ký Thực nghiệm W&B & Kiểm toán Nguồn gốc (Provenance)](#6-hệ-thống-đăng-ký-thực-nghiệm-wb--kiểm-toán-nguồn-gốc-provenance)
-7. [Bản đồ Toàn bộ Tài liệu Chuyên sâu (`docs/*.md`) & Tài liệu Tham khảo](#7-bản-đồ-toàn-bộ-tài-liệu-chuyên-sâu-docsmd--tài-liệu-tham-khảo)
+7. [Bản đồ Toàn bộ Tài liệu Chuyên sâu (`docs/*.md`, `poster/`) & Tài liệu Tham khảo](#7-bản-đồ-toàn-bộ-tài-liệu-chuyên-sâu-docsmd-poster--tài-liệu-tham-khảo)
 
 ---
 
@@ -58,6 +58,7 @@ flowchart LR
         D1["CIFAR-100 (uoft-cs/cifar100)"]
         D2["DTD (tanganke/dtd)"]
         D3["FGVC-Aircraft (HF Split)"]
+        D4["ImageNet-R (axiong/imagenet-r, P9)"]
     end
 
     subgraph Core["2. Lõi F-OAL Tự Hiện thực (src/foal/)"]
@@ -68,23 +69,26 @@ flowchart LR
         B --> FF --> SP --> RLS
     end
 
-    subgraph Lab2["3. Mở rộng Phản biện & Giải pháp Lab 2"]
-        FD1["BalancedOnlineRidgeRLS (FD1: Weighted Woodbury + Norm Calib.)"]
-        FD2["Trace-Scaled Adaptive Ridge (FD2: γ_auto không cần val)"]
+    subgraph Lab2["3. Hệ thống Phản biện & Giải pháp (Lab 2 + P0–P10)"]
+        FD1["Hướng 1: BalancedOnlineRidgeRLS & AIR (E1, P4)"]
+        FD2["Hướng 2: First-Task ViT Fine-Tune + Freeze (P9)"]
+        COMP["Đối chứng Độc lập: NCM, SLDA, RanPAC, ER, DER++, GCV, λ-RLS (P1–P10)"]
         SP --> FD1
-        SP --> FD2
+        B --> FD2
+        FF --> COMP
     end
 
-    subgraph Eval["4. Đánh giá, Kiểm toán & Học liệu"]
+    subgraph Eval["4. Đánh giá, Kiểm toán & Poster A2"]
         M["Metrics (A_bar, A_last, F_past, F_code)"]
-        WB["W&B Project (4 Public Reports + Provenance v0)"]
-        PT["Portrait A2 Poster (.pptx)"]
+        WB["W&B Project (4 Reports + Lab 1 + Lab 2 + 22 Poster Summary Runs)"]
+        PT["Portrait A2 Poster v5 (.pptx)"]
     end
 
     Data --> B
     RLS --> M
     FD1 --> M
     FD2 --> M
+    COMP --> M
     M --> WB
     M --> PT
 ```
@@ -94,23 +98,24 @@ flowchart LR
 * **[`src/foal/`](src/foal/) — Lõi thuật toán tự hiện thực hoàn toàn từ mô tả toán học của bài báo:**
   * [`backbone.py`](src/foal/backbone.py) & [`feature_fusion.py`](src/foal/feature_fusion.py): Nạp ViT-B/16 đóng băng và hợp nhất trung bình cộng CLS token qua 12 khối Transformer kèm `LayerNorm` cuối ($d_{\text{in}} = 768$).
   * [`projection.py`](src/foal/projection.py): Phép chiếu ngẫu nhiên cố định $\boldsymbol{\phi}(x) = \sigma(\mathbf{h}\mathbf{P})$ hỗ trợ 3 chế độ kiểm soát phương sai (`P0` Gaussian chuẩn, `P1` Official Uniform, `P2` Gaussian khớp phương sai).
-  * [`rls.py`](src/foal/rls.py) & [`model.py`](src/foal/model.py): Bộ phân loại giải tích `OnlineRidgeRLS` cập nhật đệ quy bằng đồng nhất thức Woodbury và `torch.linalg.solve` ở độ chính xác kép `float64`, mở rộng cột phân loại động khi có lớp mới.
-  * [`critical_analysis.py`](src/foal/critical_analysis.py): Module độc lập của **Lab 2** chứa `BalancedOnlineRidgeRLS` (`FD1`), tự hiệu chỉnh chính quy hóa theo vết `compute_trace_scaled_gamma` (`FD2`), bộ sinh luồng mất cân bằng mũ Long-Tail và nhiễu cảm biến tất định.
-  * [`baselines/`](src/foal/baselines/) & [`dataset_adapters/`](src/foal/dataset_adapters/): Các baseline đối chứng (`Experience Replay`, `Official LwF`, `Adapted LwF`) và bộ nạp tự động từ Hugging Face cho DTD & FGVC-Aircraft.
-* **[`configs/`](configs/) · [`scripts/`](scripts/) · [`notebooks/`](notebooks/) · [`results/`](results/) · [`poster/`](poster/) · [`tests/`](tests/) · [`docs/`](docs/):** Tách biệt hoàn toàn cấu hình YAML, CLI scripts, notebooks GPU, kết quả JSON/CSV đã kiểm toán, Poster A2 và bộ kiểm thử đơn vị.
+  * [`rls.py`](src/foal/rls.py) & [`model.py`](src/foal/model.py): Bộ phân loại giải tích `OnlineRidgeRLS` cập nhật đệ quy bằng đồng nhất thức Woodbury và `torch.linalg.solve` ở `float64`, mở rộng cột phân loại động khi có lớp mới.
+  * [`critical_analysis.py`](src/foal/critical_analysis.py): Module **Lab 2** chứa `BalancedOnlineRidgeRLS` (`Hướng 1` / `FD1`), `compute_trace_scaled_gamma` (`FD2`), luồng Long-Tail (`E1`) và nhiễu ảnh tất định.
+  * **[`src/foal/poster/`](src/foal/poster/):** Hệ thống kiểm chứng mở rộng **`P0–P10`**: tự hiện thực các đầu phân loại đối chứng **NCM, Deep SLDA, RanPAC, AIR-weighted RLS, Forgetting-Factor $\lambda$-RLS** ([`heads.py`](src/foal/poster/heads.py)), bộ nạp **ImageNet-R** ([`imagenet_r.py`](src/foal/poster/imagenet_r.py)), bộ quét lưới đóng & GCV ([`ridge_grid.py`](src/foal/poster/ridge_grid.py)), và khung chạy luồng thống nhất ([`stream.py`](src/foal/poster/stream.py)).
+  * [`baselines/`](src/foal/baselines/) & [`dataset_adapters/`](src/foal/dataset_adapters/): Baseline **Experience Replay (`er.py`)**, **LwF (`lwf.py`, `official_lwf.py`)** và bộ nạp Hugging Face cho DTD & FGVC-Aircraft.
+* **[`configs/`](configs/) · [`scripts/`](scripts/) · [`scripts/poster/`](scripts/poster/) · [`notebooks/`](notebooks/) · [`results/`](results/) · [`poster/`](poster/) · [`tests/`](tests/) · [`docs/`](docs/):** Tách biệt rõ cấu hình YAML, CLI scripts, notebooks GPU, kết quả JSON/CSV/PNG đã kiểm toán, Poster `v5` và hệ thống kiểm thử đơn vị (bao gồm [`tests/test_critical_analysis.py`](tests/test_critical_analysis.py) và [`tests/test_poster_heads.py`](tests/test_poster_heads.py)).
 
 ### 1.3. Phân định Minh bạch Thư viện Phụ trợ Tái sử dụng (External Dependencies)
 Tuân thủ quy tắc hiện thực của môn học, các thư viện ngoài chỉ phục vụ hạ tầng tensor, nạp dữ liệu/trọng số tiền huấn luyện và ghi nhận thực nghiệm:
 * **`torch`, `torchvision`:** Phép toán ma trận/tensor, biến đổi kích thước ảnh và `DataLoader`.
-* **`timm`:** Tải trọng số ViT-B/16 tiền huấn luyện đóng băng (`vit_base_patch16_224.augreg2_in21k_ft_in1k` và `vit_base_patch16_224.augreg_in1k`).
-* **`datasets` (Hugging Face):** Tải tự động `uoft-cs/cifar100`, `tanganke/dtd`, `Multimodal-Fatima/FGVC_Aircraft_train` & `_test` trực tiếp bằng code, không cần chuẩn bị thủ công.
-* **`wandb`, `PyYAML`, `numpy`, `pytest`, `matplotlib`, `pandas`:** Quản lý cấu hình, theo dõi thực nghiệm, kiểm thử tự động và xuất biểu đồ phân tích (không tham gia vào lõi thuật toán cập nhật F-OAL).
+* **`timm`:** Tải trọng số ViT-B/16 tiền huấn luyện (`augreg2_in21k_ft_in1k`, `augreg_in1k`, `vit_base_patch14_dinov2.lvd142m`).
+* **`datasets` (Hugging Face):** Tải tự động `uoft-cs/cifar100`, `tanganke/dtd`, `Multimodal-Fatima/FGVC_Aircraft_train` / `_test` và `axiong/imagenet-r` trực tiếp bằng code.
+* **`wandb`, `PyYAML`, `numpy`, `pytest`, `matplotlib`, `pandas`, `python-pptx`, `Pillow`:** Quản lý cấu hình, theo dõi thực nghiệm, kiểm thử tự động, vẽ biểu đồ và đóng gói Poster A2 (không tham gia vào lõi thuật toán F-OAL hay các đầu phân loại tự cài).
 
 ---
 
 ## 2. Hướng dẫn Cài đặt & Chạy Lại Nhanh (Quick Start)
 
-Yêu cầu **Python 3.10+** (hướng dẫn đầy đủ từng tham số xem tại [`README_IMPLEMENTATION.md`](README_IMPLEMENTATION.md)):
+Yêu cầu **Python 3.10+** (hướng dẫn chi tiết từng tham số xem tại [`README_IMPLEMENTATION.md`](README_IMPLEMENTATION.md) và [`poster/README.md`](poster/README.md)):
 
 ```bash
 # 1. Khởi tạo môi trường ảo & cài đặt thư viện
@@ -118,28 +123,31 @@ python -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1 | Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 
-# 2. Chạy bộ kiểm thử đơn vị CPU-safe (tương đương GitHub Actions CI, không cần dữ liệu GPU cục bộ)
+# 2. Chạy toàn bộ bộ kiểm thử đơn vị CPU-safe (tương đương GitHub Actions CI)
 python -m pytest -q \
   --ignore=tests/test_checkpoint_roundtrip.py \
   --ignore=tests/test_rls_real_features.py \
   --ignore=tests/test_vit_transforms.py
 
-# 3. Chạy Smoke Test đầu-cuối trên CPU (~45 giây, 2 tasks, không cần W&B API key, không ghi đè results/)
+# 3. Chạy Smoke Test đầu-cuối trên CPU (~45 giây, 2 tasks, không cần W&B key, không ghi đè results/)
 python -m scripts.reproduce_cifar100 --mode smoke
 
 # 4. Chạy Full Reproduction CIFAR-100 (10 tasks x 10 lớp, khuyến nghị GPU T4/A100)
 python -m scripts.reproduce_cifar100 --mode full --config configs/c3_d_bilinear_raw.yaml --seed 42
 
-# 5. Chạy thực nghiệm Phản biện & Giải pháp Lab 2 (Long-Tail E1 + Scaling/Double-Descent E3) & Xuất Poster A2
-python -m scripts.run_lab2_longtail --dataset cifar100 --seeds 42 123 2026
-python -m scripts.run_lab2_scaling_sensitivity --dataset cifar100 --seeds 42 123 2026
-python -m scripts.build_poster_assets && python -m scripts.build_poster_a2_pptx
+# 5. Chạy kiểm thử chuyên biệt cho Lab 2 & bộ thí nghiệm Poster P0–P10
+python -m pytest -v tests/test_critical_analysis.py tests/test_poster_heads.py
+
+# 6. Tái xuất đồ họa & đóng gói lại Poster A2 bản nộp chính thức v5 (theme_classic, Cambria)
+# PowerShell: $env:POSTER_THEME="classic"; python scripts/build_poster_assets_v2.py; python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
+POSTER_THEME=classic python scripts/build_poster_assets_v2.py
+POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
 ```
 
 * **Phân biệt rõ 3 mức độ xác minh:**
-  1. **`smoke verified`:** Đã kiểm chứng chạy thông suốt đầu-cuối trên CPU qua `--mode smoke`.
-  2. **`full execution supported`:** Toàn bộ scripts/notebooks 10 tasks sẵn sàng thực thi lại từ đầu khi có GPU.
-  3. **`numerical reproduction verified`:** Mọi số liệu báo cáo đều được xuất từ các lượt chạy thực tế trên GPU/CPU đã kiểm toán SHA256 trong `results/` và đồng bộ công khai trên W&B.
+  1. **`smoke verified`:** Đã kiểm chứng chạy thông suốt đầu-cuối trên CPU qua `--mode smoke` và các unit tests (`test_rls.py`, `test_critical_analysis.py`, `test_poster_heads.py`).
+  2. **`full execution supported`:** Toàn bộ scripts/notebooks 10 tasks (`Lab 1`, `Lab 2`, `P0–P10`) sẵn sàng thực thi lại từ đầu khi có GPU.
+  3. **`numerical reproduction verified`:** Mọi số liệu báo cáo đều được xuất từ các lượt chạy thực tế đã kiểm toán trong `results/` và đồng bộ công khai trên W&B.
 
 ---
 
@@ -176,9 +184,9 @@ Trước F-OAL, các công trình giải bài toán CIL / OCIL chia thành ba nh
 
 | Nhóm Phương pháp | Đại diện Điển hình | Lưu Ảnh Cũ (Replay) | Cần Backprop | Học 1-Pass Theo Mini-batch | Nút thắt Cốt lõi |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **1. Experience Replay** | ER, iCaRL, SCR, DVC, PCR, OCM, OnPro | Có | Có | Có | Tốn bộ nhớ lưu trữ, thời gian huấn luyện chậm do lặp lại gradient trên mẫu cũ, và **rủi ro vi phạm quyền riêng tư dữ liệu** (y tế, tài chính, sinh trắc học). |
+| **1. Experience Replay** | ER, DER++, iCaRL, SCR, DVC, PCR, OCM | Có | Có | Có | Tốn bộ nhớ lưu trữ, thời gian huấn luyện chậm do lặp lại gradient trên mẫu cũ, và **rủi ro vi phạm quyền riêng tư dữ liệu**. |
 | **2. Exemplar-Free (Gradient)** | LwF, EWC, SLCA, EASE, LAE | Không | Có | Khó ổn định | Dưới luồng 1-pass rất dễ rơi vào hai thái cực: hoặc chỉ nhớ lớp vừa học (*recency collapse*), hoặc quá cứng nhắc không học nổi lớp mới (*catastrophic rigidity*). |
-| **3. Analytic CL Thế hệ trước** | ACIL, DS-AL | Không | Cần ở Base Phase | Chưa hỗ trợ hoàn chỉnh | Đòi hỏi một giai đoạn huấn luyện nền (*base-training*) nhiều epoch bằng Backpropagation trên một tập lớp lớn ban đầu và thường xử lý theo từng task tĩnh, khó chạy trực tiếp từ con số 0 trên luồng mini-batch online. |
+| **3. Analytic CL Thế hệ trước** | ACIL, DS-AL | Không | Cần ở Base Phase | Chưa hỗ trợ hoàn chỉnh | Đòi hỏi giai đoạn huấn luyện nền (*base-training*) nhiều epoch bằng Backpropagation trên một tập lớp lớn ban đầu, khó chạy trực tiếp từ con số 0 trên luồng mini-batch online. |
 | **4. F-OAL (Bài báo nghiên cứu)** | **Zhuang et al., NeurIPS 2024** | **Không (`0`)** | **Không (`Forward-Only`)** | **Có (Từ lô đầu tiên)** | Khắc phục cả ba nút thắt nhờ kết hợp Frozen Pre-trained ViT + FF + SP với cập nhật đệ quy Woodbury RLS trực tiếp theo từng mini-batch. |
 
 Từ đó, bài báo xác lập **4 đóng góp chính**:
@@ -192,136 +200,98 @@ Từ đó, bài báo xác lập **4 đóng góp chính**:
 ### 3.4. Giải phẫu Chi tiết Bốn Thành phần Kiến trúc của F-OAL
 
 #### 3.4.1. Frozen Pre-trained Encoder (`ViT-B/16`)
-F-OAL sử dụng mạng **Vision Transformer cơ sở (`ViT-B/16`)** đã tiền huấn luyện làm bộ trích xuất đặc trưng và **đóng băng toàn bộ $85.8$ triệu tham số** ($\nabla_\theta = 0$) xuyên suốt quá trình học tăng dần. Thiết kế này mang lại hai lợi ích nền tảng:
-* **Triệt tiêu chi phí lan truyền ngược:** Trong huấn luyện mạng nơ-ron sâu, Backpropagation không chỉ tốn xấp xỉ gấp đôi lượng phép toán so với Forward Pass mà còn buộc GPU phải giữ lại toàn bộ đồ thị kích hoạt trung gian (*intermediate activations*) của mọi tầng để tính đạo hàm. Đóng băng encoder giải phóng hoàn toàn gánh nặng VRAM và thời gian này.
-* **Chống trôi biểu diễn (*Zero Representation Drift*):** Vì tham số encoder bất biến, vector đặc trưng của một ảnh thuộc lớp cũ hoàn toàn không bị dịch chuyển khi mô hình tiếp nhận các lớp mới — điều kiện tiên quyết để các thống kê bậc hai tích lũy ở tầng phân loại luôn giữ nguyên hiệu lực toán học. *(Lưu ý: Đóng băng encoder không đồng nghĩa mô hình miễn nhiễm hoàn toàn với sự quên, vì ranh giới quyết định của bộ phân loại vẫn thay đổi khi không gian lớp mở rộng).*
+F-OAL sử dụng mạng **Vision Transformer cơ sở (`ViT-B/16`)** đã tiền huấn luyện làm bộ trích xuất đặc trưng và **đóng băng toàn bộ $85.8$ triệu tham số** ($\nabla_\theta = 0$) xuyên suốt quá trình học tăng dần. Thiết kế này mang lại hai lợi ích nền tảng: loại bỏ hoàn toàn gánh nặng tính gradient & lưu đồ thị kích hoạt trung gian (*intermediate activations*) của Backpropagation, đồng thời giữ không gian biểu diễn bất biến (*zero representation drift*) để các thống kê bậc hai ở tầng phân loại luôn có hiệu lực. *(Đánh đổi chí mạng của việc đóng băng này — trần hiệu năng trên dữ liệu xa miền pretrain — được kiểm chứng trực tiếp ở Mục 5.3).*
 
 #### 3.4.2. Feature Fusion (`FF` — Hợp nhất Đặc trưng Đa Tầng, `Eq. 2`)
-Thay vì chỉ lấy đầu ra của khối Transformer cuối cùng (khối thứ $L = 12$, vốn thiên về ngữ nghĩa trừu tượng toàn cục dựa trên tác vụ tiền huấn luyện gốc), F-OAL trích xuất token phân loại `[CLS]` sau mỗi khối $\ell \in \{1, \dots, L\}$ và lấy trung bình cộng trước khi đi qua tầng chuẩn hóa `LayerNorm` cuối:
+Thay vì chỉ lấy đầu ra của khối Transformer cuối cùng (khối thứ $L = 12$), F-OAL trích xuất token phân loại `[CLS]` sau mỗi khối $\ell \in \{1, \dots, L\}$ và lấy trung bình cộng trước khi đi qua tầng chuẩn hóa `LayerNorm` cuối:
 
 $$\mathbf{h}_{\text{fusion}}(x) = \mathrm{LayerNorm}\!\left(\frac{1}{L}\sum_{\ell=1}^{L} \mathbf{h}^{(\ell)}_{\text{CLS}}(x)\right) \in \mathbb{R}^{d_{\text{in}}}, \qquad d_{\text{in}} = 768$$
 
-Các khối Transformer nông và trung gian bảo lưu nhiều chi tiết hình thái cục bộ, biên cạnh và họa tiết tần số cao; nhờ đó **Feature Fusion** giúp tăng đáng kể khả năng phân biệt trên các miền dữ liệu lệch xa ImageNet hoặc đòi hỏi nhận dạng chi tiết tinh tế như phân loại dòng máy bay (**FGVC-Aircraft**) và kết cấu bề mặt (**DTD**).
+Các khối Transformer nông và trung gian bảo lưu nhiều chi tiết hình thái cục bộ, biên cạnh và họa tiết tần số cao; nhờ đó **Feature Fusion** giúp tăng đáng kể khả năng phân biệt trên các miền phân loại tinh (**FGVC-Aircraft**) và kết cấu bề mặt (**DTD**).
 
 #### 3.4.3. Smooth Projection (`SP` — Phép chiếu Ngẫu nhiên Phi tuyến Cố định, `Eq. 3`)
-Vector $\mathbf{h}_{\text{fusion}}(x) \in \mathbb{R}^{768}$ tiếp tục được chiếu qua một ma trận trọng số ngẫu nhiên $\mathbf{P} \in \mathbb{R}^{d_{\text{in}} \times D}$ (cấu hình chính $D = 1{,}000$) kết hợp hàm kích hoạt trơn Sigmoid $\sigma(u) = (1 + e^{-u})^{-1}$:
+Vector $\mathbf{h}_{\text{fusion}}(x) \in \mathbb{R}^{768}$ tiếp tục được chiếu qua một ma trận trọng số ngẫu nhiên **khởi tạo một lần duy nhất rồi giữ cố định** $\mathbf{P} \in \mathbb{R}^{d_{\text{in}} \times D}$ (cấu hình chính $D = 1{,}000$) kết hợp hàm kích hoạt trơn Sigmoid $\sigma(u) = (1 + e^{-u})^{-1}$:
 
 $$\boldsymbol{\phi}(x) = \sigma\!\left(\mathbf{h}_{\text{fusion}}(x)\mathbf{P}\right) \in (0, 1)^D$$
 
-* **Vai trò toán học kép của Smooth Projection:**
-  1. Theo **Định lý Cover (1965)**, phép ánh xạ phi tuyến sang không gian đặc trưng ngẫu nhiên có số chiều lớn hơn ($768 \to 1{,}000$) giúp các cụm dữ liệu phức tạp trở nên dễ phân tách tuyến tính hơn đối với bộ phân loại bình phương tối thiểu phía sau.
-  2. **$\mathbf{P}$ chỉ được khởi tạo một lần duy nhất rồi giữ cố định vĩnh viễn** qua tất cả các task: không cần Backpropagation để học $\mathbf{P}$, đồng thời bảo đảm hệ tọa độ đặc trưng $\boldsymbol{\phi}(\cdot)$ cố định tuyệt đối để cập nhật đệ quy RLS không bị mất tính tương thích giữa các giai đoạn.
-* > **Đính chính quan trọng từ kiểm toán của nhóm (`C1` & `L3`):** Ở Mục 3.1 (trang 4), bài báo viết vắn tắt các phần tử của $\mathbf{P}$ lấy mẫu từ phân phối chuẩn mà không nêu quy luật chuẩn hóa phương sai theo chiều đầu vào $1/d_{\text{in}}$. Nếu khởi tạo theo $\mathcal{N}(0, 1)$, độ lệch chuẩn tiền kích hoạt vọt lên $\approx 20$, đẩy hơn **$81\%$** phần tử rơi vào vùng bão hòa chết ($0$ hoặc $1$); trong thực tế, phương sai của $\mathbf{P}$ bắt buộc phải có bậc $\sigma_P^2 = \Theta(1/d_{\text{in}})$ (như $\mathcal{U}(-1/\sqrt{768}, +1/\sqrt{768})$ trong code tác giả) để Sigmoid vận hành trong vùng trơn giàu thông tin.
+Theo **Định lý Cover (1965)**, phép ánh xạ phi tuyến sang không gian đặc trưng ngẫu nhiên rộng hơn giúp các lớp khó trở nên dễ tách tuyến tính hơn mà vẫn giữ cố định hệ quy chiếu đặc trưng cho cập nhật RLS.
+> **Đính chính mô tả từ kiểm toán `C1`:** Mục 3.1 (trang 4) bài báo viết các phần tử của $\mathbf{P}$ lấy từ *"normal distribution"* mà bỏ sót hệ số phương sai theo chiều đầu vào $1/d_{\text{in}}$. Trong code gốc, tác giả dùng mặc định `nn.Linear(768, 1000, bias=False)` (Kaiming uniform $\mathcal{U}(-1/\sqrt{768}, +1/\sqrt{768})$); nếu cài theo chữ $\mathcal{N}(0, 1)$, hơn $81\%$ đầu ra Sigmoid bão hòa cứng về $0$ hoặc $1$.
 
 #### 3.4.4. Analytic Classifier (`AC` — Bộ phân loại Giải tích Hồi quy Ridge, `Eq. 4–5`)
-Giả sử tính đến thời điểm hiện tại hệ thống đã quan sát tổng cộng $V$ mẫu thuộc $C$ lớp. Xếp chồng các vector đặc trưng thành ma trận $\boldsymbol{\Phi} \in \mathbb{R}^{V \times D}$ và các vector nhãn mã hóa One-Hot thành $\mathbf{Y} \in \{0, 1\}^{V \times C}$. Thay vì dùng hàm mất mát Cross-Entropy (không có nghiệm đóng), Analytic Classifier tìm ma trận trọng số $\mathbf{W} \in \mathbb{R}^{D \times C}$ cực tiểu hóa hàm mục tiêu **Ridge Regression** với hệ số chính quy hóa $\gamma > 0$:
+Gọi $\boldsymbol{\Phi} \in \mathbb{R}^{V \times D}$ là ma trận đặc trưng tích lũy của $V$ mẫu đã thấy và $\mathbf{Y} \in \{0, 1\}^{V \times C}$ là ma trận nhãn One-Hot. Analytic Classifier cực tiểu hóa hàm mục tiêu **Ridge Regression** với hệ số chính quy hóa $\gamma > 0$ ($\gamma = 1$ theo paper):
 
-$$\mathbf{W}^* = \arg\min_{\mathbf{W} \in \mathbb{R}^{D \times C}} \left(\|\boldsymbol{\Phi}\mathbf{W} - \mathbf{Y}\|_F^2 + \gamma\|\mathbf{W}\|_F^2\right)$$
-
-Lấy đạo hàm theo $\mathbf{W}$ và giải phương trình chuẩn $2\boldsymbol{\Phi}^\top(\boldsymbol{\Phi}\mathbf{W} - \mathbf{Y}) + 2\gamma\mathbf{W} = \mathbf{0}$, ta thu được nghiệm tối ưu toàn cục duy nhất dưới dạng đóng (*Closed-form Solution*):
-
-$$\mathbf{W}^* = \left(\boldsymbol{\Phi}^\top\boldsymbol{\Phi} + \gamma\mathbf{I}_D\right)^{-1}\boldsymbol{\Phi}^\top\mathbf{Y}$$
-
-Tuy nhiên, tính trực tiếp công thức trên tại mỗi thời điểm đòi hỏi phải lưu giữ toàn bộ ma trận $\boldsymbol{\Phi}$ và $\mathbf{Y}$ của quá khứ — vi phạm ràng buộc *Zero-replay* của OCIL. Đây chính là lý do F-OAL đưa vào cơ chế cập nhật đệ quy **RLS**.
+$$\mathbf{W}^* = \arg\min_{\mathbf{W} \in \mathbb{R}^{D \times C}} \left(\|\boldsymbol{\Phi}\mathbf{W} - \mathbf{Y}\|_F^2 + \gamma\|\mathbf{W}\|_F^2\right) = \left(\boldsymbol{\Phi}^\top\boldsymbol{\Phi} + \gamma\mathbf{I}_D\right)^{-1}\boldsymbol{\Phi}^\top\mathbf{Y}$$
 
 ---
 
 ### 3.5. Cơ chế Cập nhật Đệ quy Bình phương Tối thiểu (Recursive Least Squares — RLS)
 
-#### 3.5.1. Ma trận Trạng thái Hiệp phương sai Nghịch đảo $\mathbf{R}_t$
-Giả sử luồng dữ liệu đến theo từng mini-batch $(\mathbf{H}_1, \mathbf{Y}_1), (\mathbf{H}_2, \mathbf{Y}_2), \dots, (\mathbf{H}_t, \mathbf{Y}_t)$ với $\mathbf{H}_i \in \mathbb{R}^{S \times D}$ là đặc trưng sau Smooth Projection của lô thứ $i$. Tổng ma trận Gram tích lũy có thể viết tách rời theo lô: $\boldsymbol{\Phi}_t^\top\boldsymbol{\Phi}_t = \sum_{i=1}^{t}\mathbf{H}_i^\top\mathbf{H}_i$. F-OAL định nghĩa ma trận trạng thái:
-
+#### 3.5.1. Ma trận Trạng thái $\mathbf{R}_t$ & Hai Phương trình Cập nhật Woodbury (`Eq. 10–13`)
+Thay vì lưu $\boldsymbol{\Phi}$ và $\mathbf{Y}$, F-OAL duy trì ma trận hiệp phương sai nghịch đảo cố định cỡ $D \times D$:
 $$\mathbf{R}_t = \left(\gamma\mathbf{I}_D + \sum_{i=1}^{t}\mathbf{H}_i^\top\mathbf{H}_i\right)^{-1} \in \mathbb{R}^{D \times D}$$
+Khởi tạo $\mathbf{R}_0 = \gamma^{-1}\mathbf{I}_D, \mathbf{W}_0 = \mathbf{0}$. Khi mini-batch mới $(\mathbf{H}_t \in \mathbb{R}^{S \times D}, \mathbf{Y}_t \in \mathbb{R}^{S \times C_t})$ cỡ $S$ xuất hiện (nếu có lớp mới, ghép thêm các cột $\mathbf{0}$ vào bên phải $\mathbf{W}_{t-1}$, còn $\mathbf{R}_{t-1}$ giữ nguyên cỡ $D \times D$):
 
-* **Ý nghĩa bản chất:** $\mathbf{R}_t$ nén toàn bộ hình học bậc hai (phương sai và tương quan chéo giữa các chiều đặc trưng) của mọi mẫu từng xuất hiện vào một ma trận đối xứng xác định dương kích thước cố định $D \times D$. Cần lưu ý rằng **$\mathbf{R}_t$ hoàn toàn không lưu nhãn**; mối liên hệ giữa đặc trưng và nhãn được duy trì đồng thời bên trong ma trận trọng số phân loại $\mathbf{W}_t$.
+$$\mathbf{R}_t = \mathbf{R}_{t-1} - \mathbf{R}_{t-1}\mathbf{H}_t^\top\left(\mathbf{I}_S + \mathbf{H}_t\mathbf{R}_{t-1}\mathbf{H}_t^\top\right)^{-1}\mathbf{H}_t\mathbf{R}_{t-1}$$
 
-#### 3.5.2. Hai Phương trình Cập nhật Woodbury Theo Mini-Batch (`Eq. 10–13`)
-Khởi tạo tại $t = 0$ trước khi thấy dữ liệu: $\mathbf{R}_0 = \gamma^{-1}\mathbf{I}_D$ và $\mathbf{W}_0 = \mathbf{0}$ (trong cấu hình chuẩn của F-OAL, $\gamma = 1 \implies \mathbf{R}_0 = \mathbf{I}_D$). Khi mini-batch mới $(\mathbf{H}_t, \mathbf{Y}_t)$ cỡ $S$ đi vào, F-OAL thực hiện đúng hai phép cập nhật đại số tuyến tính:
+$$\mathbf{W}_t = \mathbf{W}_{t-1} + \mathbf{R}_t\mathbf{H}_t^\top\left(\mathbf{Y}_t - \mathbf{H}_t\mathbf{W}_{t-1}\right)$$
 
-1. **Cập nhật $\mathbf{R}_t$ bằng Đồng nhất thức Ma trận Woodbury (*Woodbury Matrix Identity*):**
-   $$\mathbf{R}_t = \mathbf{R}_{t-1} - \mathbf{R}_{t-1}\mathbf{H}_t^\top\left(\mathbf{I}_S + \mathbf{H}_t\mathbf{R}_{t-1}\mathbf{H}_t^\top\right)^{-1}\mathbf{H}_t\mathbf{R}_{t-1}$$
-   *(Thay vì phải nghịch đảo ma trận lớn cỡ $D \times D$ với $D=1{,}000$, công thức Woodbury chỉ cần giải hệ tuyến tính cỡ đúng bằng kích thước mini-batch $S \times S$ với $S=10$!)*
-2. **Cập nhật trọng số phân loại $\mathbf{W}_t$:**
-   $$\mathbf{W}_t = \mathbf{W}_{t-1} + \mathbf{R}_t\mathbf{H}_t^\top\left(\mathbf{Y}_t - \mathbf{H}_t\mathbf{W}_{t-1}\right)$$
-   Trong đó $\mathbf{Y}_t - \mathbf{H}_t\mathbf{W}_{t-1}$ là sai số dự đoán trên lô mới. Khác căn bản với Gradient Descent dùng hệ số bước học vô hướng cố định ($\eta$), RLS nhân sai số với ma trận khuếch đại $\mathbf{R}_t\mathbf{H}_t^\top$: những phương đặc trưng đã xuất hiện dày đặc ở các task cũ có trị riêng trong $\mathbf{R}_t$ rất nhỏ nên tự động được bảo vệ khỏi bị xô lệch quá mức bởi lô mới.
-
-#### 3.5.3. Ví dụ Tính toán Từng Bước Minh họa Tính Khớp Tuyệt đối (*Exact Joint Equivalence*)
+#### 3.5.2. Ví dụ Tính toán Từng Bước Minh họa Tính Khớp Tuyệt đối (*Exact Joint Equivalence*)
 Xét bài toán tối giản $D = 1, C = 1, \gamma = 1 \implies R_0 = 1, W_0 = 0$:
-* **Bước 1:** Nhận mẫu đầu tiên $(H_1 = 1, Y_1 = 1)$ rồi hủy bỏ ngay sau khi học:
-  $$R_1 = 1 - \frac{1 \cdot 1}{1 + 1 \cdot 1 \cdot 1} = \frac{1}{2}, \qquad W_1 = 0 + \frac{1}{2}\cdot 1 \cdot (1 - 0) = \frac{1}{2}$$
-* **Bước 2:** Nhận mẫu thứ hai $(H_2 = 1, Y_2 = 0)$:
-  $$R_2 = \frac{1}{2} - \frac{(1/2)^2}{1 + 1 \cdot (1/2) \cdot 1} = \frac{1}{2} - \frac{1/4}{3/2} = \frac{1}{3}, \qquad W_2 = \frac{1}{2} + \frac{1}{3}\cdot 1 \cdot \left(0 - \frac{1}{2}\right) = \frac{1}{3}$$
-* **Đối chứng với học gộp toàn cục (*Joint Offline Ridge*):** Nếu giữ lại cả hai mẫu và giải một lần từ đầu:
-  $$W^* = \frac{H_1 Y_1 + H_2 Y_2}{H_1^2 + H_2^2 + \gamma} = \frac{1\cdot 1 + 1\cdot 0}{1^2 + 1^2 + 1} = \frac{1}{3} \equiv W_2$$
-Nghiệm cập nhật tuần tự từng bước bằng RLS **bằng chính xác 100%** nghiệm học đồng thời trên toàn bộ lịch sử dữ liệu mà không cần lưu lại mẫu $(H_1, Y_1)$.
+* **Bước 1 — nhận $(H_1 = 1, Y_1 = 1)$ rồi loại bỏ:** $R_1 = 1 - \frac{1}{1+1} = \frac{1}{2}$, $W_1 = 0 + \frac{1}{2}(1 - 0) = \frac{1}{2}$.
+* **Bước 2 — nhận $(H_2 = 1, Y_2 = 0)$:** $R_2 = \frac{1}{2} - \frac{1/4}{3/2} = \frac{1}{3}$, $W_2 = \frac{1}{2} + \frac{1}{3}(0 - \frac{1}{2}) = \frac{1}{3}$.
+* **Đối chứng học gộp toàn cục (*Joint Offline Ridge*):** $W^* = \frac{1\cdot 1 + 1\cdot 0}{1^2 + 1^2 + 1} = \frac{1}{3} \equiv W_2$.
 
-#### 3.5.4. Mở rộng Cột Động Khi Xuất hiện Lớp Mới & Bản chất Chống Quên
-* **Mở rộng lớp động:** Giả sử đến hết task trước mô hình đã biết $3$ lớp ($\mathbf{W}_{t-1} \in \mathbb{R}^{1000 \times 3}$) và lô mới mang thêm $2$ lớp chưa từng gặp. Trước bước cập nhật $\mathbf{W}_t$, F-OAL chỉ cần nối thêm $2$ cột $\mathbf{0}$ vào bên phải tạo thành $\mathbf{W}'_{t-1} = [\mathbf{W}_{t-1}, \mathbf{0}_{1000 \times 2}] \in \mathbb{R}^{1000 \times 5}$ (tương đương ngầm gán nhãn $0$ cho $2$ lớp mới đối với tất cả các mẫu quá khứ — hoàn toàn đúng về mặt ngữ nghĩa nhãn One-Hot!). Trong khi đó, **ma trận $\mathbf{R}_t \in \mathbb{R}^{1000 \times 1000}$ không hề thay đổi kích thước** dù số lớp tăng lên hàng trăm hay hàng nghìn.
-* **Vì sao RLS hạn chế Catastrophic Forgetting (và ranh giới của tính chất này):** Vì ở mọi bước $t$, $\mathbf{W}_t$ luôn là nghiệm cực tiểu toàn cục của tổng hàm mục tiêu $\sum_{i=1}^{t}\|\mathbf{H}_i\mathbf{W} - \mathbf{Y}_i\|_F^2 + \gamma\|\mathbf{W}\|_F^2$, mô hình **hoàn toàn miễn nhiễm với thiên lệch thời gian (*order / recency bias*)** vốn phá hủy các phương pháp SGD 1-pass. Tuy nhiên, đẳng thức nghiệm tối ưu bình phương tối thiểu **không đồng nghĩa độ chính xác phân loại lớp cũ không bao giờ giảm**: khi số lượng lớp $C_t$ tăng lên, các lớp mới có đặc trưng gần lớp cũ vẫn tạo ra sự chồng lấn biên quyết định tự nhiên (*inter-class confusion*).
+Nghiệm cập nhật đệ quy trùng khít tuyệt đối với nghiệm giải đồng thời trên toàn bộ lịch sử dữ liệu mà không cần lưu lại mẫu cũ, từ đó triệt tiêu thiên lệch thời gian (*recency bias*) của SGD 1-pass.
 
 ---
 
 ### 3.6. Phân tích Độ phức tạp Không gian & Thời gian
 
-* **Không gian bộ nhớ bổ sung:** Hai ma trận trạng thái $\mathbf{R} \in \mathbb{R}^{D \times D}$ và $\mathbf{W} \in \mathbb{R}^{D \times C}$ chiếm độ phức tạp không gian $\mathcal{O}(D^2 + DC)$ — **hằng số theo tổng số mẫu $V$**. Với $D = 1{,}000$, riêng ma trận $\mathbf{R}$ chứa $10^6$ phần tử ($\approx 4\text{ MB}$ ở `float32` hoặc $7.63\text{ MB}$ ở `float64` chuẩn số học cao). Lưu ý rằng tổng VRAM thực tế khi chạy ($\approx 1.9\text{ GB}$ ở cỡ lô $10$) chủ yếu dùng để chứa trọng số và bước truyền xuôi của backbone `ViT-B/16`.
-* **Thời gian cập nhật mỗi mini-batch (Đính chính `Eq. 14` của paper):** Trên mỗi mini-batch cỡ $S$, phép cập nhật $\mathbf{R}_t$ cần $\Theta(D^2 S + DS^2 + S^3)$ phép toán và cập nhật $\mathbf{W}_t$ cần $\Theta(DSC_t)$ phép toán (bài báo gốc ở `Eq. 14` trang 5 ghi nhầm chi phí cập nhật $\mathbf{R}_t$ có chứa thừa số số lớp $C$). Vì $S = 10 \ll D = 1{,}000$, cập nhật đại số diễn ra cực nhanh ở quy mô mili-giây; tuy nhiên, sự phụ thuộc bậc hai $\Theta(D^2)$ vào chiều chiếu $D$ chính là giới hạn mở rộng được nhóm đi sâu ở **Trục II (Mục 5.3)**.
+* **Không gian trạng thái:** Hai ma trận $\mathbf{R} \in \mathbb{R}^{D \times D}$ và $\mathbf{W} \in \mathbb{R}^{D \times C}$ chiếm $\mathcal{O}(D^2 + DC)$ — hằng số theo độ dài luồng dữ liệu (`7.63 MB` cho $\mathbf{R}$ ở `float64`, $D = 1{,}000$).
+* **Thời gian cập nhật mỗi mini-batch (Đính chính `Eq. 14` của paper):** Bước cập nhật $\mathbf{R}_t$ tốn $\Theta(D^2 S + DS^2 + S^3)$ (**hoàn toàn độc lập với số lớp $C$**, đính chính lỗi in thừa biến $C$ trong `Eq. 14` trang 6 bài báo), còn bước cập nhật $\mathbf{W}_t$ tốn $\Theta(DSC_t)$.
 
 ---
 
 ### 3.7. Tổng quan Kết quả Thực nghiệm Công bố trong Bài báo Gốc (NeurIPS 2024)
 
-Trong bài báo gốc, nhóm tác giả đánh giá F-OAL trên GPU **NVIDIA RTX 4070 Ti 12 GB** (trung bình 3 lần chạy, $S = 10, D = 1{,}000, \gamma = 1$) qua **6 bộ dữ liệu** trải rộng từ vật thể tự nhiên (*CIFAR-100, Tiny-ImageNet, CORe50*) đến phân loại tinh và kết cấu/địa điểm (*FGVC-Aircraft, DTD, Country211*) theo 3 chỉ số: **Average Incremental Accuracy ($A_{\text{avg}} \uparrow$)**, **Last Accuracy ($A_{\text{last}} \uparrow$)** và **Forgetting Rate ($F \downarrow$)**:
+Tác giả đánh giá F-OAL trên GPU **NVIDIA RTX 4070 Ti 12 GB** (trung bình 3 lần chạy, $S=10, D=1{,}000, \gamma=1$) qua **6 bộ dữ liệu** theo 3 thước đo $A_{\text{avg}} \uparrow$, $A_{\text{last}} \uparrow$ và $F \downarrow$:
 
-1. **Độ chính xác công bố trên 6 tập dữ liệu (`Table 2` của bài báo gốc):**
+| Tập dữ liệu | Số lớp / Tasks | F-OAL ($A_{\text{avg}}$) | Baseline Mạnh nhất Ngoài F-OAL | Chênh lệch | Thời gian F-OAL vs ER / EASE (`Table 3`) |
+| :--- | :---: | :---: | :--- | :---: | :--- |
+| **CIFAR-100** | 100 / 10 | `91.1%` | `92.4%` — *DVC (Replay)* | `-1.3 pp` | `261s` vs `652s` (ER) / `383s` (EASE) |
+| **CORe50** | 50 / 9 | `96.3%` | `97.1%` — *DVC (Replay)* | `-0.8 pp` | — |
+| **FGVC-Aircraft** | 100 / 10 | **`62.2%`**\* | `55.6%` — *SCR (Replay)* | **`+6.6 pp`** | `16s` vs `40s` (ER) / `147s` (EASE) |
+| **DTD** | 40 / 10 | **`82.8%`** | `76.0%` — *EASE (Exemplar-free)* | **`+6.8 pp`** | `8s` vs `21s` (ER) / `139s` (EASE) |
+| **Tiny-ImageNet** | 200 / 10 | `91.2%` | `92.0%` — *EASE (Exemplar-free)* | `-0.8 pp` | `507s` vs `1,315s` (ER) / `638s` (EASE) |
+| **Country211** | 200 / 10 | **`24.4%`** | `17.8%` — *SLCA (Exemplar-free)* | **`+6.6 pp`** | — |
 
-   | Tập dữ liệu | Số lớp / Số Tasks | F-OAL ($A_{\text{avg}}$) | Baseline Mạnh nhất Ngoài F-OAL ($A_{\text{avg}}$) | Chênh lệch của F-OAL | Đặc trưng Miền Dữ liệu |
-   | :--- | :---: | :---: | :--- | :---: | :--- |
-   | **CIFAR-100** | 100 lớp / 10 tasks | `91.1%` | `92.4%` — *DVC (Replay)* | `-1.3 pp` | Vật thể tự nhiên độ phân giải thấp ($32^2$). |
-   | **CORe50** | 50 lớp / 9 tasks | `96.3%` | `97.1%` — *DVC (Replay)* | `-0.8 pp` | Nhận dạng vật thể cầm tay qua nhiều phiên. |
-   | **FGVC-Aircraft** | 100 lớp / 10 tasks | **`62.2%`**\* | `55.6%` — *SCR (Replay)* | **`+6.6 pp`** | Phân loại tinh các biến thể máy bay. |
-   | **DTD** | 40 lớp / 10 tasks | **`82.8%`** | `76.0%` — *EASE (Exemplar-free)* | **`+6.8 pp`** | Kết cấu và họa tiết bề mặt tri giác. |
-   | **Tiny-ImageNet** | 200 lớp / 10 tasks | `91.2%` | `92.0%` — *EASE (Exemplar-free)* | `-0.8 pp` | Vật thể tự nhiên 200 lớp rút trích từ ImageNet. |
-   | **Country211** | 200 lớp / 10 tasks | **`24.4%`** | `17.8%` — *SLCA (Exemplar-free)* | **`+6.6 pp`** | Định vị quốc gia từ bối cảnh ảnh địa lý khó. |
-
-   *\*Lưu ý trích dẫn chính xác: Đoạn văn Mục 4.4 của bài báo ghi nhầm FGVC-Aircraft là `66.2%`, trong khi cả `Table 2` và `Table 4` đều ghi `62.2%` (và `Table 6` ghi `61.1%`). Báo cáo của nhóm sử dụng mốc chuẩn `62.2%` từ bảng kết quả chính.*
-
-2. **Tốc độ huấn luyện (`Table 3`) & Tiêu thụ VRAM GPU (`Figure 2` của bài báo gốc):**
-   * **Thời gian tổng thể (gồm cả trích xuất đặc trưng):** Trên CIFAR-100, F-OAL chỉ mất **`261s`** (nhanh gấp **`2.5×`** so với ER `652s` và nhanh hơn EASE `383s`); trên DTD mất **`8s`** (nhanh gấp **`17.4×`** so với EASE `139s`); trên FGVC-Aircraft mất **`16s`** (so với ER `40s`, EASE `147s`).
-   * **Bộ nhớ GPU đỉnh (*Peak VRAM*):** Trên CIFAR-100 ($S=10$), F-OAL sử dụng khoảng **`1.9 GB` VRAM**, thấp hơn nhiều so với các phương pháp Replay như ER (`~6.3 GB`) hay iCaRL (`~7.5 GB`). *(Dù một vài baseline exemplar-free gọn nhẹ khác có thể dùng VRAM tương đương hoặc thấp hơn chút ít, F-OAL đạt điểm cân bằng tốt nhất giữa độ chính xác cao và chi phí tài nguyên thấp).*
-
-3. **Nghiên cứu loại bỏ thành phần công bố trong bài báo gốc (`Table 4` & `Section 4.5`):**
-   * Trên **DTD (`Table 4`)**, bài báo báo cáo loại bỏ đồng thời `FF` và `SP` làm $A_{\text{avg}}$ sụt giảm mạnh `11.6 pp` (`82.8%` $\to$ `71.2%`).
-   * Ở **`Section 4.5`**, khi giữ nguyên toàn bộ đặc trưng `Frozen ViT + FF + SP` nhưng thay thế **Analytic Classifier (RLS)** bằng một tầng tuyến tính **Fully Connected huấn luyện 1-pass bằng Backpropagation**, $A_{\text{avg}}$ trên CIFAR-100 sụp đổ từ **`91.1%` xuống chỉ còn `32.4%`**, khẳng định cơ chế cập nhật giải tích RLS chính là trụ cột chống quên của toàn bộ hệ thống.
-
-Toàn bộ những tuyên bố trên của bài báo gốc được nhóm kiểm chứng độc lập bằng thực nghiệm tái lập ở **[Mục 4](#4-giai-đoạn-i--kết-quả-tái-lập-thực-nghiệm--giải-mã-chênh-lệch-đa-tập-dữ-liệu)** và mổ xẻ các giới hạn toán học ẩn sâu ở **[Mục 5](#5-giai-đoạn-ii--phân-tích-phản-biện-lý-thuyết-thực-nghiệm-lab-2--poster-a2)**.
+*\*Lưu ý trích dẫn: Đoạn văn Mục 4.4 bài báo ghi nhầm Aircraft là `66.2%`, trong khi `Table 2` và `Table 4` ghi `62.2%` (và `Table 6` ghi `61.1%`).* Ngoài ra, theo `Figure 2` bài báo, Peak VRAM trên CIFAR-100 của F-OAL là `~1.9 GB` (so với ER `~6.3 GB`, iCaRL `~7.5 GB`); khi thay Analytic Classifier bằng FC + Backprop 1-pass (`Section 4.5`), $A_{\text{avg}}$ trên CIFAR-100 sụt từ `91.1%` xuống `32.4%`.
 
 ---
 
 ## 4. Giai đoạn I — Kết quả Tái lập Thực nghiệm & Giải mã Chênh lệch Đa Tập Dữ Liệu
 
 ### 4.1. Chuỗi Chẩn đoán C0 $\to$ C3: Giải mã Khoảng cách $-11.65\text{ pp}$ với Mã nguồn Tác giả
-Ở lượt chạy tái lập độc lập đầu tiên từ mô tả chữ của bài báo trên CIFAR-100 (`seed=42`, Run [`2cdeiptv`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2cdeiptv)), mô hình đạt $\bar{A} = 79.33\%$, thấp hơn $-11.65\text{ pp}$ so với lượt chạy mã gốc tác giả (`90.98%`, Run [`3eca8232`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/3eca8232)). Thay vì sao chép code tác giả, nhóm thiết kế chuỗi thí nghiệm kiểm soát từng nhân tố (**`C0–C3`**, chi tiết tại [`docs/original_vs_ours_protocol.md`](docs/original_vs_ours_protocol.md) và [`docs/CIFAR100_PREPROCESSING_AUDIT.md`](docs/CIFAR100_PREPROCESSING_AUDIT.md)) và xác minh lặp lại trên cả **DTD** lẫn **FGVC-Aircraft**:
+Lượt chạy tái lập độc lập đầu tiên từ mô tả chữ trên CIFAR-100 (`seed=42`, Run [`2cdeiptv`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2cdeiptv)) đạt $\bar{A} = 79.33\%$, thấp hơn $-11.65\text{ pp}$ so với lượt chạy mã gốc tác giả (`90.98%`, Run [`3eca8232`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/3eca8232)). Chuỗi thí nghiệm kiểm soát từng biến **`C0–C3`** (chi tiết tại [`docs/original_vs_ours_protocol.md`](docs/original_vs_ours_protocol.md) và [`docs/CIFAR100_PREPROCESSING_AUDIT.md`](docs/CIFAR100_PREPROCESSING_AUDIT.md)) giải mã hoàn toàn khoảng cách này trên cả 3 bộ dữ liệu:
 
 | Bậc Chẩn đoán | Nhân tố Cô lập (Thay đổi đúng 1 biến) | CIFAR-100 $\bar{A}$ | DTD $\bar{A}$ | FGVC-Aircraft $\bar{A}$ | Phát hiện Khoa học Cốt lõi |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **`C1-P0` (Ban đầu)** | $\mathbf{P} \sim \mathcal{N}(0, 1)$, ViT `augreg_in1k` | `79.33%` | `62.20%` | `31.04%` | **$>81\%$ đầu ra Sigmoid bão hòa cứng** ($\text{Std}(\mathbf{h}\mathbf{P}) \approx 19.3\text{–}20.7$). |
-| **`C1-P1` (Chuẩn phương sai)** | Đổi $\mathbf{P} \sim \mathcal{U}(\pm 1/\sqrt{768})$ (`0.00%` bão hòa) | `83.28%` *(+3.95)* | `78.68%` *(+16.48)* | `49.82%` *(+18.78)* | `C1-P2` Gaussian cùng phương sai $\mathcal{N}(0, \frac{1}{3\cdot 768})$ cho kết quả trùng khít (`83.26%`, `78.68%`, `49.95%`). |
-| **`C2-B1` (Chuẩn Backbone)** | Đổi sang `augreg2_in21k_ft_in1k` (như `timm` mặc định của tác giả) | `91.77%` *(+8.49)* | `85.83%` *(+7.15)* | `64.46%` *(+14.64)* | Tiền huấn luyện ImageNet-21K quyết định chất lượng phân tách đặc trưng đóng băng. |
+| **`C1-P1` (Chuẩn phương sai)** | Đổi $\mathbf{P} \sim \mathcal{U}(\pm 1/\sqrt{768})$ (`0.00%` bão hòa) | `83.28%` *(+3.95)* | `78.68%` *(+16.48)* | `49.82%` *(+18.78)* | `C1-P2` Gaussian khớp phương sai $\mathcal{N}(0, \frac{1}{3\cdot 768})$ cho kết quả trùng khít (`83.26%`, `78.68%`, `49.95%`). |
+| **`C2-B1` (Chuẩn Backbone)** | Đổi sang `augreg2_in21k_ft_in1k` (mặc định `timm` của tác giả) | `91.77%` *(+8.49)* | `85.83%` *(+7.15)* | `64.46%` *(+14.64)* | Tiền huấn luyện ImageNet-21K quyết định mạnh chất lượng biểu diễn đóng băng. |
 | **`C3` (Chuẩn Tiền xử lý)** | Nội suy ảnh + Raw `[0,1]` khớp code tác giả (`Max abs diff = 0.0`) | **`90.40%`** *(C3-D)* | **`85.08%`** *(A0 s42)* | **`64.63%`** *(C3-E)* | Khớp hoàn toàn giao thức gốc; phần chênh nhỏ còn lại (`< 0.7 pp`) thuần túy do khác `seed` (`42` vs `0`). |
-
-*(Ngoài ra, kiểm toán **`C0`** phát hiện code tác giả chia độ quên cho $T = 10$ gồm cả task cuối luôn có độ quên bằng $0$, làm $F_{\text{code}} = \frac{9}{10} F_{\text{past}}$; repo tính song song cả hai chỉ số để đối sánh minh bạch).*
 
 ### 4.2. Kết quả Headline Comparison (Table 2 — CIFAR-100 & DTD, `seed=42`)
 
 | Tập dữ liệu | Phương pháp | Replay Buffer | $\bar{A}$ (Nhóm) | $\bar{A}$ (Paper) | $A_{10}$ (Nhóm) | $F_{\text{past}}$ (Nhóm) | W&B Run | Nhận định Kiểm định |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **CIFAR-100** | *Official Author Code (`seed=0`)* | 0 | `90.98%` | `91.1%` | `85.84%` | `5.17%` | [`3eca8232`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/3eca8232) | Mốc đối chứng mã gốc `liuyuchen-cz/F-OAL @ 73e4ac1`. |
-| **CIFAR-100** | **F-OAL Clean-Room (`C3-D`)** | **0** | **`90.40%`** | **`91.1%`** | **`85.73%`** | **`5.16%`** | [`3v53tmq5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/3v53tmq5) | Tái lập thành công lợi thế vượt trội cả về độ chính xác, tốc độ (`229s`) và bộ nhớ. |
-| **CIFAR-100** | Experience Replay (`ER`) | 5,000 | `86.67%` | `90.1%` | `79.79%` | `16.74%` | [`xlcme1c3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/xlcme1c3) | Dù lưu 5,000 ảnh cũ vẫn kém F-OAL `-3.73 pp` $\bar{A}$ và quên gấp `3.2×`. |
-| **CIFAR-100** | Official-Protocol `LwF` (`SGD`) | 0 | `46.29%` | `69.3%` | `23.34%` | `0.41%`* | [`c5pjewk4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/c5pjewk4) | *Độ cứng nhắc thảm khốc (*under-learning*): không học được task mới nên $F_{\text{past}}$ thấp giả tạo. |
-| **CIFAR-100** | Adapted `LwF` (`AdamW`) | 0 | `29.63%` | `69.3%` | `11.21%` | `94.99%` | [`ifl3rz2u`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/ifl3rz2u) | *Recency collapse*: chỉ nhớ task vừa học, xóa sạch các task cũ. |
-| **DTD** | **F-OAL Clean-Room (`A0`)** | **0** | **`85.08%`** | **`82.8%`** | **`76.06%`** | **`8.61%`** | [`nyukb6j0`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nyukb6j0) | Vượt con số bài báo `+2.28 pp` (trung bình 3 seeds đạt **`85.85 ± 0.92%`**). |
-| **DTD** | `ER` / `Official LwF` / `Adapted LwF` | 5,000 / 0 | `53.00%` / `15.40%` / `25.00%` | `61.3%` / `40.9%` | `38.94%` / `8.56%` / `8.62%` | `29.74%` / `0.90%` / `90.90%` | [`q6pm84ej`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/q6pm84ej) · [`0068ne1c`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/0068ne1c) · [`uga0pme6`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/uga0pme6) | Trên tập mẫu nhỏ ($40$ mẫu/lớp), SGD/AdamW 1-pass suy sụp nặng so với nghiệm giải tích RLS. |
+| **CIFAR-100** | **F-OAL Clean-Room (`C3-D`)** | **0** | **`90.40%`** | **`91.1%`** | **`85.73%`** | **`5.16%`** | [`3v53tmq5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/3v53tmq5) | Tái lập đầy đủ lợi thế độ chính xác, chống quên và không cần replay. |
+| **CIFAR-100** | Experience Replay (`ER`) | 5,000 | `86.67%` | `90.1%` | `79.79%` | `16.74%` | [`xlcme1c3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/xlcme1c3) | Kém F-OAL `-3.73 pp` $\bar{A}$ và quên gấp `3.2×`. |
+| **CIFAR-100** | Official-Protocol `LwF` (`SGD`) | 0 | `46.29%` | `69.3%` | `23.34%` | `0.41%`\* | [`c5pjewk4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/c5pjewk4) | *Catastrophic rigidity*: học kém task mới nên $F_{\text{past}}$ thấp giả tạo. |
+| **CIFAR-100** | Adapted `LwF` (`AdamW`) | 0 | `29.63%` | `69.3%` | `11.21%` | `94.99%` | [`ifl3rz2u`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/ifl3rz2u) | *Recency collapse*: chỉ nhớ task vừa học, xóa sạch lớp cũ. |
+| **DTD** | **F-OAL Clean-Room (`A0`)** | **0** | **`85.08%`** | **`82.8%`** | **`76.06%`** | **`8.61%`** | [`nyukb6j0`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nyukb6j0) | Vượt paper `+2.28 pp` (trung bình 3 seeds **`85.85 ± 0.92%`**). |
+| **DTD** | `ER` / `Official LwF` / `Adapted LwF` | 5,000 / 0 | `53.00%` / `15.40%` / `25.00%` | `61.3%` / `40.9%` | `38.94%` / `8.56%` / `8.62%` | `29.74%` / `0.90%` / `90.90%` | [`q6pm84ej`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/q6pm84ej) · [`0068ne1c`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/0068ne1c) · [`uga0pme6`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/uga0pme6) | Trên tập ít mẫu (40 ảnh/lớp), SGD/AdamW 1-pass suy sụp nặng so với RLS. |
 
 ### 4.3. Kết quả Table 4 Ablation Đa Seed (3 Seeds `42, 123, 2026` × 4 Cấu hình × 3 Tập Dữ Liệu = 36 Runs)
 
@@ -332,41 +302,62 @@ Toàn bộ những tuyên bố trên của bài báo gốc được nhóm kiểm
 | **`A2` — Without Smooth Projection** | ✓ | ✗ | `90.58 ± 0.18%` *(-0.01 pp)* | `79.32 ± 1.97%` *(-6.53 pp)* | `60.40 ± 4.16%` *(-3.82 pp)* |
 | **`A3` — Without Both (Linear RLS)** | ✗ | ✗ | `90.16 ± 0.21%` *(-0.43 pp)* | `75.24 ± 1.26%` *(-10.61 pp)* | `57.75 ± 3.97%` *(-6.46 pp)* |
 
-> **Quy luật Khoa học Xuyên Tập Dữ Liệu:** Trên **CIFAR-100** (vật thể tự nhiên trùng miền với ImageNet-21K), CLS tầng cuối đã gần như khả tách tuyến tính nên `FF + SP` chỉ cộng thêm `+0.43 pp`. Ngược lại, khi lệch sang miền kết cấu bề mặt (**DTD**) hoặc hình thái tinh (**FGVC-Aircraft**), hợp nhất đặc trưng đa tầng (`FF`) và mở rộng phi tuyến theo Định lý Cover (`SP`) đóng vai trò sống còn, mang lại mức tăng ròng **`+10.61 ± 0.50 pp`** trên DTD và **`+6.46 ± 0.43 pp`** trên FGVC-Aircraft.
+> **Quy luật Xuyên Tập Dữ Liệu:** Trên **CIFAR-100** (gần ImageNet-21K), `FF + SP` chỉ tăng `+0.43 pp`; nhưng trên miền kết cấu bề mặt (**DTD**) và phân loại tinh (**FGVC-Aircraft**), tổ hợp này mang lại mức tăng ròng **`+10.61 ± 0.50 pp`** và **`+6.46 ± 0.43 pp`**.
 
 ---
 
-## 5. Giai đoạn II — Phân tích Phản biện Lý thuyết, Thực nghiệm Lab 2 & Poster A2
+## 5. Giai đoạn II — Phân tích Phản biện, Thực nghiệm `E1/E3` & `P0–P10` và Poster A2 (`v5`)
 
-Toàn bộ cơ sở chứng minh định lý xem tại [`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md) và báo cáo thực nghiệm 152 runs xem tại [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md) ([W&B Report Lab 2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Ph%C3%A2n-t%C3%ADch-Ph%E1%BA%A3n-bi%E1%BB%87n-L%C3%BD-thuy%E1%BA%BFt-Th%E1%BB%B1c-nghi%E1%BB%87m-Lab-2-Long-Tail-Scaling--VmlldzoxODM1OTE5Mg)).
+Giai đoạn II kết hợp trọn vẹn hệ thống phản biện toán học ([`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)), bộ thí nghiệm Lab 2 (`E1`, `E3` — [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) và chuỗi 11 thí nghiệm kiểm chứng đăng ký trước luật bác bỏ **`P0–P10`** ([`poster/README.md`](poster/README.md), [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md)) để chốt **Poster Khoa học Portrait A2 bản nộp chính thức `v5`** ([`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)) cùng [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg).
 
-### 5.1. Ba Điểm Mạnh Được Bảo Chứng (`S1–S3`) & Các Lỗi Nội Tại Phát Hiện Trong Bài Báo Gốc
-* **Ba điểm mạnh thực chất:** **(S1)** Đồng nhất thức Woodbury bảo toàn nghiệm tối ưu toàn cục một lượt không thiên lệch recency gradient; **(S2)** Bộ nhớ trạng thái cố định $\mathcal{O}(D^2 + DC)$ không phụ thuộc độ dài luồng dữ liệu, loại bỏ hoàn toàn backward pass ($\sim 70\%$ FLOPs); **(S3)** Cộng hưởng `FF + SP` đặc biệt hiệu quả khi chuyển miền sang bài toán kết cấu và phân loại tinh.
-* **Năm sai sót toán học / bất nhất nội tại được nhóm phát hiện trong PDF NeurIPS 2024:** **(1)** `Eq. (1)` trang 4 viết ngược thứ tự hợp hàm $B_1(B_2(x))$; **(2)** `Eq. (14)–(15)` trang 5 viết nhầm chi phí cập nhật $\mathbf{R}$ phụ thuộc số lớp $C$ thay vì $\Theta(D^2 S + DS^2 + S^3)$; **(3)** Số liệu FGVC-Aircraft tự mâu thuẫn giữa Mục 4.4 (`66.2%`), Table 2/4 (`62.2%`) và Table 6 (`61.1%`); **(4)** Mục 3.1 thiếu hệ số phương sai $1/d_{\text{in}}$ cho ma trận $\mathbf{P}$; **(5)** Mục 4.3 khẳng định phương sai cực nhỏ không cần báo cáo thanh sai số, trái ngược hướng dẫn NeurIPS Checklist #7.
+**Luận điểm trung tâm của Poster `v5`:** *F-OAL học một lượt không quên và rất gọn nhẹ, nhưng hiệu năng thực tế dựa trên **hai giả định ngầm**: (1) luồng dữ liệu cân bằng giữa các lớp và (2) ảnh mục tiêu nằm gần miền ảnh tiền huấn luyện của ViT đóng băng.*
 
-### 5.2. Trục Chính I (`L1` & `FD1`): Sụp đổ Lớp Hiếm Long-Tail OCIL & Giải pháp `BalancedOnlineRidgeRLS` (54 Runs)
-* **Phản biện lý thuyết (`Theorem L1`):** Mục 4.6 & Figure 3 của bài báo khẳng định chuẩn cột $\|\hat{\mathbf{w}}_c\|_2$ tự động đồng đều chống thiên lệch. Phép giải tích Sherman–Morrison chứng minh tính chất này **chỉ đúng khi $N_1 = \dots = N_C$**: dưới hàm mục tiêu bình phương nhãn $\{0, 1\}$ và nền kích hoạt dương $\sigma(\mathbf{h}\mathbf{P}) \in (0, 1)^D$, lớp hiếm $c$ bị $V - N_c$ mẫu âm kéo về $0$ khiến $\|\hat{\mathbf{w}}_c\|_2 \propto N_c$.
-* **Giải pháp 1 lượt, 0-replay (`FD1` — [`BalancedOnlineRidgeRLS`](src/foal/critical_analysis.py)):** Nhân trọng số tần suất nghịch đảo nhân quả $\omega_i = (N_{\text{ref}} / \hat{N}_{y_i}^{(t)})^\beta$ trực tiếp qua phép biến đổi $\tilde{\mathbf{x}}_i = \sqrt{\omega_i}\boldsymbol{\phi}_i$ trong cập nhật Woodbury (`FD1a`), kết hợp chuẩn hóa lũy thừa cột lúc suy luận $\hat{\mathbf{w}}_c / \|\hat{\mathbf{w}}_c\|_2^\tau$ (`FD1b`).
-* **Chứng minh thực nghiệm (CIFAR-100, 60,000 ảnh, seeds `42, 123, 2026`):** Khi $\rho = N_{\max}/N_{\min} = 100$, Vanilla F-OAL (`g34o8awx`) có $r(\|\hat{\mathbf{w}}_c\|_2, N_c) = +0.89$, làm nhóm 1/3 lớp hiếm sụp đổ **$-60.84\text{ pp}$** (`87.48%` $\to$ `26.64%`). Chỉ riêng chuẩn hóa suy luận `FD1b` (`kafjjzio`, **0 chi phí train**) khôi phục **`+28.50 pp`** (`55.14%`); kết hợp `FD1a+b` (`fqahbyt4`) khôi phục **`+42.67 pp` Tail Recall (`69.31 ± 1.62%`)** và **`+13.32 pp` $\bar{A}$ (`86.11 ± 0.17%`)** mà không lưu bất kỳ mẫu cũ nào.
+### 5.1. Ba Điểm Mạnh Được Bảo Chứng Bằng Thực Nghiệm (`S1–S3` trên Poster `v5`)
+1. **Điểm mạnh 1 (`S1` — Học từng batch ra đúng nghiệm học một lần):** Kiểm chứng trực tiếp (`P1`) trên cả **3 tập dữ liệu**: ma trận trọng số $\mathbf{W}$ cập nhật từng lô 10 ảnh bằng RLS khớp tuyệt đối với nghiệm Ridge giải một lần trên toàn bộ đặc trưng đã thấy, sai số tương đối chỉ ở mức làm tròn `float64`: **`7.4 × 10⁻¹⁰`** (CIFAR-100), **`9.6 × 10⁻¹²`** (DTD) và **`3.2 × 10⁻¹¹`** (FGVC-Aircraft), **dự đoán kiểm thử trùng khớp `100%`** ([`nsindbbk`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nsindbbk), [`2ws7bvma`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2ws7bvma)).
+2. **Điểm mạnh 2 (`S2` — Không lưu dữ liệu cũ mà vẫn ít quên hơn Replay):** Thí nghiệm **`P10`** (đăng ký trước luật bác bỏ tại [`results/poster/p10_replay_forgetting/PLAN.md`](results/poster/p10_replay_forgetting/PLAN.md)) đặt F-OAL, **ER** và **DER++** trên cùng một luồng đặc trưng, thứ tự lớp và 3 seeds (`42, 123, 2026`): trên CIFAR-100, F-OAL chỉ quên **`5.7%`**, thấp hơn hẳn **ER (`16.9%`)** và **DER++ (`20.6%`)** ở cả 3 seeds dù hai phương pháp Replay lưu tới `5,000` đặc trưng cũ ([`rkp8i5x3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/rkp8i5x3)). *(Trên DTD 40 ảnh/lớp, F-OAL quên `8.2%` vs ER `52.4%` và DER++ `67.1%` [`1zjq4hlj`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/1zjq4hlj)).*
+3. **Điểm mạnh 3 (`S3` — Bộ nhớ hằng số, không lan truyền ngược, đánh giá tốc độ trung thực):** F-OAL chỉ giữ $\mathbf{R} \in \mathbb{R}^{1000\times 1000}$ (`7.6 MB` `float64`) và $\mathbf{W}$, nhỏ hơn bộ đệm `5,000 × 768` (`14.6 MB` `float32`) của ER/DER++ và không tăng theo số ảnh; đồng thời đạt $A_{\text{last}}$ cao hơn NCM `+8.6 pp` và SLDA `+0.8 pp` ([`s3cbnbat`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/s3cbnbat)). Báo cáo cũng nêu trung thực: **trên đặc trưng đã trích sẵn**, cập nhật ma trận của F-OAL (`34s`) không nhanh hơn bộ phân loại tuyến tính ER (`5s`) trên cùng CPU — lợi thế tốc độ thực sự của F-OAL đến từ việc **loại bỏ hoàn toàn bước lan truyền ngược qua ViT**.
 
-### 5.3. Trục Chính II (`L2` & `FD2`): Quy Luật $\Theta(D^2)$, Đỉnh Double-Descent & Tự Hiệu Chỉnh `FD2` (98 Runs)
-* **Phản biện lý thuyết (`Critique L2`):** (i) Mở rộng chiều $D$ vấp phải bức tường chi phí bậc hai $\Theta(D^2)$; (ii) Khi tổng số mẫu nhỏ ($V \approx D$, như DTD $V=1{,}600$ hay Aircraft $V=3{,}334$), phổ Marchenko–Pastur sinh ra các trị riêng cực nhỏ $\sigma_r \to 0^+$. Nếu chọn $\gamma \ll 1$, bộ lọc Tikhonov $\frac{\sigma_r}{\sigma_r^2 + \gamma}$ khuếch đại nhiễu lên $\frac{1}{2\sqrt{\gamma}}$ gây nổ chuẩn $\|\hat{\mathbf{W}}\|_F$ (giải thích trực tiếp cú sập xuống `22.4%` ở Table 6 bài báo gốc).
-* **Giải pháp không tham số (`FD2` — [`compute_trace_scaled_gamma`](src/foal/critical_analysis.py)):** Tự động định cỡ $\gamma_{\text{auto}} = \gamma_0 \cdot \frac{\mathrm{tr}(\boldsymbol{\Phi}_1^\top\boldsymbol{\Phi}_1)}{0.25 V_1 D_{\text{ref}}} \cdot \max(1, D/V_{\text{est}})$ ngay sau Task 1 mà không cần tách tập validation.
-* **Chứng minh thực nghiệm:** Lũy thừa thời gian RLS thực nghiệm đạt **$\alpha = 2.11 \approx 2.00$** (`nbr04hu5`: `D=6000` chậm gấp `35.6×` và tốn `274.66 MB` chỉ đổi lấy `+0.77 pp` $\bar{A}$). Ở chế độ ít mẫu $V = 1{,}600$ (`kyj36qk9`), đúng tại ngưỡng nội suy $D = 2{,}000 \approx V$ với $\gamma = 10^{-3}$, chuẩn $\|\hat{\mathbf{W}}\|_F$ **nổ gấp `16×` lên `155.0`** kéo $A_{10}$ sập xuống **`72.64%`**; công thức tự động `FD2` triệt tiêu hoàn toàn đỉnh suy biến và đạt $\bar{A}$ cao nhất toàn lưới (**`88.19%`** ở $D = 4{,}000$).
+### 5.2. Trục Chính I trên Poster `v5` — Điểm yếu 1: Dữ liệu Lệch lớp (`Long-Tail OCIL`, `E1` + `P4`)
+* **Giả định ngầm & Cơ sở toán học:** Phương trình chuẩn luôn đúng của Ridge với nhãn one-hot $\{0, 1\}$ là $(\boldsymbol{\Phi}^\top\boldsymbol{\Phi} + \gamma\mathbf{I})\hat{\mathbf{w}}_c = N_c \hat{\boldsymbol{\mu}}_c$. Trong mô hình đơn giản hóa (tâm lớp trực giao, nhiễu đều), độ lớn cột trọng số $\|\hat{\mathbf{w}}_c\|_2 \approx \frac{N_c \alpha}{N_c \alpha^2 + V\sigma^2 + \gamma}$ giảm mạnh theo cỡ mẫu $N_c$. Figure 3 của bài báo gốc có các cột $\mathbf{W}$ đều nhau chỉ vì được vẽ trên tập **DTD cân bằng tuyệt đối** (mọi lớp đều 40 ảnh).
+* **Kiểm chứng thực nghiệm (`E1` 54 runs + `P4` kiểm chéo, 3 seeds):** Trên CIFAR-100 mất cân bằng mũ (phân bổ ngẫu nhiên đều 10 tasks để loại trừ nhiễu thứ tự), ở $\rho = N_{\max}/N_{\min} = 100$, tương quan $r(\|\hat{\mathbf{w}}_c\|_2, N_c) = \mathbf{+0.89}$, kéo $A_{\text{last}}$ của **1/3 lớp ít ảnh nhất rơi `60.8 pp`** (`87.5%` $\to$ **`26.6%`**, [`g34o8awx`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/g34o8awx)), tổng $\bar{A}$ tụt còn `72.8%`.
+* **Hướng phát triển 1 (1 lượt, 0 lưu mẫu — [`BalancedOnlineRidgeRLS`](src/foal/critical_analysis.py)):**
+  1. *Lúc học:* nhân trọng số ngược tần suất nhân quả $(N_{\text{ref}}/\hat{N}_c)^{0.65}$ vào đặc trưng và nhãn ngay trong bước cập nhật Woodbury.
+  2. *Lúc suy luận:* chia điểm lớp $c$ cho $\|\hat{\mathbf{w}}_c\|_2^{0.55}$ để lớp đông ảnh không lấn át.
+  * **Hiệu quả:** Khôi phục nhóm lớp hiếm trên CIFAR-100 từ `26.6%` $\to$ **`69.3%` (`+42.7 pp`)** và $\bar{A}$ lên `86.1%` ([`fqahbyt4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/fqahbyt4)); chỉ riêng bước chia cột (0 chi phí train) đạt `55.1%` ([`kafjjzio`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kafjjzio)). Kiểm chéo `P4` bằng trọng số lớp kiểu AIR trên CIFAR-100 đạt `86.9%` (`76.2%` lớp hiếm, [`fim2gobp`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/fim2gobp)), đồng thời nêu trung thực giới hạn: số mũ đặt tay chưa tối ưu và trên Aircraft ở $\rho = 100$ (33/100 lớp chỉ còn 1 ảnh) AIR chỉ nâng `26.1%` $\to$ `34.6%` ([`gsskpowl`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gsskpowl)).
 
-### 5.4. Các Điểm Yếu Đã Chứng Minh Còn Lại Ghi Nhận Tại `README.md` (`L3` & Độ Quên $F_{\text{past}}$)
-Theo quy định của mục *Empirical Demonstration* (đưa 2 trục điểm yếu + giải pháp nổi bật nhất lên Poster A2 và ghi nhận đầy đủ các điểm yếu đã chứng minh còn lại tại `README.md`), nhóm báo cáo chi tiết **2 phát hiện bổ trợ đã chứng minh thực nghiệm**:
-1. **Khuyết định luật tỷ lệ phương sai $\sigma_P^2 = \Theta(1/d_{\text{in}})$ gây bão hòa cứng hàm Sigmoid trên cả 3 bộ dữ liệu (`L3`):**
-   * Vì vector đầu ra `LayerNorm` có $\|\mathbf{h}\|_2^2 \approx d_{\text{in}} = 768$, khởi tạo $\mathbf{P} \sim \mathcal{N}(0, 1)$ đẩy độ lệch chuẩn tiền kích hoạt lên $\approx 19.3\text{–}20.7$, làm bão hòa cứng **`81.03%`** đơn vị trên CIFAR-100 (mất **$-3.95\text{ pp}$**, [`qw78us1k`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/qw78us1k) vs [`6whrot4z`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/6whrot4z)), bão hòa **`82.32%`** trên DTD (mất **$-16.48\text{ pp}$**, [`u7apoirr`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/u7apoirr) vs [`qel56wwv`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/qel56wwv)), và bão hòa **`81.25%`** trên FGVC-Aircraft (mất **$-18.78\text{ pp}$**, [`do82b0k3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/do82b0k3) vs [`bemgqzjf`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/bemgqzjf)). Áp đặt quy luật phương sai $\sigma_P^2 = 1/(3d_{\text{in}})$ đưa tỷ lệ bão hòa về đúng `0.00%` trên mọi phân phối (`P1`, `P2`).
-2. **Thiên lệch che lấp độ quên của công thức $F_{\text{past}}$ (*Underlearning Masks Forgetting*):**
-   * Từ đồng nhất thức phân rã $\Delta F_{\text{past}} = \Delta\overline{\text{Peak}} - \Delta\overline{\text{Final}}$ (chứng minh vi mô trên ma trận $10 \times 10$ của DTD tại [`docs/Limitations_2.md`](docs/Limitations_2.md)), mô hình học yếu ở giai đoạn đầu (như `A2/A3` khi tắt `SP`, hoặc `Official LwF`) có đỉnh ban đầu thấp nên hiệu số quên nhỏ giả tạo, chứng minh không bao giờ được đánh giá $F$ tách rời khỏi $\bar{A}$ và $A_{\text{last}}$.
+### 5.3. Trục Chính II trên Poster `v5` — Điểm yếu 2: Backbone Đóng băng (*Frozen ViT Ceiling*, `P9` + `P2/P3`)
+* **Giả định ngầm & Cơ sở lý thuyết:** Từ Điểm mạnh 1, tầng phân loại $\hat{\mathbf{W}}$ của F-OAL đã đạt nghiệm Ridge tối ưu toàn cục trên đặc trưng đóng băng $\sigma(f_\theta(\mathbf{X})\mathbf{P})$. Do $\theta$ không bao giờ được cập nhật, mọi giới hạn biểu diễn của $f_\theta$ trở thành **trần cứng**: ảnh càng rời xa miền tiền huấn luyện ImageNet, đặc trưng đóng băng càng khó tách lớp và bộ giải RLS không thể tự bù đắp.
+* **Kiểm chứng đăng ký trước (`P9` — [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md), 3 seeds):** Đối sánh trực tiếp khoảng cách giữa F-OAL đóng băng (nhánh A) và trần *joint full fine-tune* toàn bộ ViT (nhánh C) trên tập **gần miền pretrain (CIFAR-100)** và tập **xa miền pretrain (ImageNet-R, 200 lớp tranh vẽ/phác thảo/hoạt hình, `axiong/imagenet-r`)**:
 
-### 5.5. Poster Khoa học Khổ Dọc `Portrait A2` (`420.0 mm × 594.0 mm`, 1 Slide `.pptx`)
+| Nhánh Thực nghiệm (`P9`, 3 seeds `42/123/2026`) | CIFAR-100 *(gần pretrain)* $A_{\text{last}}$ / $\bar{A}$ | ImageNet-R *(xa pretrain)* $A_{\text{last}}$ / $\bar{A}$ | W&B Summary Runs |
+| :--- | :---: | :---: | :---: |
+| **A. F-OAL (ViT đóng băng — Paper)** | `85.71%` / `90.59%` | `70.06%` / `76.83%` | [`7vxtw5kg`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/7vxtw5kg) · [`mgdaw99i`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/mgdaw99i) |
+| **B. Hướng 2: Fine-tune ViT trên Task 1 rồi đóng băng** | **`86.69%`** *(+0.98 pp)* / `91.54%` | **`74.44%`** *(**+4.38 pp**)* / `81.53%` | [`7vxtw5kg`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/7vxtw5kg) · [`mgdaw99i`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/mgdaw99i) |
+| **C. Trần Offline Full Fine-Tune toàn tập** | `93.00%` | `85.81%` | [`jhfo9q9b`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/jhfo9q9b) · [`jbtg86y2`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/jbtg86y2) |
+| **Khoảng cách tới Trần (`C - A`)** | **`7.29 pp`** | **`15.75 pp`** *(gấp >2×!)* | Luật bác bỏ đạt: `15.75 - 7.29 = 8.46 >= 5 pp` |
 
-* **Tải file PowerPoint `.pptx` gốc (1 slide chuẩn in A2):** **[`poster/F-OAL_Critical_Analysis_Poster_A2.pptx`](poster/F-OAL_Critical_Analysis_Poster_A2.pptx)**
-* **Kịch bản thuyết trình 3.5 phút & 12 câu hỏi vấn đáp:** **[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md)**
+* **Đối chứng tách biệt Head vs. Backbone trên FGVC-Aircraft (`P2` & `P3`):** Trên cùng đặc trưng ViT của paper, đổi toàn bộ bộ phân loại (`F-OAL 54.5%` $\to$ `RanPAC 56.4%` $\to$ `SLDA 58.5%`) chỉ tăng tối đa **`+4.0 pp`** $A_{\text{last}}$ ([`wb2rsfl3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/wb2rsfl3)); ngược lại, giữ nguyên F-OAL nhưng đổi backbone từ `augreg2` (`54.5%`) sang **`DINOv2` (`70.4%`)** tăng tới **`+15.9 pp`** $A_{\text{last}}$ (`+15.6 pp` $\bar{A}$: `64.2% -> 79.8%`), còn hạ về `ViT-IN1k` tụt xuống `41.0%` ([`tywxbku2`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/tywxbku2)).
+* **Hướng phát triển 2 (First-Task Adaptation — tương tự APER / RanPAC Phase 1):** Fine-tune ViT trên riêng tập huấn luyện của Task 1 (5 epochs), sau đó đóng băng hoàn toàn để F-OAL chạy RLS cho cả luồng. Cách này kéo $A_{\text{last}}$ trên ImageNet-R tăng **`+4.38 pp`** (`70.06% -> 74.44%`, vượt ngưỡng kiểm định `>= 2 pp`) và lưu ý trung thực rằng bước thích nghi Task 1 phá vỡ ràng buộc 1-pass tại riêng Task 1.
 
-![Xem trước Poster Khoa học Portrait A2](poster/F-OAL_Critical_Analysis_Poster_A2_preview.png)
+### 5.4. Bảy Giới hạn & Phát hiện Đã Kiểm định Bổ sung (Bảng 1 Poster `v5` & Ghi nhận Đầy đủ theo Lab Book)
+Theo quy định của Lab Book (*ghi nhận chi tiết các điểm yếu đã kiểm chứng ngoài 2 trục chính của Poster tại `README.md`*), toàn bộ **7 phát hiện bổ sung** (6 dòng trong Bảng 1 của Poster `v5` + phân tích chỉ số độ quên) được tổng hợp kèm bằng chứng trực tiếp:
+
+1. **Chọn $\gamma, D$ bằng tập test (`P6`):** Paper không tách tập validation. Khi đo độ lạc quan (*chọn trên test − chọn trên validation online*), kết quả lệch **`4.45 pp`** trên Aircraft và **`2.36 pp`** trên DTD (vượt 1 độ lệch chuẩn giữa các seed); chọn $\gamma$ không nhìn tập test bằng **GCV** vẫn trả về $\gamma \approx 1$ cho điểm ngang mặc định ([`j2oi0qze`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/j2oi0qze), [`kvkijtum`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kvkijtum), [`tlg338cb`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/tlg338cb)).
+2. **$D$ lớn tốn bộ nhớ và thời gian bậc hai $\Theta(D^2)$, lợi ích nhỏ (`E3A`):** Khi tăng $D$ từ `1,000 -> 6,000`, bộ nhớ ma trận $\mathbf{R}$ phình gấp `36×` (`7.6 -> 274.7 MB`), thời gian RLS tăng theo lũy thừa đo được **$\alpha = 2.11$** (`35.6×` chậm hơn), trong khi $\bar{A}$ chỉ nhích thêm `0.77 pp` ([`nbr04hu5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nbr04hu5)). Đồng thời đính chính lỗi in thừa biến $C$ ở `Eq. (14)` trang 6 bài báo.
+3. **Suy biến Double-Descent khi $D \approx V$ và $\gamma$ quá nhỏ (`E3B`):** Ở chế độ ít mẫu $V = 1{,}600$ với $\gamma = 10^{-3}$, đúng tại ngưỡng nội suy $D = 2{,}000 \approx V$, chuẩn $\|\hat{\mathbf{W}}\|_F$ nổ gấp `16×` (`155.0`), kéo $A_{10}$ tụt `81.5% -> 72.6%` rồi hồi lên `78.5%` ở $D = 4{,}000$ ([`kyj36qk9`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kyj36qk9)). Công thức không tham số `FD2` ($\gamma_{\text{auto}}$) chặn hoàn toàn hiện tượng này (`88.2%` ở $D=4{,}000$); ở $\gamma = 1$ mặc định của paper thì không xảy ra sập.
+4. **Bài báo thiếu quy luật phương sai của ma trận chiếu $\mathbf{P}$ (`C1` — Lỗi mô tả):** Code gốc dùng Kaiming uniform $\mathcal{U}(\pm 1/\sqrt{768})$ (`0%` bão hòa), còn bài báo chỉ viết *"normal distribution"* (tr. 4); cài theo $\mathcal{N}(0, 1)$ khiến `>81%` đầu ra Sigmoid bão hòa cứng, mất `3.95 / 16.48 / 18.78 pp` trên CIFAR-100 / DTD / Aircraft ([`qw78us1k`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/qw78us1k), [`u7apoirr`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/u7apoirr), [`do82b0k3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/do82b0k3)).
+5. **Nhãn cũ bị đổi giữa luồng (`P8` & đối chứng `P5` — ngoài phạm vi OCIL chuẩn):** Khi ảnh bị nhiễu đổi miền nhưng nhãn giữ nguyên (`P5`, DTD), dữ liệu cũ vẫn có ích nên F-OAL giữ `68.8%` cao hơn RLS có hệ số quên $\lambda = 0.99$ (`65.4%`, mất `3.3 pp` [`zk1h1abj`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/zk1h1abj)). Nhưng khi 20/40 lớp DTD bị **đổi nhãn giữa luồng** (`P8`), F-OAL kẹt ở nhãn cũ (`56.3%`, NCM `48.1%`, SLDA `53.1%`), trong khi giảm trọng số batch cũ bằng $\lambda = 0.99$ nâng lên **`70.0%` (`+13.7 pp`)** ([`huy3g0s0`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/huy3g0s0)).
+6. **Ổn định số học `float32` vs `float64` (`P7`):** Ở cấu hình paper ($\gamma = 1, D = 1{,}000$), `float32` không sai lệch (`0.00 pp`). Tuy nhiên khi hạ $\gamma \le 0.01$, bất đối xứng tích lũy làm `float32` sụp còn **`8.1%`** (CIFAR-100) và **`9.4%`** (Aircraft) tại $\gamma = 0.001$ so với `90.5%` và `55.5%` ở `float64`; đối xứng hóa $\mathbf{R} \leftarrow \frac{1}{2}(\mathbf{R} + \mathbf{R}^\top)$ sau mỗi bước đủ cứu ổn định tại $\gamma = 0.01$ ([`gmd10cim`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gmd10cim), [`quyy8ena`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/quyy8ena)).
+7. **Thiên lệch che lấp độ quên $F_{\text{past}}$ & Sai sót nội tại PDF:** Chứng minh định lý $\Delta F_{\text{past}} = \Delta\overline{\text{Peak}} - \Delta\overline{\text{Final}}$ ([`docs/Limitations_2.md`](docs/Limitations_2.md)) giải thích hiện tượng học kém tạo độ quên thấp giả tạo; đồng thời ghi nhận lỗi hợp hàm ngược `Eq. (1)` $B_1(B_2(x))$ và mâu thuẫn số Aircraft giữa Mục 4.4 / Table 2 / Table 6 ([`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)).
+
+### 5.5. Poster Khoa học Khổ Dọc `Portrait A2` — Bản nộp Chính thức **`v5`** (`420.0 × 594.0 mm`, 1 Slide `.pptx`)
+
+* **File PowerPoint `.pptx` nộp chính thức (1 slide `Portrait A2`, bản `v5`):** **[`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)**
+* **Tài liệu ánh xạ mọi con số trên Poster `v5` $\to$ W&B Run & Luật bác bỏ:** **[`poster/README.md`](poster/README.md)**
+* **Kịch bản thuyết trình 3.5 phút & 15 câu hỏi vấn đáp cho Poster `v5`:** **[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md)**
+* *(Các phiên bản tiền nhiệm `F-OAL_Critical_Analysis_Poster_A2.pptx`, `poster_foal_nhom12.pptx`, `v2`–`v4` được lưu nguyên vẹn trong `poster/` để lưu vết quá trình phản biện nội bộ).*
+
+![Xem trước Poster Khoa học Portrait A2 — Bản nộp chính thức v5](poster/F-OAL_Poster_A2_v5_preview.png)
 
 ---
 
@@ -406,26 +397,44 @@ Theo quy định của mục *Empirical Demonstration* (đưa 2 trục điểm y
 | **Aircraft Table 4 (`3 seeds × A0–A3`)** | [`scripts/run_aircraft_ablation.py`](scripts/run_aircraft_ablation.py) | A0: [`2qksp3kv`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2qksp3kv), [`m1kze328`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/m1kze328), [`2qqecl0m`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2qqecl0m)<br>A1: [`4fsupq4x`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/4fsupq4x), [`0n4xc8ap`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/0n4xc8ap), [`no2junlu`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/no2junlu)<br>A2: [`yezjox78`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/yezjox78), [`37254a6g`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/37254a6g), [`tp4fd91q`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/tp4fd91q)<br>A3: [`gclk75xs`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gclk75xs), [`ergopmva`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/ergopmva), [`n8s1hjzc`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/n8s1hjzc) | A0 `64.22 ± 3.70%`; tổng lợi ích `FF + SP` đạt **`+6.46 ± 0.43 pp`**. |
 | **Aircraft `C1–C3` (`seed=42`)** | [`scripts/run_c1_aircraft_diagnostics.py`](scripts/run_c1_aircraft_diagnostics.py) | C1: [`do82b0k3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/do82b0k3), [`bemgqzjf`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/bemgqzjf), [`72oidkep`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/72oidkep) · C2: [`rkgjxdvs`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/rkgjxdvs) · C3: [`k0m9djvw`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/k0m9djvw), [`z64dog21`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/z64dog21), [`mb7h3mz9`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/mb7h3mz9) | C1 `+18.78 pp`, C2 `+14.64 pp`, 5 biến thể C3 chỉ lệch `0.51 pp`. |
 
-### 6.4. Lab 2 — Critical Analysis & Empirical Demonstration (`tag: lab2-empirical-demo`)
+### 6.4. Lab 2 — Long-Tail (`E1`) & Scaling/Double-Descent (`E3`) (`tag: lab2-empirical-demo`)
 
 | Thực nghiệm Lab 2 | Script / Module | W&B Run (`state=finished`) | Phát hiện Định lượng & Ý nghĩa |
 | :--- | :--- | :---: | :--- |
 | **E1 — Vanilla F-OAL Long-Tail (`3 seeds`)** | [`scripts/run_lab2_longtail.py`](scripts/run_lab2_longtail.py) | [Run `g34o8awx`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/g34o8awx) | Tương quan $r(\|\hat{\mathbf{w}}_c\|_2, N_c) = +0.89$; nhóm lớp hiếm sụp đổ **$-60.84\text{ pp}$** ở $\rho = 100$. |
-| **E1 — Norm Calibration `FD1b` (`3 seeds`)** | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) | [Run `kafjjzio`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kafjjzio) | Chuẩn hóa cột lúc suy luận ($\tau = 0.70$, **0 chi phí train**) khôi phục **`+28.50 pp`** Tail Recall. |
+| **E1 — Norm Calibration `FD1b` (`3 seeds`)** | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) | [Run `kafjjzio`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kafjjzio) | Chuẩn hóa cột lúc suy luận (**0 chi phí train**) khôi phục **`+28.50 pp`** Tail Recall (`55.14%`). |
 | **E1 — Balanced Woodbury `FD1a+b` (`3 seeds`)** | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) | [Run `fqahbyt4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/fqahbyt4) | Khôi phục **`+42.67 pp`** Tail Recall (`69.31%`) và **`+13.32 pp`** $\bar{A}$ (`86.11%`) với **0 mẫu lưu trữ**. |
-| **E3A — Quadratic $\Theta(D^2)$ Scaling (`3 seeds`)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `nbr04hu5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nbr04hu5) | Đính chính lỗi `Eq. (14)`: mũ thời gian RLS $\alpha = 2.11$ (`D=6000` chậm gấp `35.6×`, ma trận $\mathbf{R}$ tăng `36.0×`). |
-| **E3B — Sample-Rich Grid ($V=50{,}000$)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `1bns4np4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/1bns4np4) | Đối chứng dư xác định ($V \gg D$): phổ trị riêng cách xa $0$, ổn định trên toàn dải $\gamma \in [10^{-3}, 1]$. |
-| **E3B — Double-Descent & `FD2` ($V=1{,}600$)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `kyj36qk9`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kyj36qk9) | Bắt trọn đỉnh nổ chuẩn $\|\hat{\mathbf{W}}\|_F = 155.0$ tại $D = 2{,}000 \approx V$; `FD2` đạt $\bar{A}$ cao nhất toàn lưới (`88.19%`). |
+| **E3A — Quadratic $\Theta(D^2)$ Scaling (`3 seeds`)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `nbr04hu5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nbr04hu5) | Đính chính lỗi `Eq. (14)`: mũ thời gian RLS $\alpha = 2.11$ (`D=6000` chậm `35.6×`, ma trận $\mathbf{R}$ tăng `36.0×`). |
+| **E3B — Sample-Rich Grid ($V=50{,}000$)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `1bns4np4`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/1bns4np4) | Đối chứng dư xác định ($V \gg D$): phổ trị riêng cách xa $0$, bền vững theo $\gamma$. |
+| **E3B — Double-Descent & `FD2` ($V=1{,}600$)** | [`scripts/run_lab2_scaling_sensitivity.py`](scripts/run_lab2_scaling_sensitivity.py) | [Run `kyj36qk9`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kyj36qk9) | Bắt trọn đỉnh nổ chuẩn $\|\hat{\mathbf{W}}\|_F = 155.0$ tại $D = 2{,}000 \approx V$; `FD2` đạt `88.19%`. |
 
-### 6.5. Minh bạch Kiểm toán & Giới hạn Khả năng Tái lập Chính xác
-* **Các lượt chạy Pilot / Thử nghiệm lịch sử ngoài thống kê chính:** Các pilot kiểm thử giới hạn mẫu (`172e2y2y`, `b4bao7ql`, `euwibfmj`, `zzzeg0k6`, `ixsoajxj`, `no13lg4t`), lượt chạy đầy đủ partition DTD ngoài giao thức 40 mẫu/lớp (`u449ge40`, $\bar{A}=87.20\%$), bản đồng bộ trùng (`rce44mi0`), và 2 lượt lỗi lịch sử đã được thay thế (`97nxs96l` failed $\to$ thay bằng `xlcme1c3`; `jh6dbi0h` crashed $\to$ thay bằng `u449ge40`) được lưu giữ nguyên vẹn trên project để đảm bảo tính minh bạch nhật ký nhưng không gộp vào các bảng thống kê chính thức.
-* **Giới hạn Provenance của 4 source runs CIFAR-100 (`seed=42`):** Chi tiết kiểm toán đầy đủ tại [`docs/WANDB_PROVENANCE_AUDIT.md`](docs/WANDB_PROVENANCE_AUDIT.md) và [`docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md`](docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md): (1) Cả 4 runs gốc có `source_worktree_dirty=True` lúc chạy trên Colab; (2) Ba baselines CIFAR-100 (`xlcme1c3`, `c5pjewk4`, `ifl3rz2u`) thuộc loại `POST_HOC_IMPORT` từ kết quả GPU Colab đã xác minh SHA256 (thiếu `original_stdout_log` trực tiếp lúc train). Mọi thao tác bổ sung Artifact hay chuẩn hóa khóa hiển thị `summary/*_pct` đều có bản sao lưu bất biến kèm `.sha256` trong `results/headline_analysis/wandb_provenance_backups/` và `results/lab2_empirical/wandb_backups/`.
+### 6.5. Poster `v5` — Chuỗi 11 Thí nghiệm Kiểm chứng `P0–P10` (`tag: poster, summary` — 22 Summary Runs)
+
+| Mã | Câu hỏi Kiểm định | Script | W&B Summary Runs (`state=finished`) | Kết quả Định lượng Chính trên Poster `v5` |
+| :---: | :--- | :--- | :--- | :--- |
+| **P0** | Feature cache có khớp A0 đã báo cáo? | [`scripts/poster/p0_feature_cache_check.py`](scripts/poster/p0_feature_cache_check.py) | [`08stysqe`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/08stysqe) | Khớp `9/9` runs trên 3 tập dữ liệu, sai số `<= 0.01 pp`. |
+| **P1** | RLS từng batch có khớp Ridge giải 1 lần? | [`scripts/poster/p1_rls_equals_ridge.py`](scripts/poster/p1_rls_equals_ridge.py) | CIFAR/Aircraft [`nsindbbk`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/nsindbbk) · DTD [`2ws7bvma`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/2ws7bvma) | Lệch $7.4\cdot 10^{-10}$ / $9.6\cdot 10^{-12}$ / $3.2\cdot 10^{-11}$; dự đoán trùng **100%** (`S1`). |
+| **P2** | Cùng đặc trưng, đổi Head (`NCM/SLDA/RanPAC`) | [`scripts/poster/p2_head_swap.py`](scripts/poster/p2_head_swap.py) | CIFAR [`s3cbnbat`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/s3cbnbat) · DTD [`dj2lthl5`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/dj2lthl5) · Aircraft [`wb2rsfl3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/wb2rsfl3) | Aircraft: đổi head chỉ tăng tối đa `+4 pp` $A_{\text{last}}$ (`54.5 -> 58.5`). |
+| **P3** | Giữ F-OAL, đổi Backbone (`in1k` vs `DINOv2`) | [`scripts/poster/p2_head_swap.py`](scripts/poster/p2_head_swap.py) | CIFAR [`vx7n5xoz`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/vx7n5xoz) · DTD [`0vams0sa`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/0vams0sa) · Aircraft [`tywxbku2`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/tywxbku2) | Aircraft: đổi sang `DINOv2` tăng **`+15.9 pp`** $A_{\text{last}}$ (`54.5 -> 70.4`). |
+| **P4** | Kiểm chéo Long-Tail & AIR trên CIFAR / Aircraft | [`scripts/poster/p4_class_imbalance.py`](scripts/poster/p4_class_imbalance.py) | CIFAR [`fim2gobp`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/fim2gobp) · Aircraft [`gsskpowl`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gsskpowl) | CIFAR AIR `72.4 -> 86.9`; Aircraft AIR chỉ lên `26.1 -> 34.6` (giới hạn Hướng 1). |
+| **P5** | Ảnh đổi miền, nhãn giữ nguyên (`DTD`) | [`scripts/poster/p5_domain_drift.py`](scripts/poster/p5_domain_drift.py) | DTD [`zk1h1abj`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/zk1h1abj) | F-OAL (`68.8%`) vẫn vượt $\lambda = 0.99$ (`65.4%`) khi nhãn không đổi. |
+| **P6** | Chọn $\gamma, D$ trên test vs validation & GCV | [`scripts/poster/p6_gamma_dim_selection.py`](scripts/poster/p6_gamma_dim_selection.py) | CIFAR [`tlg338cb`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/tlg338cb) · DTD [`kvkijtum`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/kvkijtum) · Aircraft [`j2oi0qze`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/j2oi0qze) | Lạc quan chọn trên test: `4.5 pp` (Aircraft), `2.4 pp` (DTD); GCV $\to \gamma \approx 1$. |
+| **P7** | RLS ở `float32` vs `float64` & đối xứng hóa $\mathbf{R}$ | [`scripts/poster/p7_float32_precision.py`](scripts/poster/p7_float32_precision.py) | CIFAR [`gmd10cim`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gmd10cim) · Aircraft [`quyy8ena`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/quyy8ena) | Ổn ở $\gamma=1$; vỡ ở $\gamma=0.001$ (`8.1%` CIFAR / `9.4%` Aircraft). |
+| **P8** | Nhãn cũ bị đổi giữa luồng (`DTD`) | [`scripts/poster/p8_label_swap.py`](scripts/poster/p8_label_swap.py) | DTD [`huy3g0s0`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/huy3g0s0) | F-OAL kẹt nhãn cũ (`56.3%`) vs hệ số quên $\lambda = 0.99$ (`70.0%`). |
+| **P9** | **Trần Backbone Đóng băng (CIFAR vs ImageNet-R)** | [`scripts/poster/p9_frozen_ceiling.py`](scripts/poster/p9_frozen_ceiling.py) | CIFAR [`7vxtw5kg`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/7vxtw5kg) · ImageNet-R [`mgdaw99i`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/mgdaw99i) | Cách trần `7.3` vs **`15.8 pp`**; Hướng 2 fine-tune Task 1 tăng **`+4.4 pp`** (`Điểm yếu 2`). |
+| **P10** | **So độ quên ER & DER++ cùng harness (`3 seeds`)** | [`scripts/poster/p10_replay_forgetting.py`](scripts/poster/p10_replay_forgetting.py) | CIFAR [`rkp8i5x3`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/rkp8i5x3) · DTD [`1zjq4hlj`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/1zjq4hlj) | CIFAR: quên F-OAL **`5.7%`** vs ER **`16.9%`** vs DER++ **`20.6%`** (`S2`, `S3`). |
+
+*(Ngoài 22 summary runs trên, 32 runs từng seed/nhánh chi tiết của `P9` và `P10` cũng đã đồng bộ đầy đủ với nhãn `poster` trên cùng W&B project).*
+
+### 6.6. Minh bạch Kiểm toán & Giới hạn Khả năng Tái lập Chính xác
+* **Các lượt chạy Pilot / Lịch sử ngoài thống kê chính:** Các pilot giới hạn mẫu (`172e2y2y`, `b4bao7ql`, `euwibfmj`, `zzzeg0k6`, `ixsoajxj`, `no13lg4t`), lượt DTD không giới hạn 40 mẫu/lớp (`u449ge40`, $\bar{A}=87.20\%$), bản đồng bộ trùng (`rce44mi0`), và 2 lượt lỗi lịch sử đã thay thế (`97nxs96l` failed $\to$ `xlcme1c3`; `jh6dbi0h` crashed $\to$ `u449ge40`) được giữ nguyên trên project để minh bạch lịch sử nhưng không gộp vào bảng chính.
+* **Giới hạn Provenance của 4 source runs Lab 1 CIFAR-100 (`seed=42`):** Chi tiết kiểm toán tại [`docs/WANDB_PROVENANCE_AUDIT.md`](docs/WANDB_PROVENANCE_AUDIT.md) và [`docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md`](docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md): cả 4 runs gốc có `source_worktree_dirty=True` lúc chạy Colab; 3 baselines (`xlcme1c3`, `c5pjewk4`, `ifl3rz2u`) thuộc loại `POST_HOC_IMPORT` đã xác minh SHA256. Mọi thao tác gắn Artifact hay đồng bộ khóa hiển thị đều có snapshot backup kèm `.sha256`.
 
 ---
 
-## 7. Bản đồ Toàn bộ Tài liệu Chuyên sâu (`docs/*.md`) & Tài liệu Tham khảo
+## 7. Bản đồ Toàn bộ Tài liệu Chuyên sâu (`docs/*.md`, `poster/`) & Tài liệu Tham khảo
 
-### 7.1. Chỉ mục Báo cáo Khoa học trong `docs/`
+### 7.1. Chỉ mục Báo cáo Khoa học
 
 | Nhóm Chủ đề | Tài liệu Chuyên sâu | Nội dung Cốt lõi |
 | :--- | :--- | :--- |
@@ -433,11 +442,18 @@ Theo quy định của mục *Empirical Demonstration* (đưa 2 trục điểm y
 | **Tái lập & Kiểm toán CIFAR-100** | [`docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md`](docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md)<br>[`docs/CIFAR100_MULTISEED_ABLATION_REPORT.md`](docs/CIFAR100_MULTISEED_ABLATION_REPORT.md)<br>[`docs/CIFAR100_PREPROCESSING_AUDIT.md`](docs/CIFAR100_PREPROCESSING_AUDIT.md)<br>[`docs/original_vs_ours_protocol.md`](docs/original_vs_ours_protocol.md) | Báo cáo Headline Comparison, phân tích đa seed Table 4 (`42, 123, 2026`), kiểm toán khớp bitwise `C3-D` và đối chiếu từng dòng lệnh với code tác giả. |
 | **Mở rộng Đa Miền: DTD & Aircraft** | [`docs/dtd_ablation_report.md`](docs/dtd_ablation_report.md)<br>[`docs/Limitations.md`](docs/Limitations.md) · [`docs/Limitations_2.md`](docs/Limitations_2.md)<br>[`docs/aircraft_ablation_report_vi.md`](docs/aircraft_ablation_report_vi.md) | Phân tích giai thừa $2 \times 2$ trên DTD & FGVC-Aircraft, kiểm định thống kê cặp và chứng minh định lý *Nghịch lý Độ quên khi tắt Smooth Projection*. |
 | **Kiểm toán Pháp y W&B** | [`docs/WANDB_PROVENANCE_AUDIT.md`](docs/WANDB_PROVENANCE_AUDIT.md)<br>[`docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md`](docs/WANDB_PROVENANCE_REMEDIATION_REPORT.md) | Hồ sơ kiểm toán nguồn gốc các runs W&B, bảng đối chiếu checksum SHA256 của toàn bộ Provenance Artifacts (`v0`). |
-| **Critical Analysis, Lab 2 & Poster** | [`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)<br>[`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)<br>[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | Chứng minh toán học `S1–S3`, `L1–L3`, giải pháp 0-replay `FD1–FD3`, báo cáo 152 runs Lab 2 và cẩm nang thuyết trình & phản biện Poster A2. |
+| **Critical Analysis, Lab 2 & Poster `v5`** | [`poster/README.md`](poster/README.md)<br>[`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md) · [`results/poster/figures/tables.md`](results/poster/figures/tables.md)<br>[`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)<br>[`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)<br>[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) | Toàn bộ kế hoạch đăng ký trước, luật bác bỏ, bảng ánh xạ số liệu Poster `v5` (`P0–P10` & `E1/E3`), chứng minh toán học và kịch bản thuyết trình + 15 câu hỏi vấn đáp Poster Workshop. |
 
 ### 7.2. Tài liệu Tham khảo
-1. **Zhuang, H., Liu, Y., He, R., Tong, K., Zeng, Z., Chen, C., Wang, Y., & Chau, L.-P. (2024).** *F-OAL: Forward-only Online Analytic Learning with Fast Training and Low Memory Footprint in Class Incremental Learning*. Advances in Neural Information Processing Systems (NeurIPS), 37, 41517–41538.
-2. **Huo, Z., Gu, B., & Huang, H. (2018).** *Training Neural Networks Using Features Replay*. ICML 2018, pp. 2098–2106.
-3. **Cover, T. M. (1965).** *Geometrical and Statistical Properties of Systems of Linear Inequalities with Applications in Pattern Recognition*. IEEE Transactions on Electronic Computers, EC-14(3), 326–334.
-4. **Marchenko, V. A., & Pastur, L. A. (1967).** *Distribution of Eigenvalues for Some Sets of Random Matrices*. Mathematics of the USSR-Sbornik, 1(4), 457–483.
-5. **Menon, A. K., Jayasumana, S., Rawat, A. S., Jain, H., Veit, A., & Kumar, S. (2021).** *Long-Tail Learning via Logit Adjustment*. ICLR 2021.
+1. **Zhuang, H., Liu, Y., He, R., Tong, K., Zeng, Z., Chen, C., Wang, Y., & Chau, L.-P. (2024).** *F-OAL: Forward-only Online Analytic Learning with Fast Training and Low Memory Footprint in Class Incremental Learning*. NeurIPS 2024, 37, 41517–41538.
+2. **Haykin, S. (2002).** *Adaptive Filter Theory* (4th ed.). Prentice Hall *(RLS & forgetting factor)*.
+3. **Fang, Y., et al. (2024).** *AIR: Analytic Imbalance Rectifier for Class-Incremental Learning*. arXiv:2408.10349.
+4. **Oquab, M., et al. (2024).** *DINOv2: Learning Robust Visual Features without Supervision*. TMLR 2024.
+5. **Golub, G. H., Heath, M., & Wahba, G. (1979).** *Generalized Cross-Validation as a Method for Choosing a Good Ridge Parameter*. Technometrics, 21(2), 215–223.
+6. **Zhou, D.-W., et al. (2024).** *Revisiting Class-Incremental Learning with Pre-Trained Models: Generalizability and Adaptivity are All You Need (APER)*. IJCV 2024.
+7. **McDonnell, M. D., Gong, D., Parvaneh, A., Abbasnejad, E., & van den Hengel, A. (2023).** *RanPAC: Random Projections and Pre-trained Models for Continual Learning*. NeurIPS 2023.
+8. **Hendrycks, D., et al. (2021).** *The Many Faces of Robustness: A Critical Analysis of Out-of-Distribution Generalization (ImageNet-R)*. ICCV 2021.
+9. **Hayes, T. L., & Kanan, C. (2020).** *Lifelong Machine Learning with Deep Streaming Linear Discriminant Analysis (Deep SLDA)*. CVPRW 2020.
+10. **Buzzega, P., Boschini, M., Porrello, A., Abati, D., & Calderara, S. (2020).** *Dark Experience for General Continual Learning: a Strong, Simple Baseline (DER++)*. NeurIPS 2020.
+11. **Cover, T. M. (1965).** *Geometrical and Statistical Properties of Systems of Linear Inequalities with Applications in Pattern Recognition*. IEEE Trans. EC, 1965.
+12. **Marchenko, V. A., & Pastur, L. A. (1967).** *Distribution of Eigenvalues for Some Sets of Random Matrices*. Math. USSR-Sbornik, 1967.

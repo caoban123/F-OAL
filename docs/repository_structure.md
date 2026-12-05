@@ -19,6 +19,7 @@ F-OAL/
 │   ├── rls.py                                    # OnlineRidgeRLS cập nhật đệ quy Woodbury chính xác ở float64
 │   ├── model.py                                  # Pipeline FOALModel hoàn chỉnh, mở rộng cột phân loại động
 │   ├── critical_analysis.py                      # [LAB 2] BalancedOnlineRidgeRLS (FD1), Trace-Scaled Ridge (FD2), Long-Tail & Corruptions
+│   ├── poster/                                   # [POSTER P0–P10] Heads (NCM, SLDA, RanPAC, AIR, λ-RLS), ImageNet-R, Ridge Grid & GCV
 │   ├── datasets.py                               # Bộ nạp luồng OCIL 1-pass (0-replay), kiểm soát 4 hạt giống độc lập
 │   ├── dataset_adapters/                         # Bộ nạp tự động từ Hugging Face cho DTD (tanganke/dtd) & FGVC-Aircraft
 │   ├── baselines/                                # Các baseline đối chứng: Experience Replay (er.py), LwF (lwf.py, official_lwf.py)
@@ -37,11 +38,11 @@ F-OAL/
 │   ├── train.py / train_baseline.py / evaluate.py# Huấn luyện F-OAL, huấn luyện Baselines & đánh giá checkpoint độc lập
 │   ├── ablation.py / run_cifar100_multiseed_ablation.py / run_aircraft_ablation.py
 │   ├── run_c1_*.py / run_c2_*.py / run_c3_*.py   # Chuỗi thực nghiệm chẩn đoán C1–C3 trên CIFAR-100, DTD, Aircraft
-│   ├── run_lab2_longtail.py                      # [LAB 2 — E1] Stress-test Long-Tail OCIL & kiểm chứng FD1
-│   ├── run_lab2_scaling_sensitivity.py           # [LAB 2 — E3] Quét quy luật bậc hai Θ(D²), Double-Descent & kiểm chứng FD2
-│   ├── run_lab2_corruptions.py                   # [LAB 2 — E2] Đánh giá độ bền vững dưới nhiễu cảm biến (Noise/Blur/JPEG/Contrast)
+│   ├── run_lab2_longtail.py / run_lab2_scaling_sensitivity.py / run_lab2_corruptions.py
+│   ├── poster/                                   # [POSTER P0–P10] p0..p10 scripts, p9_finetune, extract_features, log_summary_runs
 │   ├── sync_lab2_to_wandb.py / harmonize_wandb_workspace_and_runs.py
-│   └── build_poster_assets.py / build_poster_a2_pptx.py  # Xuất đồ họa cao phân giải & đóng gói Poster Portrait A2 (.pptx)
+│   ├── build_poster_assets_v2.py / build_poster_a2_v2.py / poster_theme.py  # Xuất Poster A2 bản nộp chính thức v5 (theme_classic)
+│   └── build_poster_assets.py / build_poster_a2_pptx.py  # Bản dựng Poster Lab 2 tiền nhiệm
 │
 ├── notebooks/                                    # Bộ Jupyter Notebooks chạy thực tế trên Google Colab / Kaggle GPU
 │   ├── foal_cifar100_full_reproduction.ipynb / foal_cifar100_multiseed_ablation.ipynb / foal_cifar100_headline_final.ipynb
@@ -50,19 +51,23 @@ F-OAL/
 │   └── foal_lab2_empirical_demonstration.ipynb   # [LAB 2] Notebook tái lập đầu-cuối toàn bộ thực nghiệm Phản biện & Giải pháp
 │
 ├── poster/                                       # Học liệu Poster Khoa học Khổ dọc Portrait A2 (420 mm × 594 mm)
-│   ├── F-OAL_Critical_Analysis_Poster_A2.pptx    # File trình chiếu .pptx 1 slide duy nhất nộp Moodle
-│   ├── F-OAL_Critical_Analysis_Poster_A2_preview.png
-│   └── assets/                                   # Sơ đồ kiến trúc, bảng công thức LaTeX & biểu đồ đa panel chuẩn mù màu
+│   ├── F-OAL_Poster_A2_v5.pptx                   # [BẢN NỘP CHÍNH THỨC v5] File .pptx 1 slide duy nhất (theme_classic, Cambria)
+│   ├── F-OAL_Poster_A2_v5_preview.png            # Ảnh kết xuất thực tế của Poster v5
+│   ├── README.md                                 # Bảng ánh xạ toàn bộ số liệu Poster v5 -> W&B runs & luật bác bỏ P0–P10
+│   ├── assets_v2/                                # Hình đồ họa, công thức LaTeX & Figure 1 gốc cho Poster v2–v5
+│   └── F-OAL_Poster_A2_v{2,3,4}.pptx / F-OAL_Critical_Analysis_Poster_A2.pptx  # Các bản tiền nhiệm lưu vết chỉnh sửa
 │
 ├── results/                                      # Kết quả JSON/CSV/PNG đã xác minh (không commit file trọng số .pt/.zip lớn)
 │   ├── README.md                                 # Chỉ mục chi tiết cấu trúc kết quả thực nghiệm
 │   ├── cifar100_multiseed/ · table4_analysis/ · headline_analysis/ · c1_analysis/ · c2_analysis/ · c3_analysis/
 │   ├── dtd/ · dtd_table4_analysis/ · headline_dtd_analysis/ · aircraft_ablation/
-│   └── lab2_empirical/                           # [LAB 2] Tổng hợp 54 runs E1, 98 runs E3, biểu đồ & manifest W&B
+│   ├── lab2_empirical/                           # [LAB 2] Tổng hợp 54 runs E1, 98 runs E3, biểu đồ & manifest W&B
+│   └── poster/                                   # [POSTER P0–P10] Kết quả P0–P10, P9 Frozen Ceiling, P10 ER/DER++, tables.md & figures
 │
 ├── tests/                                        # Hệ thống kiểm thử tự động (CPU-safe trên CI + kiểm thử đối chiếu lịch sử)
 │   ├── test_rls.py / test_projection.py / test_model.py / test_metrics.py
-│   ├── test_critical_analysis.py                 # [LAB 2] Kiểm thử nghiệm đóng Weighted Woodbury, Long-Tail, Corruptions & GCV
+│   ├── test_critical_analysis.py                 # [LAB 2] Kiểm thử Weighted Woodbury, Long-Tail, Corruptions & GCV
+│   ├── test_poster_heads.py                      # [POSTER] Kiểm thử NCM, SLDA, RanPAC, AIR, λ-RLS & khớp nghiệm đóng
 │   └── test_*_ablation*.py / test_*_dtd*.py / test_backfill_wandb_provenance_backup.py
 │
 └── docs/                                         # Hệ thống báo cáo khoa học, kiểm toán nguồn gốc & kịch bản bảo vệ
