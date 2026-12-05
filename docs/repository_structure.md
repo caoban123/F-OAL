@@ -41,7 +41,7 @@ F-OAL/
 │   ├── run_lab2_longtail.py / run_lab2_scaling_sensitivity.py / run_lab2_corruptions.py
 │   ├── poster/                                   # [POSTER P0–P10] p0..p10 scripts, p9_finetune, extract_features, log_summary_runs
 │   ├── sync_lab2_to_wandb.py / harmonize_wandb_workspace_and_runs.py
-│   └── build_poster_assets_v2.py / build_poster_a2_v2.py / poster_theme.py  # Xuất Poster A2 bản nộp chính thức v5 (theme_classic)
+│   └── build_poster_assets_v2.py / build_poster_a2_v2.py / poster_theme.py  # Xuất Poster A2 v5 tiếng Việt (theme_classic); bản nộp tiếng Anh sửa trên Canva
 │
 ├── notebooks/                                    # Bộ Jupyter Notebooks chạy thực tế trên Google Colab / Kaggle GPU
 │   ├── foal_cifar100_full_reproduction.ipynb / foal_cifar100_multiseed_ablation.ipynb / foal_cifar100_headline_final.ipynb

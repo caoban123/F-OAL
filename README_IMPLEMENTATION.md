@@ -112,7 +112,7 @@ python -m pytest -v tests/test_poster_heads.py tests/test_critical_analysis.py
 # 2. Vẽ lại hình & bảng tổng hợp từ kết quả results/poster/
 python scripts/poster/make_figures.py --results results/poster
 
-# 3. Tái xuất đồ họa & đóng gói Poster A2 bản nộp chính thức v5 (theme_classic, Cambria)
+# 3. Tái xuất đồ họa & đóng gói Poster A2 v5 tiếng Việt (theme_classic, Cambria); bản nộp tiếng Anh sửa trên Canva
 # Linux / macOS:
 POSTER_THEME=classic python scripts/build_poster_assets_v2.py
 POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx

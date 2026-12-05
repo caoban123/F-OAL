@@ -7,12 +7,14 @@
 [`F-OAL_Poster_A2_EN.pptx`](F-OAL_Poster_A2_EN.pptx) (PDF in: [`F-OAL_Poster_A2_EN.pdf`](F-OAL_Poster_A2_EN.pdf), ảnh: [`F-OAL_Poster_A2_EN_preview.png`](F-OAL_Poster_A2_EN_preview.png)).
 Dịch từ v5 sang tiếng Anh và sửa tiếp trên Canva; không dựng lại bằng script. Khác v5:
 
-* Tiêu đề: "…but it assumes balanced classes and images close to pretraining". Điểm yếu 2 ghi "Assumption" thay cho "Hidden assumption", vì paper (trang 10, mục 4.8) đã tự nêu limitation "reliance on a powerful pre-trained backbone encoder". Điểm yếu 1 giữ "Hidden assumption" vì paper không nhắc chuyện lệch lớp.
+* Tiêu đề: "F-OAL: One Pass, Little Forgetting — But Sensitive to Class Imbalance and Large Domain Gaps". "Domain gap" là chữ APER [6] và RanPAC [7] dùng cho khoảng cách giữa dữ liệu pretrain và dữ liệu đích; không dùng "domain shift" vì trong continual learning chữ đó hay hiểu là phân phối đổi giữa các task trong stream (P5 đã thử kiểu đó, giả thuyết không đứng). Điểm yếu 2 ghi "Assumption" thay cho "Hidden assumption", vì paper (trang 10, mục 4.8) đã tự nêu limitation "reliance on a powerful pre-trained backbone encoder". Điểm yếu 1 giữ "Hidden assumption" vì paper không nhắc chuyện lệch lớp.
 * Điểm yếu 2: "W is already the optimal ridge fit… the main lever left is the features" (head đổi được vài điểm, xem Hình 3 phải, nên không viết "only the features").
 * Điểm yếu 1: số lớp hiếm ở ρ = 100 lấy cùng một lượt P4 (`fim2gobp`): F-OAL 26.1, NCM 65.2, SLDA 65.6.
 * Ô "Two other checks": N(0, 1) ghi là cách đọc theo chữ "normal distribution" (paper không ghi phương sai); số 16.5 / 18.8 ghi rõ ViT-B/16 in1k, seed 42 (`u7apoirr`, `do82b0k3`).
 * Tài liệu [3] AIR: tác giả đầu là Di Fang. [2] bỏ ghi chú "forgetting factor".
-* Mã run W&B không ghi giữa câu nữa: mỗi số trỏ tới [9]–[18], mã run nằm ở dòng cuối References. Khổ file đúng A2 (420 × 594 mm).
+* Mã run W&B không ghi giữa câu nữa: mỗi số trỏ tới [9]–[18]; bảng hình → config → run nằm trong W&B Report Poster A2 (QR góc phải trên, link ở đầu file này). Khổ file đúng A2 (420 × 594 mm).
+* Dải chú thích cuối poster: viết tắt (RLS, DTD, ER/DER++, NCM, SLDA, GCV), chỉ số (A_last, A_avg, F) và mọi ký hiệu trong hai hộp công thức (W, ŵ_c, R, Φ, Ω, σ, f_θ, θ₁, 𝒟₁, ℒ_CE, N_c, V, μ̂_c, α, σ², ρ, γ, D). α, V, σ² theo mô hình đơn giản ở `docs/CRITICAL_ANALYSIS_REPORT.md` (L1.2).
+* Điểm yếu 1: Fig. 3 của paper ghi "columns of W of similar length" (không phải "equal"): hình cho thấy độ dài cột gần nhau, không bằng hẳn.
 
 ## Poster v5 (2026-12-03, bản tiếng Việt, trước bản nộp cuối)
 

@@ -35,7 +35,7 @@ Toàn bộ thực nghiệm từ Lab 1 (Tái lập) đến Lab 2 & Poster A2 (`E1
 | **Lab 1 — Tái lập & Mở rộng** | Headline Table 2 + Multi-Seed Table 4 (36 runs) + Chẩn đoán C0–C3 trên **CIFAR-100, DTD, Aircraft** | [`scripts/reproduce_cifar100.py`](scripts/reproduce_cifar100.py) · [`configs/`](configs/) | [`docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md`](docs/CIFAR100_FINAL_REPRODUCTION_REPORT.md) · [`docs/dtd_ablation_report.md`](docs/dtd_ablation_report.md) · [`docs/aircraft_ablation_report_vi.md`](docs/aircraft_ablation_report_vi.md) |
 | **Milestone 3 — Critical Analysis** | Kiểm toán giả định ẩn, lỗi nội tại PDF, điểm mạnh (`S1–S3`), hạn chế lý thuyết & luật bác bỏ đặt trước khi chạy | — | [`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md) · [`poster/README.md`](poster/README.md) · [`docs/Limitations_2.md`](docs/Limitations_2.md) |
 | **Lab 2 — Empirical Demo (`E1/E3` + `P0–P10`)** | Thực nghiệm **Long-Tail (`E1`, `P4`)**, **Frozen Backbone Ceiling (`P9`, ImageNet-R vs CIFAR-100)**, **Head/Backbone/Replay Swaps (`P2`, `P3`, `P10` ER & DER++)**, **Scaling/GCV/Float32/Drift (`E3`, `P5–P8`)** | [`src/foal/critical_analysis.py`](src/foal/critical_analysis.py) · [`src/foal/poster/`](src/foal/poster/) · [`scripts/poster/`](scripts/poster/) | [`poster/README.md`](poster/README.md) · [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md) · [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md) |
-| **Poster Workshop (Bản nộp chính thức `v5`)** | Poster khoa học **1 slide `Portrait A2 (420 × 594 mm)`** bản `v5` (`theme_classic`, Cambria) + Kịch bản bảo vệ 3.5 phút & 15 câu vấn đáp | [`scripts/build_poster_a2_v2.py`](scripts/build_poster_a2_v2.py) · [`scripts/build_poster_assets_v2.py`](scripts/build_poster_assets_v2.py) | **[`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)** · [`poster/F-OAL_Poster_A2_v5_preview.png`](poster/F-OAL_Poster_A2_v5_preview.png) · [`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) |
+| **Poster Workshop (Bản nộp chính thức: tiếng Anh)** | Poster khoa học **1 slide `Portrait A2 (420 × 594 mm)`**, bản tiếng Anh dịch từ `v5` và sửa trên Canva + Kịch bản bảo vệ 3.5 phút & 15 câu vấn đáp | [`scripts/build_poster_a2_v2.py`](scripts/build_poster_a2_v2.py) · [`scripts/build_poster_assets_v2.py`](scripts/build_poster_assets_v2.py) (dựng `v5`) | **[`poster/F-OAL_Poster_A2_EN.pptx`](poster/F-OAL_Poster_A2_EN.pptx)** · [`poster/F-OAL_Poster_A2_EN.pdf`](poster/F-OAL_Poster_A2_EN.pdf) · [`poster/F-OAL_Poster_A2_EN_preview.png`](poster/F-OAL_Poster_A2_EN_preview.png) · [`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md) |
 
 ### Mục lục Nội dung
 1. [Kiến trúc Hệ thống, Cấu trúc Mã nguồn & Thư viện Phụ trợ](#1-kiến-trúc-hệ-thống-cấu-trúc-mã-nguồn--thư-viện-phụ-trợ)
@@ -138,7 +138,7 @@ python -m scripts.reproduce_cifar100 --mode full --config configs/c3_d_bilinear_
 # 5. Chạy kiểm thử chuyên biệt cho Lab 2 & bộ thí nghiệm Poster P0–P10
 python -m pytest -v tests/test_critical_analysis.py tests/test_poster_heads.py
 
-# 6. Tái xuất đồ họa & đóng gói lại Poster A2 bản nộp chính thức v5 (theme_classic, Cambria)
+# 6. Tái xuất đồ họa & đóng gói lại Poster A2 v5 tiếng Việt (theme_classic, Cambria); bản nộp tiếng Anh sửa trên Canva, không dựng bằng script
 # PowerShell: $env:POSTER_THEME="classic"; python scripts/build_poster_assets_v2.py; python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
 POSTER_THEME=classic python scripts/build_poster_assets_v2.py
 POSTER_THEME=classic python scripts/build_poster_a2_v2.py poster/F-OAL_Poster_A2_v5.pptx
@@ -308,7 +308,7 @@ Lượt chạy tái lập độc lập đầu tiên từ mô tả chữ trên CI
 
 ## 5. Giai đoạn II — Phân tích Phản biện, Thực nghiệm `E1/E3` & `P0–P10` và Poster A2 (`v5`)
 
-Giai đoạn II kết hợp trọn vẹn hệ thống phản biện toán học ([`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)), bộ thí nghiệm Lab 2 (`E1`, `E3` — [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) và chuỗi 11 thí nghiệm kiểm chứng đăng ký trước luật bác bỏ **`P0–P10`** ([`poster/README.md`](poster/README.md), [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md)) để chốt **Poster Khoa học Portrait A2 bản nộp chính thức `v5`** ([`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)) cùng [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg).
+Giai đoạn II kết hợp trọn vẹn hệ thống phản biện toán học ([`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)), bộ thí nghiệm Lab 2 (`E1`, `E3` — [`docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md`](docs/LAB2_EMPIRICAL_DEMONSTRATION_REPORT.md)) và chuỗi 11 thí nghiệm kiểm chứng đăng ký trước luật bác bỏ **`P0–P10`** ([`poster/README.md`](poster/README.md), [`results/poster/p9_frozen_ceiling/RESULTS.md`](results/poster/p9_frozen_ceiling/RESULTS.md)) để chốt **Poster Khoa học Portrait A2**: bản `v5` tiếng Việt ([`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)) và bản nộp chính thức tiếng Anh ([`poster/F-OAL_Poster_A2_EN.pptx`](poster/F-OAL_Poster_A2_EN.pptx)) cùng [W&B Report Poster A2](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/reports/F-OAL-Gi%E1%BA%A3i-th%C3%ADch-poster-A2-h%E1%BB%8Dc-m%E1%BB%99t-l%C6%B0%E1%BB%A3t-%C3%ADt-qu%C3%AAn-nh%C6%B0ng-d%E1%BB%B1a-tr%C3%AAn-hai-gi%E1%BA%A3-%C4%91%E1%BB%8Bnh-ng%E1%BA%A7m--VmlldzoxODM1OTE5Mg).
 
 **Luận điểm trung tâm của Poster `v5`:** *F-OAL học một lượt không quên và rất gọn nhẹ, nhưng hiệu năng thực tế dựa trên **hai giả định ngầm**: (1) luồng dữ liệu cân bằng giữa các lớp và (2) ảnh mục tiêu nằm gần miền ảnh tiền huấn luyện của ViT đóng băng.*
 
@@ -350,14 +350,14 @@ Theo quy định của Lab Book (*ghi nhận chi tiết các điểm yếu đã 
 6. **Ổn định số học `float32` vs `float64` (`P7`):** Ở cấu hình paper ($\gamma = 1, D = 1{,}000$), `float32` không sai lệch (`0.00 pp`). Tuy nhiên khi hạ $\gamma \le 0.01$, bất đối xứng tích lũy làm `float32` sụp còn **`8.1%`** (CIFAR-100) và **`9.4%`** (Aircraft) tại $\gamma = 0.001$ so với `90.5%` và `55.5%` ở `float64`; đối xứng hóa $\mathbf{R} \leftarrow \frac{1}{2}(\mathbf{R} + \mathbf{R}^\top)$ sau mỗi bước đủ cứu ổn định tại $\gamma = 0.01$ ([`gmd10cim`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/gmd10cim), [`quyy8ena`](https://forge.coreweave.com/wandb/caoban170106-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/hcmus-foal-reproduction/runs/quyy8ena)).
 7. **Thiên lệch che lấp độ quên $F_{\text{past}}$ & Sai sót nội tại PDF:** Chứng minh định lý $\Delta F_{\text{past}} = \Delta\overline{\text{Peak}} - \Delta\overline{\text{Final}}$ ([`docs/Limitations_2.md`](docs/Limitations_2.md)) giải thích hiện tượng học kém tạo độ quên thấp giả tạo; đồng thời ghi nhận lỗi hợp hàm ngược `Eq. (1)` $B_1(B_2(x))$ và mâu thuẫn số Aircraft giữa Mục 4.4 / Table 2 / Table 6 ([`docs/CRITICAL_ANALYSIS_REPORT.md`](docs/CRITICAL_ANALYSIS_REPORT.md)).
 
-### 5.5. Poster Khoa học Khổ Dọc `Portrait A2` — Bản nộp Chính thức **`v5`** (`420.0 × 594.0 mm`, 1 Slide `.pptx`)
+### 5.5. Poster Khoa học Khổ Dọc `Portrait A2` — Bản nộp Chính thức **tiếng Anh** (`420.0 × 594.0 mm`, 1 Slide `.pptx`)
 
-* **File PowerPoint `.pptx` nộp chính thức (1 slide `Portrait A2`, bản `v5`):** **[`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx)**
-* **Tài liệu ánh xạ mọi con số trên Poster `v5` $\to$ W&B Run & Luật bác bỏ:** **[`poster/README.md`](poster/README.md)**
-* **Kịch bản thuyết trình 3.5 phút & 15 câu hỏi vấn đáp cho Poster `v5`:** **[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md)**
-* *(Nhánh `main` chỉ giữ bản nộp chính thức **`v5`** cùng bộ asset `theme_classic` cần thiết để tái dựng bằng `build_poster_a2_v2.py`; các bản nháp tiền nhiệm `v1`–`v4` được lưu trong lịch sử Git).*
+* **File PowerPoint `.pptx` nộp chính thức (1 slide `Portrait A2`, tiếng Anh):** **[`poster/F-OAL_Poster_A2_EN.pptx`](poster/F-OAL_Poster_A2_EN.pptx)** (PDF in: [`poster/F-OAL_Poster_A2_EN.pdf`](poster/F-OAL_Poster_A2_EN.pdf))
+* **Khác `v5` ở đâu, và ánh xạ mọi con số trên poster $\to$ W&B Run & Luật bác bỏ:** **[`poster/README.md`](poster/README.md)**
+* **Kịch bản thuyết trình 3.5 phút & 15 câu hỏi vấn đáp (viết cho `v5`, cùng nội dung):** **[`docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md`](docs/POSTER_WORKSHOP_DEFENSE_GUIDE.md)**
+* *(Bản `v5` tiếng Việt [`poster/F-OAL_Poster_A2_v5.pptx`](poster/F-OAL_Poster_A2_v5.pptx) giữ lại cùng bộ asset `theme_classic` để tái dựng bằng `build_poster_a2_v2.py`; các bản nháp `v1`–`v4` được lưu trong lịch sử Git).*
 
-![Xem trước Poster Khoa học Portrait A2 — Bản nộp chính thức v5](poster/F-OAL_Poster_A2_v5_preview.png)
+![Xem trước Poster Khoa học Portrait A2 — Bản nộp chính thức tiếng Anh](poster/F-OAL_Poster_A2_EN_preview.png)
 
 ---
 
